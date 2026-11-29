@@ -1,0 +1,23 @@
+---
+slug: 2026-11-29-openclaw-2026-11-11
+title: "openclaw v2026.11.11 — 发布说明本身提供面向 AI agent 的纯 Markdown 版本"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.11.11
+publishedAt: 2026-11-29
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "发布说明本身提供面向 AI agent 的纯 Markdown 版本"
+broadcast: "这次发布说明本身提供了面向 AI agent 的纯 Markdown 版本，和给人看的说明内容一致，harness 可以直接抓取结构化文本，不用再解析网页。发布里还附了 npm 包、压缩包和校验值，方便验证依赖来源；不过验证项里有缺失和跳过的部分，做 agent 的要能区分哪些已验证、哪些没有，不能默认全部通过。"
+insight: "这次 v2026.11.11 对现有用户来说没有必须升级的硬理由，摘要里没有提到任何破坏性变更或 hook 配置调整，所以现有 prompt 和 hook 配置不用改。真正值得关注的是发布说明提供了面向 AI agent 的纯 Markdown changelog，harness 可以直接抓取结构化文本，并依据 npm 包、tarball、integrity 与 release SHA 校验依赖来源。国内走 newapi.lurus.cn 代理的用户不受影响，但要注意 npm Telegram beta E2E 标注 not supplied、Android APK 标注 skipped，harness 需区分已验证项与缺失项，不能默认全部通过。"
+tags: [release-notes, agent-harness, changelog, verification]
+---
+
+- 发布说明与 changelog 内容相同，但提供两种格式：面向人的 release notes 和面向 AI agent 与工具的纯 Markdown changelog；这意味着 harness 可直接抓取结构化文本，无需解析 HTML。
+- 本次包含 134 commits、100 PR、40 contributors，并附 npm 包、tarball、integrity 与 release SHA 等校验信息；这意味着 harness 可依据固定校验值验证依赖来源。
+- 发布验证列出多条 CI 运行链接，其中 npm Telegram beta E2E 标注为 not supplied，Android APK 标注为 skipped，因为 Android 发布独立于 Gateway；这意味着 harness 需区分已验证项与缺失项，不能默认全部通过。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.11.11](https://github.com/openclaw/openclaw/releases/tag/v2026.11.11)

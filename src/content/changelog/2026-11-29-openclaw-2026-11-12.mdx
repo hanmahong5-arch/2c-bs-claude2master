@@ -1,0 +1,23 @@
+---
+slug: 2026-11-29-openclaw-2026-11-12
+title: "openclaw v2026.11.12 — 并发消息不丢答、Codex 跨轮不串答，调度与恢复语义收紧"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.11.12
+publishedAt: 2026-11-29
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "并发消息不丢答、Codex 跨轮不串答，调度与恢复语义收紧"
+broadcast: "这次更新收紧的是调度和恢复的语义：agent 干活时你再发消息，第一个请求仍能在第二个回复之后拿到答案；复用工作进程时，旧轮次的迟到通知不会误终结新轮次；定时任务里模型只打印调用而没真执行，也不再报成功。对做 agent 的人来说，这提醒我们每轮请求要留独立应答通道、给通知绑定轮次标识，并以实际执行结果判断成功。"
+insight: "这次 v2026.11.12 的改动集中在调度与恢复语义上，属于底层行为修正，不是新功能。现有用户如果依赖并发消息保序、Codex 跨轮复用或定时任务上报，建议升级，因为旧版在迟到通知和模型只打印未执行这两种情况下会误判完成，直接影响结果可信度。prompt 和 hook 配置本身不用改，但 harness 侧若自行实现了共享完成信号或按模型输出判成功，需要按轮次标识和实际执行结果对齐。国内走 newapi.lurus.cn 代理不受影响，摘要未涉及代理或接口变更。"
+tags: [agent-harness, concurrency, codex, scheduling]
+---
+
+- 并发消息保序：agent 工作中再发消息，首个请求仍能在第二个回复后拿到答案（#206412）。harness 需为每轮请求保留独立应答通道，而非共享单一完成信号。
+- Codex 跨轮隔离：复用 worker 时，旧轮次的迟到通知不会终结新轮次（#206014/#206080）。设计上要给通知绑定轮次标识，避免迟到事件误判完成。
+- 定时任务如实上报：模型只打印工具调用而未执行时，不再报成功（#206441）。harness 应以实际执行结果而非模型输出作为成功判据。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.11.12](https://github.com/openclaw/openclaw/releases/tag/v2026.11.12)

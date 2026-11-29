@@ -1,0 +1,23 @@
+---
+slug: 2026-11-28-blog-simonwillison-datasette-charts-pie-0-1a0
+title: "datasette-charts-pie 0.1a0 — Simon 讨厌饼图却做了饼图插件，只为验证 datasette"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Nov/28/datasette-charts-pie/
+publishedAt: 2026-11-28
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Simon 讨厌饼图却做了饼图插件，只为验证 datasette-charts 的可扩展性"
+broadcast: "有位开发者原本很讨厌饼图，还特意在图表插件里把饼图排除掉，这次却专门做了一个饼图插件。为什么值得关注？他是为了验证原有图表工具能不能方便地新增图表类型，结果证明插件机制是可插拔的，新图表可以纯前端在浏览器里跑通，不用改后端。对国内开发者来说，这是个先留扩展点、再按需补实现的样本，核心保持克制，能力交给独立插件，避免主包膨胀。"
+tags: [datasette, data-visualization, plugin-architecture, python]
+---
+
+- 作者原本在 datasette-charts 中刻意排除饼图与环形图，这次为测试「新增图表类型」的扩展能力，才写了 datasette-charts-pie 0.1a0，说明插件机制本身是可插拔的。
+- 插件提供 Pie、Donut、Sunburst、Rose 四种图表，并给出 Datasette Lite 在线演示，意味着新图表类型可以纯前端在浏览器内跑通，不依赖后端改造。
+- 对开发者而言，这是「先留扩展点、再按需补实现」的样本：核心保持克制，边缘能力交给独立插件，避免主包膨胀。
+
+---
+
+> 原文：[datasette-charts-pie 0.1a0](https://simonwillison.net/2026/Nov/28/datasette-charts-pie/) · 作者 Simon Willison

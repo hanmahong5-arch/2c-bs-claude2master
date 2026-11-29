@@ -1,0 +1,23 @@
+---
+slug: 2026-11-28-blog-simonwillison-code-driven-ai-illustrations-are-more-useful-than
+title: "Code-driven AI illustrations are more useful than — 前沿 LLM 用代码画图比专用图像模型更实用，因为生成结果可逐层编辑。"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/
+publishedAt: 2026-11-28
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "前沿 LLM 用代码画图比专用图像模型更实用，因为生成结果可逐层编辑。"
+broadcast: "前沿大模型用代码画图，可能比专用图像模型更实用，因为结果能一层层改。作者用模型生成矢量海报，模型还自己搜索核实了数据，但工具不渲染图像，模型看不到视觉错误，还得人贴图反馈。接上编码智能体后，改图就是让模型再写代码，产物可版本化、可脚本化。解释图、界面、游戏素材这类场景，代码路线更合适。"
+tags: [code-driven-images, svg, coding-agents, llm-design]
+---
+
+- 作者用 Gemini 4 Neon 在 AI Studio 迭代生成 SVG 海报，模型自行搜索并核实了数据；但 AI Studio 不渲染 SVG，模型看不到视觉错误，需要人贴图反馈。含义：agent 工具链缺少渲染回路时，视觉迭代仍要人补位。
+- 接上编码 agent 的模型可执行代码产出 SVG、HTML/CSS、Canvas、Blender 脚本、WebGPU shader、PDF 等任意文件型图像，改图就是让模型再写代码。含义：图像产物应优先选可版本化、可脚本化的格式。
+- 位图图像模型（Nano Banana、ChatGPT Images 等）能多轮改图，但细节放大有瑕疵、文字非字体排版、图层不可直接操控；作者认为解释图、UI、游戏素材这类场景代码路线更优。含义：选型按用途分，写实图仍归专用模型。
+
+---
+
+> 原文：[Code-driven AI illustrations are more useful than images from dedicated image models](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/) · 作者 Simon Willison
