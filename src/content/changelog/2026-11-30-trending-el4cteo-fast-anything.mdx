@@ -1,0 +1,22 @@
+---
+slug: 2026-11-30-trending-el4cteo-fast-anything
+title: "fast-anything — 不重写整个项目，只把最慢的 5% 用 Rust 重写"
+source: EL4CTEO/fast-anything
+sourceUrl: https://github.com/EL4CTEO/fast-anything
+publishedAt: 2026-11-30
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: trending
+hook: "不重写整个项目，只把最慢的 5% 用 Rust 重写"
+broadcast: "给大家介绍一套叫“快任何”的工作流：它不重写整个项目，而是先给应用做性能分析，找出最慢的那几个热点函数，再让编程智能体把它们移植成 Rust，并验证行为一致。它反对全量重写，只动最慢的百分之五，用分析和等价性验证控制风险，目前已经拿到五千多颗星。对做智能体工具链和后端开发的人来说，这提供了一种可复用的局部移植加行为验证模式，适合瓶颈明确、又不想承担全量重写成本的项目。"
+tags: [rust, performance, profiling, coding-agent]
+---
+
+- 它是什么：一套工作流，先 profile 应用，找出热点函数，再用 coding agent 把这些函数移植成 Rust，并验证行为一致；覆盖 Python、JS/TS、Ruby、Java、Kotlin、Go、PHP、C/C++、C#、R。
+- 为什么值得关注：它反对“全量重写”，主张只移植最慢的 5%，用 profile 和等价性验证控制风险；5018 star 说明这种渐进式性能改造思路有共鸣。
+- 参考价值：对 agent 工具链和后端开发者，它给出了“agent 辅助局部移植 + 行为验证”的可复用模式，适合性能瓶颈明确、又不想承担全量重写成本的项目。
+
+---
+
+> 项目：[EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) · ⭐ 5018 · Rust

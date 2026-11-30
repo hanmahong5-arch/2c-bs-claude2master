@@ -1,0 +1,23 @@
+---
+slug: 2026-11-28-blog-simonwillison-datasette-charts-0-5a0
+title: "datasette-charts 0.5a0 — Datasette Charts 新增日历热力图、箱线图与活跃时长三种图表"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Nov/28/datasette-charts/
+publishedAt: 2026-11-28
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette Charts 新增日历热力图、箱线图与活跃时长三种图表"
+broadcast: "Datasette Charts 这个数据可视化工具新增了三种图表：日历热力图、箱线图和活跃时长图。日历热力图能把一年内的日期密度画出来，发布、提交、抓取记录一眼就能看出稀疏还是爆发；箱线图用四分位数和中位数刻画分布，比均值更能暴露长尾和异常，评估抓取延迟、token 用量更可靠；活跃时长图自动识别起止日期，不用手写查询就能回答同时有多少任务在跑，适合做并发和生命周期分析。"
+tags: [datasette, data-visualization, sqlite, open-source]
+---
+
+- **日历热力图**：把一年内的日期密度画成热力图日历，demo 用 Datasette 生态各包的发布日期演示。对 agent 的含义：时间序列类数据（发布、提交、抓取记录）可以一眼看出稀疏与爆发，适合做工具链的观测面板。
+- **箱线图**：用四分位数、中位数、最小/最大值刻画数值分布方差。对开发者的含义：比均值更能暴露长尾和异常，评估抓取延迟、token 用量这类指标时更可靠。
+- **Active over time**：自动识别起止日期字段对，统计各时间段内有多少记录处于活跃状态。对 agent 的含义：无需手写 SQL 就能回答「同时有多少任务/会话在跑」，适合做并发与生命周期分析。
+
+---
+
+> 原文：[datasette-charts 0.5a0](https://simonwillison.net/2026/Nov/28/datasette-charts/) · 作者 Simon Willison

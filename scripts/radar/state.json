@@ -5,7 +5,7 @@
     "Aider-AI/aider": "v0.86.0",
     "cline/cline": "v4.1.28",
     "block/goose": "v1.61.1",
-    "sst/opencode": "v2.4.2",
+    "sst/opencode": "v2.4.3",
     "RooCodeInc/Roo-Code": "v3.54.0",
     "google-gemini/gemini-cli": "v0.71.1",
     "openclaw/openclaw": "v2026.11.12",
@@ -259,7 +259,11 @@
     "xcl-dev/xcl",
     "21stware/bowel",
     "trustno1-coder/VIctory-NVIDIA",
-    "xyc999-ai/go-bot"
+    "xyc999-ai/go-bot",
+    "ersinkoc/phonebox",
+    "huami1314/GestaltX",
+    "EL4CTEO/fast-anything",
+    "Ciao1019/ArcMD"
   ],
   "practicesSeen": {
     "anthropic-engineering": [
@@ -386,7 +390,7 @@
     "hermes-guides": []
   },
   "practicesLastPolled": {
-    "anthropic-engineering": "2026-11-29",
+    "anthropic-engineering": "2026-11-30",
     "claude-code-docs": "2026-11-27",
     "openai-codex-blog": "2026-11-27",
     "openclaw-concepts": "2026-11-27",
@@ -876,7 +880,10 @@
       "https://simonwillison.net/2026/Nov/27/datasette-charts/",
       "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
       "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-      "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/"
+      "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
+      "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+      "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
+      "https://simonwillison.net/2026/Nov/28/datasette-charts/"
     ],
     "lilianweng": [
       "https://lilianweng.github.io/posts/2025-05-01-thinking/",
@@ -2045,23 +2052,23 @@
     ]
   },
   "blogsLastPolled": {
-    "simonwillison": "2026-11-29",
+    "simonwillison": "2026-11-30",
     "lilianweng": "2026-11-27",
-    "latentspace": "2026-11-29",
-    "interconnects": "2026-11-29",
+    "latentspace": "2026-11-30",
+    "interconnects": "2026-11-30",
     "karpathy": "2026-11-29",
     "raschka": "2026-11-29",
     "eugeneyan": "2026-11-29",
     "chiphuyen": "2026-11-27",
-    "oneusefulthing": "2026-11-28",
+    "oneusefulthing": "2026-11-30",
     "importai": "2026-11-25",
     "thezvi": "2026-11-25",
-    "openai-news": "2026-11-29",
-    "deepmind": "2026-11-28",
-    "hf-blog": "2026-11-28",
-    "anthropic-news": "2026-11-29",
-    "steipete": "2026-11-28",
-    "openclaw-blog": "2026-11-28"
+    "openai-news": "2026-11-30",
+    "deepmind": "2026-11-30",
+    "hf-blog": "2026-11-30",
+    "anthropic-news": "2026-11-30",
+    "steipete": "2026-11-30",
+    "openclaw-blog": "2026-11-30"
   },
   "_note": "Tracked by scripts/radar/fetch-releases.sh + fetch-practices.ts + fetch-blogs.ts; updated atomically with each new changelog MDX commit."
 }

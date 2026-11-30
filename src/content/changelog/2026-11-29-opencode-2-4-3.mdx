@@ -1,0 +1,23 @@
+---
+slug: 2026-11-29-opencode-2-4-3
+title: "opencode v2.4.3 — Automations 进桌面端，子代理空闲即停，工具可互调"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.4.3
+publishedAt: 2026-11-29
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "Automations 进桌面端，子代理空闲即停，工具可互调"
+broadcast: "这次更新把自动化搬进了桌面端，你能直接看到定时或事件触发的任务和它唤醒的会话，还能暂停、恢复或删除。另外，子代理空闲后会自动结束进程，工具之间也能互相调用，而且照样走校验和权限检查。对做 agent 的国内开发者来说，这意味着调度和会话生命周期要解耦，空闲回收策略得自己定清楚，工具组合调用也别绕过权限链。"
+insight: "这次 v2.4.3 的改动对现有用户来说升级优先级中等：Automations 进桌面端、子代理空闲即停、工具可互调，都是 harness 层面的能力增强，不涉及破坏性变更，现有 prompt 和 hook 配置无需改动即可升级。国内用户走 newapi.lurus.cn 代理也不受影响，因为摘要中未提及任何接口或鉴权变化。建议按常规节奏升级，重点观察子代理空闲回收策略是否与你的会话生命周期管理冲突。"
+tags: [automations, subagent-lifecycle, tool-composition, desktop]
+---
+
+- Desktop 新增 Automations 视图，可查看定时/事件触发的自动化及其唤醒的会话，并暂停、恢复或删除；harness 需把调度器与会话生命周期解耦，便于外部管理。
+- Claude Agent 子代理空闲后自动终止进程；harness 应显式定义空闲判定与回收策略，避免残留进程占用资源。
+- 扩展工具可通过 `context.tool.call(name, input)` 调用其他已注册工具，且保留校验、钩子与权限检查；harness 设计需支持工具间组合调用而不绕过权限链。
+
+---
+
+> 原文 release：[sst/opencode v2.4.3](https://github.com/anomalyco/opencode/releases/tag/v2.4.3)
