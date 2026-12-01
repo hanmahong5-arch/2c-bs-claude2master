@@ -1,6 +1,6 @@
 {
   "lastSeen": {
-    "anthropics/claude-code": "v2.1.332",
+    "anthropics/claude-code": "v2.1.333",
     "openai/codex": "rust-v0.172.0",
     "Aider-AI/aider": "v0.86.0",
     "cline/cline": "v4.1.28",
@@ -8,7 +8,7 @@
     "sst/opencode": "v2.4.3",
     "RooCodeInc/Roo-Code": "v3.54.0",
     "google-gemini/gemini-cli": "v0.71.1",
-    "openclaw/openclaw": "v2026.11.12",
+    "openclaw/openclaw": "v2026.11.13",
     "zeroclaw-labs/zeroclaw": "v0.9.0",
     "NousResearch/hermes-agent": "v0.23.5"
   },
@@ -263,7 +263,8 @@
     "ersinkoc/phonebox",
     "huami1314/GestaltX",
     "EL4CTEO/fast-anything",
-    "Ciao1019/ArcMD"
+    "Ciao1019/ArcMD",
+    "Nwflower/Reims-Go"
   ],
   "practicesSeen": {
     "anthropic-engineering": [
@@ -390,7 +391,7 @@
     "hermes-guides": []
   },
   "practicesLastPolled": {
-    "anthropic-engineering": "2026-11-30",
+    "anthropic-engineering": "2026-12-01",
     "claude-code-docs": "2026-11-27",
     "openai-codex-blog": "2026-11-27",
     "openclaw-concepts": "2026-11-27",
@@ -883,7 +884,9 @@
       "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
       "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
       "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
-      "https://simonwillison.net/2026/Nov/28/datasette-charts/"
+      "https://simonwillison.net/2026/Nov/28/datasette-charts/",
+      "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
+      "https://simonwillison.net/2026/Nov/30/week-progress/"
     ],
     "lilianweng": [
       "https://lilianweng.github.io/posts/2025-05-01-thinking/",
@@ -1124,7 +1127,10 @@
       "https://latent.space/p/why_linear_says_issue_tracking_is_dead_cristina_cordova_coo/",
       "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/",
       "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
-      "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/"
+      "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
+      "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
+      "https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/",
+      "https://latent.space/p/canva/"
     ],
     "interconnects": [
       "https://www.interconnects.ai/p/farewell-ai2",
@@ -1174,7 +1180,8 @@
       "https://www.interconnects.ai/p/latest-open-artifacts-25-deepseek",
       "https://www.interconnects.ai/p/was-i-wrong-about-open-models-and",
       "https://www.interconnects.ai/p/how-well-can-we-measure-open-model",
-      "https://www.interconnects.ai/p/open-source-ai-without-jensen"
+      "https://www.interconnects.ai/p/open-source-ai-without-jensen",
+      "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post"
     ],
     "karpathy": [
       "http://karpathy.github.io/2026/02/12/microgpt/",
@@ -1662,7 +1669,11 @@
       "https://openai.com/index/searching-for-distant-planets-with-astra",
       "https://openai.com/business/customer-stories/intentful-dots",
       "https://openai.com/business/customer-stories/ifood",
-      "https://openai.com/business/customer-stories/clay-plugins-openai"
+      "https://openai.com/business/customer-stories/clay-plugins-openai",
+      "https://openai.com/index/openai-aws-reinvent-2026",
+      "https://openai.com/business/customer-stories/netomi-2026",
+      "https://openai.com/index/people-must-remain-in-control-of-the-future",
+      "https://openai.com/business/customer-stories/smart-biz-it-dots"
     ],
     "deepmind": [
       "https://deepmind.google/blog/were-launching-the-google-deepmind-accelerator-program-in-asia-pacific-to-tackle-environmental-risks/",
@@ -2052,10 +2063,10 @@
     ]
   },
   "blogsLastPolled": {
-    "simonwillison": "2026-11-30",
+    "simonwillison": "2026-12-01",
     "lilianweng": "2026-11-27",
-    "latentspace": "2026-11-30",
-    "interconnects": "2026-11-30",
+    "latentspace": "2026-12-01",
+    "interconnects": "2026-12-01",
     "karpathy": "2026-11-29",
     "raschka": "2026-11-29",
     "eugeneyan": "2026-11-29",
@@ -2063,10 +2074,10 @@
     "oneusefulthing": "2026-11-30",
     "importai": "2026-11-25",
     "thezvi": "2026-11-25",
-    "openai-news": "2026-11-30",
+    "openai-news": "2026-12-01",
     "deepmind": "2026-11-30",
     "hf-blog": "2026-11-30",
-    "anthropic-news": "2026-11-30",
+    "anthropic-news": "2026-12-01",
     "steipete": "2026-11-30",
     "openclaw-blog": "2026-11-30"
   },

@@ -1,0 +1,23 @@
+---
+slug: 2026-12-01-openclaw-2026-11-13
+title: "openclaw v2026.11.13 — 706 次提交的大版本，发布说明本身为 agent 准备了纯 Markdown "
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.11.13
+publishedAt: 2026-12-01
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "706 次提交的大版本，发布说明本身为 agent 准备了纯 Markdown 版"
+broadcast: "这次发布累计七百多次提交，最特别的是发布说明同时准备了纯 Markdown 版本，专门给 AI agent 和工具直接读取，不用再解析网页。版本还提供校验信息和发布哈希，方便做供应链校验后再安装依赖，发布验证也拆成多条独立流程。对国内做 agent 的团队来说，这意味着抓取变更和验证产物都更省事。"
+insight: "这次 2026.11.13 是 706 次提交的大版本，但摘要里没有提到任何破坏性变更或迁移要求，所以现有用户不必急着升级，可以等 harness 侧确认 npm 包与 sha512 integrity 校验通过后再跟进。现有 prompt 和 hook 配置没有需要改动的依据，保持原样即可。国内走 newapi.lurus.cn 代理的用户，摘要未提及代理相关变化，按现有方式使用不受影响。"
+tags: [release-notes, agent-tooling, supply-chain, changelog]
+---
+
+- 发布说明与 changelog 同源双格式：docs 站给人看，CHANGELOG 的纯 Markdown 给 AI agent 和工具读——harness 可直接抓取结构化变更，无需解析 HTML。
+- 版本提供 npm 包、registry tarball、sha512 integrity 与 release SHA——harness 可据此做供应链校验后再安装依赖。
+- 发布验证拆成多条独立 CI 运行（npm preflight、完整验证、插件发布），Android APK 明确跳过且与 Gateway 版本解耦——harness 应把各产物视为独立可验证单元，而非单一整体。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.11.13](https://github.com/openclaw/openclaw/releases/tag/v2026.11.13)

@@ -1,0 +1,23 @@
+---
+slug: 2026-11-30-claude-code-2-1-333
+title: "claude-code v2.1.333 — 插件 mod 获得会话读写、按键拦截与渲染钩子，harness 可编程性大幅提升"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.333
+publishedAt: 2026-11-30
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "插件 mod 获得会话读写、按键拦截与渲染钩子，harness 可编程性大幅提升"
+broadcast: "这次更新让插件能读写会话状态，还能拦截按键、接管界面渲染。对做 agent 的国内开发者来说，这意味着会话生命周期可以当成可拦截的状态机来设计，输入和视图层也有了受控扩展点。另外本地评审支持根目录的规则文件，评审标准能入库版本化，方便审计。"
+insight: "这次 v2.1.333 的核心变化在插件 mod 层：会话读写、按键拦截与渲染钩子开放，harness 可编程性明显提升。对现有用户来说，若你只是日常用 /code-review，升级价值有限，评审规则可入库版本化算实用改进；但若你在写 mod 或自定义 harness，这次值得升级，因为会话生命周期和输入视图层都变成了可拦截扩展点。现有 prompt 和 hook 配置无需改动，新能力是增量开放。国内走 newapi.lurus.cn 代理不受影响，摘要未涉及代理或网络层变更。"
+tags: [plugin-api, session-lifecycle, ui-hooks, code-review]
+---
+
+- `/code-review` 支持根目录 REVIEW.md，本地评审按默认分支规则执行；评审标准可入库版本化，harness 应把规则文件当作可审计输入。
+- mod 新增 `$.session.load`、`session.load` 可否决事件与 `session.state`，可在轮次间恢复、清空、分支或回退；harness 需把会话生命周期建模为可拦截状态机。
+- mod 新增 `ui.key` 事件与 `$.ui.render`、`Placeholder` 渲染位，可接管按键与绘制组件；harness 的输入与视图层应向插件开放受控扩展点。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.333](https://github.com/anthropics/claude-code/releases/tag/v2.1.333)

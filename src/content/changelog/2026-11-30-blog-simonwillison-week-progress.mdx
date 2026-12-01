@@ -1,0 +1,23 @@
+---
+slug: 2026-11-30-blog-simonwillison-week-progress
+title: "Week Progress — 把订阅额度百分比换算成一周进度条，判断 AI 配额是否用得超前"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Nov/30/week-progress/
+publishedAt: 2026-11-30
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "把订阅额度百分比换算成一周进度条，判断 AI 配额是否用得超前"
+broadcast: "有位开发者发现，AI 编程工具只告诉你额度用了百分之多少，却不告诉你这周已经过了多少，于是他做了个小工具，把这两个数字并排放在一起看。他的订阅额度每周三上午重置，所以周进度得从那一刻算起。周一才下午两点半额度就用了七成多，一对比就知道是不是花超前了。这对做 agent 工具的人是提醒：配额接口最好带上时间基准，计费周期边界也得能配置。"
+tags: [claude-code, usage-quota, dev-tools, observability]
+---
+
+- 作者发现 Claude Code 只报配额百分比，不报时间维度，于是做了一个把「本周已过多少」和「额度用了多少」并排对比的可视化工具。对 agent 工具链的含义：配额类 API 应同时暴露时间基准，否则用户无法自行判断消耗节奏。
+- 他的 Anthropic 订阅额度每周三上午 11 点重置，所以「周进度」的起点不是周一零点，而是这个重置时刻。含义：做用量监控时，计费周期边界必须可配置，不能硬编码自然周。
+- 触发场景很具体：周一 14:30 时额度已用 72%，两个百分比一对比就知道是否超前。含义：这类极窄用途的小工具，价值来自把两个原本割裂的数字放到同一坐标系里。
+
+---
+
+> 原文：[Week Progress](https://simonwillison.net/2026/Nov/30/week-progress/) · 作者 Simon Willison
