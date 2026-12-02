@@ -1,0 +1,23 @@
+---
+slug: 2026-12-01-blog-hf-blog-harness-engineering-through-configuration-what-vakra-taught-cuga
+title: "Harness Engineering Through Configuration: What VAKRA — IBM 研究复盘 CUGA 智能体：把编排逻辑从代码挪进配置，VAKRA 的教训"
+source: "Hugging Face"
+sourceUrl: https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra
+publishedAt: 2026-12-01
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Hugging Face"
+hook: "IBM 研究复盘 CUGA 智能体：把编排逻辑从代码挪进配置，VAKRA 的教训值得读"
+broadcast: "IBM 的研究团队复盘了 CUGA 智能体在 VAKRA 项目里的实践，做法是把工具调用和流程编排从代码里挪到配置层，调整智能体行为不用改代码、也不用重新部署。这对国内做 agent 的开发者有参考价值：以后主要维护的是配置而不是控制流，工具链的重点会转向配置校验、版本管理和可观测性，而且这些教训来自真实项目迭代，不是纸面设计。"
+tags: [agent-harness, configuration, llm-agents, ibm-research]
+---
+
+- **配置取代硬编码编排**：文章复盘 CUGA 智能体在 VAKRA 项目中的实践，把工具调用与流程编排从代码里抽出来交给配置层，意味着 agent 行为调整不必改代码、重新部署。
+- **配置层成为新的工程界面**：作者把这种做法称为「通过配置做 harness 工程」，即开发者主要维护的是配置而非控制流，对工具链的要求转向配置校验、版本管理与可观测性。
+- **教训来自真实项目迭代**：结论提炼自 VAKRA 的实际落地过程，而非纸面设计，提示 agent 框架的抽象边界应在项目中反复校准，而非一次性定型。
+
+---
+
+> 原文：[Harness Engineering Through Configuration: What VAKRA Taught CUGA](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra) · 作者 Hugging Face

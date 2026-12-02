@@ -1,0 +1,23 @@
+---
+slug: 2026-12-02-gemini-cli-0-72-0
+title: "gemini-cli v0.72.0 — 会话恢复逻辑修正与 A2A 服务鉴权收紧，直接影响 agent 运行时的安全与连"
+source: google-gemini/gemini-cli
+sourceUrl: https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0
+publishedAt: 2026-12-02
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "会话恢复逻辑修正与 A2A 服务鉴权收紧，直接影响 agent 运行时的安全与连续性"
+broadcast: "谷歌的命令行智能体工具刚更新了一版，这次改了三件事。最值得说的是会话恢复逻辑：现在按最近活跃来挑会话，而不是最近启动，长任务不会再被误判成过期。另外多智能体通信服务强制加了令牌鉴权和请求校验，不再默认内网可信。对做 agent 的国内开发者来说，这两点直接关系到运行时的连续性和安全，值得留意。"
+insight: "这次 v0.72.0 值得现有用户升级：会话恢复改为按最近活跃选择，长任务不再被误判过期，直接影响 agent 连续性；A2A 服务强制 bearer token 与输入校验，多 agent 通信入口收紧，属于安全修复，建议尽快跟进。若你通过 newapi.lurus.cn 代理接入，摘要未提及代理层变化，按现有配置升级即可；hook 与 prompt 无需改动，嵌套 .gitignore 否定规则修复只影响文件遍历与上下文收集的准确性。"
+tags: [session-resume, a2a-auth, gitignore, agent-harness]
+---
+
+- **会话恢复改为最近活跃**：`resume` 不再选最近启动的会话，而是最近有活动的会话。harness 设计上，会话选择应基于活跃度而非创建时间，否则长任务会被误判为过期。
+- **A2A 服务强制 bearer token 与输入校验**：服务端新增鉴权与请求校验。多 agent 通信层不能默认内网可信，token 与 schema 校验需在入口处完成。
+- **嵌套 .gitignore 否定规则修复**：`dir/**` 下的嵌套否定模式现在正确生效。文件遍历与上下文收集需完整实现 gitignore 语义，否则会漏读或误读文件。
+
+---
+
+> 原文 release：[google-gemini/gemini-cli v0.72.0](https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0)

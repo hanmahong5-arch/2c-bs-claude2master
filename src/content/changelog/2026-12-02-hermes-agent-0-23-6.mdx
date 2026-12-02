@@ -1,0 +1,23 @@
+---
+slug: 2026-12-02-hermes-agent-0-23-6
+title: "hermes-agent v0.23.6 — 渠道插件化与内存提供商移除，影响部署与记忆层设计"
+source: NousResearch/hermes-agent
+sourceUrl: https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6
+publishedAt: 2026-12-02
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "渠道插件化与内存提供商移除，影响部署与记忆层设计"
+broadcast: "这次更新把飞书、钉钉、微信这些渠道从核心里拆出来，改成插件，已有环境会自动安装，没配置的默认保持空闲；同时移除了两个记忆提供商。对国内开发者和做 agent 的人来说，这提醒我们渠道适配器要做成可插拔、默认惰性加载，记忆后端也要保持可替换，别绑死在已下线的实现上。升级前记得核对自己用的渠道和记忆配置还受不受支持。"
+insight: "这次 v0.23.6 的核心变化是渠道插件化和移除 ByteRover、RetainDB 两个记忆提供商，现有用户升级前应先核对自己的渠道与记忆配置是否仍受支持，尤其依赖这两个记忆后端的要提前换掉，不能直接升。渠道方面飞书等已自动安装且默认惰性加载，未配置时保持空闲，一般无需改 prompt 或 hook 配置。摘要未提及 newapi.lurus.cn 代理，国内走代理是否受影响暂无依据，建议先观望到 v0.24.0 完整整理版再定。"
+tags: [plugin-architecture, channel-adapters, memory-providers, release-notes]
+---
+
+- 飞书/Lark、QQ Bot、钉钉、微信从核心移出改为插件，已有环境自动安装，飞书默认安装但未配置时保持空闲：harness 应把渠道适配器做成可插拔、默认惰性加载，避免核心膨胀。
+- ByteRover 与 RetainDB 两个记忆提供商被移除：记忆后端需保持可替换，避免绑定已下线实现。
+- 该补丁汇总 v0.23.5 以来约 586 个 PR，完整整理版随 v0.24.0 发布：升级前应核对自身依赖的渠道与记忆配置是否仍受支持。
+
+---
+
+> 原文 release：[NousResearch/hermes-agent v0.23.6](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6)

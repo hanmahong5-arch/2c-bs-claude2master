@@ -1,0 +1,23 @@
+---
+slug: 2026-12-02-codex-rust-v0-173-0
+title: "codex rust-v0.173.0 — 钩子类工具失败可阻断执行，MCP 连接默认共享"
+source: openai/codex
+sourceUrl: https://github.com/openai/codex/releases/tag/rust-v0.173.0
+publishedAt: 2026-12-02
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "钩子类工具失败可阻断执行，MCP 连接默认共享"
+broadcast: "这次更新里，钩子类工具失败可以直接阻断执行，前置校验不通过，工具就跑不起来，等于把校验做成了硬门禁，而不是只发个告警。另外它默认共享 MCP 连接，还兼容要求握手请求排第一的旧本地服务器。对国内做 agent 的开发者来说，连接层得同时处理共享和握手顺序的差异，管理员也能集中关掉守护进程更新。"
+insight: "这次 0.173.0 对现有用户来说值得升级，重点在钩子行为变化：同步命令与 MCP 工具钩子新增 onFailure: block，PreToolUse 校验失败会直接阻止工具运行，原先只告警的配置升级后会变成硬门禁，建议升级前先检查现有 hook 配置，确认哪些校验应阻断、哪些仍只告警。MCP 连接默认共享并兼容旧本地服务器握手顺序，连接层需相应调整。摘要未提及 newapi.lurus.cn 代理，国内走代理是否受影响暂无依据。"
+tags: [hooks, mcp, policy, daemon-updates]
+---
+
+- 同步命令与 MCP 工具钩子支持 `onFailure: block`，`PreToolUse` 校验失败即阻止工具运行；harness 可把前置校验做成硬门禁而非告警。
+- Codex 默认共享 MCP 连接，并兼容要求 `initialize` 为首个请求的旧本地服务器；harness 连接层需处理共享与握手顺序差异。
+- 管理员可通过 `features.daemon_updates = false` 同时禁用计划与手动守护进程更新；harness 的更新策略需支持集中托管开关。
+
+---
+
+> 原文 release：[openai/codex rust-v0.173.0](https://github.com/openai/codex/releases/tag/rust-v0.173.0)

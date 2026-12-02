@@ -1,0 +1,23 @@
+---
+slug: 2026-12-01-claude-code-2-1-334
+title: "claude-code v2.1.334 — 模型定价缓存字段扩展与网关配置校验，直接影响 agent 成本核算与启动可靠性"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.334
+publishedAt: 2026-12-01
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "模型定价缓存字段扩展与网关配置校验，直接影响 agent 成本核算与启动可靠性"
+broadcast: "这次更新主要改了三件事。一是模型定价新增了按缓存写入时长分档的字段，做 agent 成本核算时不能只按 token 单价算了；二是网关可以在启动前校验配置，连数据库之前就报出托管策略错误，减少服务起来后才暴露的失败；三是自托管调用默认加了六十秒超时，避免一个卡死的调用拖垮整个会话。"
+insight: "这次 v2.1.334 值得现有用户升级，重点不在新功能而在成本核算与启动可靠性：modelPricing 新增 cacheWrite5m、cacheWrite1h 后，如果你的成本估算只按 token 单价算，结果会偏，建议升级后按缓存写入时长分档重算；旧键仍可用，prompt 和 hook 配置本身不用改。网关新增 --check config 可把配置校验前移到启动阶段，自托管调用默认 60 秒超时也减少挂起。国内走 newapi.lurus.cn 代理的用户，摘要未提及代理侧变化，按现有方式使用即可。"
+tags: [model-pricing, gateway-config, self-hosted-runner, timeout]
+---
+
+- `modelPricing` 新增 `cacheWrite5m`、`cacheWrite1h`，Haiku 5.5 加 `longPrompt`，网关 `pricing.overrides` 同步支持；旧键仍可用。含义：harness 的成本估算需按缓存写入时长分档，不能只按 token 单价算。
+- 网关新增 `claude gateway --config <file> --check config`，启动前即可校验配置，且连接 Postgres 前先报告托管策略错误。含义：把配置校验前移到启动阶段，减少 agent 服务启动后才暴露的失败。
+- 自托管 runner 与 orchestrator 的调用默认 60 秒超时，修复永久挂起与已停止 runner 仍存活。含义：harness 需为外部调用设硬超时，避免单个卡死调用拖垮整个会话。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.334](https://github.com/anthropics/claude-code/releases/tag/v2.1.334)

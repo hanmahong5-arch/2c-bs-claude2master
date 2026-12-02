@@ -1,0 +1,22 @@
+---
+slug: 2026-12-02-trending-readmet3xt-lab-foxhound
+title: "foxhound — Rust 写的 Xbox Series 兼容层，把主机 GDK 游戏搬到 Win"
+source: readmet3xt-lab/foxhound
+sourceUrl: https://github.com/readmet3xt-lab/foxhound
+publishedAt: 2026-12-02
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: trending
+hook: "Rust 写的 Xbox Series 兼容层，把主机 GDK 游戏搬到 Windows 跑"
+broadcast: "最近有个用 Rust 写的 Xbox Series 兼容层，能让主机的游戏可执行文件直接在 Windows 上跑起来，它把主机的图形接口和着色器翻译成 PC 能用的形式，还补齐了内存、文件、音频和输入这些接口。值得关注的是，主机接口翻译这个方向很少见，虽然目前只针对一款游戏开发和测试，但已经拿到三千多 star，说明社区对主机兼容层兴趣很高。对做后端和工具链的开发者来说，它也是理解跨平台图形兼容层实现思路的一个样本。"
+tags: [rust, d3d12, xbox, compatibility-layer]
+---
+
+- 它是一个兼容层，让 Xbox Series（GDK）可执行文件在 Windows 上运行：把主机的 Direct3D 12 与 GPU 着色器翻译为 PC 的 D3D12/DXIL，并补齐主机的内存、文件、音频、输入 API。
+- 值得关注在于它切入的是主机 API 翻译这一少见方向，目前仅针对一款游戏开发与测试，仓库不含任何游戏文件，3244 star 说明社区对主机兼容层兴趣很高。
+- 对后端与工具链开发者有参考价值：D3D12 到 DXIL 的翻译、主机 API 垫片设计，是理解跨平台图形兼容层实现思路的样本。
+
+---
+
+> 项目：[readmet3xt-lab/foxhound](https://github.com/readmet3xt-lab/foxhound) · ⭐ 3244 · Rust

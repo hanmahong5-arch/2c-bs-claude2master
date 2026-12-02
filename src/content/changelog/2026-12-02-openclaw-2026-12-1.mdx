@@ -1,0 +1,23 @@
+---
+slug: 2026-12-02-openclaw-2026-12-1
+title: "openclaw v2026.12.1 — 发布说明本身为 agent 提供了纯 Markdown 版本"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.1
+publishedAt: 2026-12-02
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "发布说明本身为 agent 提供了纯 Markdown 版本"
+broadcast: "这次发布的说明除了给人看的网页，还专门提供了一份纯文本的变更记录，agent 和工具可以直接抓取，不用再解析网页结构。同时版本里附带了安装包、校验哈希和发布流水线链接，方便做可复现的产物校验，而不是只看版本号。另外安卓安装包这次明确跳过，因为它和主程序分开发布，所以做自动化时得按组件区分发布通道。"
+insight: "这次 v2026.12.1 的实质变化在发布形态而非功能：纯 Markdown changelog 让 harness 可直接抓取，不必解析 HTML，现有抓取脚本值得改成读 Markdown 版本；同时 npm 包、tarball、integrity 哈希与 release SHA 齐全，可做产物校验。Android APK 明确跳过，按组件区分发布通道即可。摘要未提及代理或 hook 配置变化，国内走 newapi.lurus.cn 的用户无需因此调整。"
+tags: [release-notes, agent-tooling, changelog, release-verification]
+---
+
+- 发布说明与 changelog 内容相同，但提供两种格式：面向人的页面和面向 AI agent 与工具的纯 Markdown changelog；这意味着 harness 可直接抓取结构化文本，无需解析 HTML。
+- 版本附带 npm 包、registry tarball、integrity 哈希与 release SHA，并列出发布 CI、npm preflight、完整验证等运行链接；这意味着 harness 可据此做可复现的产物校验，而不只是看版本号。
+- Android APK 明确跳过，因为 Android 发布独立于 Gateway 发布；这意味着 harness 需按组件区分发布通道，不能假设单一版本号覆盖所有平台。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.1](https://github.com/openclaw/openclaw/releases/tag/v2026.12.1)

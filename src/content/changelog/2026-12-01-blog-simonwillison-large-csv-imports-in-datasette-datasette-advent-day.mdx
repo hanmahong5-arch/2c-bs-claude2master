@@ -1,0 +1,23 @@
+---
+slug: 2026-12-01-blog-simonwillison-large-csv-imports-in-datasette-datasette-advent-day
+title: "Large CSV imports in Datasette (Datasette Advent Day 1) — Datasette 新增大 CSV 导入：浏览器流式解析分批写入，2.6 万行几"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/
+publishedAt: 2026-12-01
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette 新增大 CSV 导入：浏览器流式解析分批写入，2.6 万行几秒入库"
+broadcast: "有个新功能值得留意：现在可以直接在浏览器里导入超大表格文件，边读边分批写入，两万多行的数据几秒就能入库，不用先存到本地，也不用在服务端另写解析逻辑。导入完还能就地做数据分析，省去导来导去的环节。对国内做数据工具和 agent 的开发者来说，这种前端流式加批量接口的思路，是个能直接复用的模式。"
+tags: [datasette, csv-import, streaming, data-tools]
+---
+
+- 浏览器端流式解析 CSV/TSV 并分批调用 Datasette insert API，任意大小文件都能导入，视频里 2.6 万行 iNaturalist 数据几秒完成。含义：大文件导入不必先落盘或写服务端解析逻辑，前端流式 + 批量 API 是可复用的模式。
+- 导入后直接用 faceting 做数据分析，说明导入与分析在同一工具内闭环。含义：数据工具链可以减少“导入后再导出到别处分析”的环节。
+- 新增列选择与重排序 UI，配合 1.0a46 刚合入的功能。含义：面向非开发者的表格操作界面，正在成为数据工具的基础能力。
+
+---
+
+> 原文：[Large CSV imports in Datasette (Datasette Advent Day 1)](https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/) · 作者 Simon Willison

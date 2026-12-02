@@ -1,0 +1,23 @@
+---
+slug: 2026-12-01-blog-simonwillison-ty-1-0
+title: "ty 1.0 — Astral 的 Python 类型检查器 ty 发布 1.0，OpenAI 已"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/1/ty/
+publishedAt: 2026-12-01
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Astral 的 Python 类型检查器 ty 发布 1.0，OpenAI 已将其作为默认工具，速度提升 24 倍。"
+broadcast: "Astral 的 Python 类型检查器 ty 发布了 1.0，正式推荐在生产环境使用，OpenAI 已经把它作为默认工具，覆盖数百万行关键代码。内部迁移后中位速度提升二十四倍，峰值内存下降七成多，这意味着类型检查可以更频繁地放进编辑循环和持续集成里，不用再为耗时做取舍。它还内置了 Django 支持，但要配合安装对应的类型包。"
+tags: [python, type-checker, astral, openai]
+---
+
+- ty 达到 1.0，Astral 正式"推荐生产环境使用"，并成为 OpenAI 默认且部署最广的类型检查器，覆盖数百万行关键 Python 代码。对 agent 工具链的含义：Python 静态检查有了可放心默认开启的快速选项。
+- 内部迁移到 ty 后，中位速度提升 24 倍、峰值内存下降 73%。对开发者的含义：类型检查可以更频繁地放进编辑循环和 CI，而不必为耗时做取舍。
+- 内置 Django 支持，但需同时安装 django-types 包。对工具链的含义：框架级类型覆盖仍依赖社区类型包配合，集成时需确认依赖。
+
+---
+
+> 原文：[ty 1.0](https://simonwillison.net/2026/Dec/1/ty/) · 作者 Simon Willison

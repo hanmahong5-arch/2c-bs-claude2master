@@ -1,16 +1,16 @@
 {
   "lastSeen": {
-    "anthropics/claude-code": "v2.1.333",
-    "openai/codex": "rust-v0.172.0",
+    "anthropics/claude-code": "v2.1.334",
+    "openai/codex": "rust-v0.173.0",
     "Aider-AI/aider": "v0.86.0",
     "cline/cline": "v4.1.28",
     "block/goose": "v1.61.1",
     "sst/opencode": "v2.4.3",
     "RooCodeInc/Roo-Code": "v3.54.0",
-    "google-gemini/gemini-cli": "v0.71.1",
-    "openclaw/openclaw": "v2026.11.13",
+    "google-gemini/gemini-cli": "v0.72.0",
+    "openclaw/openclaw": "v2026.12.1",
     "zeroclaw-labs/zeroclaw": "v0.9.0",
-    "NousResearch/hermes-agent": "v0.23.5"
+    "NousResearch/hermes-agent": "v0.23.6"
   },
   "trendingSeen": [
     "pewdiepie-archdaemon/odysseus",
@@ -264,7 +264,11 @@
     "huami1314/GestaltX",
     "EL4CTEO/fast-anything",
     "Ciao1019/ArcMD",
-    "Nwflower/Reims-Go"
+    "Nwflower/Reims-Go",
+    "4lwayz/portwatch-vi",
+    "KKKKhazix/agent-autoloop",
+    "readmet3xt-lab/foxhound",
+    "Koimsurai/Arke"
   ],
   "practicesSeen": {
     "anthropic-engineering": [
@@ -391,7 +395,7 @@
     "hermes-guides": []
   },
   "practicesLastPolled": {
-    "anthropic-engineering": "2026-12-01",
+    "anthropic-engineering": "2026-12-02",
     "claude-code-docs": "2026-11-27",
     "openai-codex-blog": "2026-11-27",
     "openclaw-concepts": "2026-11-27",
@@ -886,7 +890,12 @@
       "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
       "https://simonwillison.net/2026/Nov/28/datasette-charts/",
       "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
-      "https://simonwillison.net/2026/Nov/30/week-progress/"
+      "https://simonwillison.net/2026/Nov/30/week-progress/",
+      "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+      "https://simonwillison.net/2026/Dec/1/datasette-2/",
+      "https://simonwillison.net/2026/Dec/1/ty/",
+      "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
+      "https://simonwillison.net/2026/Dec/1/datasette/"
     ],
     "lilianweng": [
       "https://lilianweng.github.io/posts/2025-05-01-thinking/",
@@ -1130,7 +1139,9 @@
       "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
       "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
       "https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/",
-      "https://latent.space/p/canva/"
+      "https://latent.space/p/canva/",
+      "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+      "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/"
     ],
     "interconnects": [
       "https://www.interconnects.ai/p/farewell-ai2",
@@ -1181,7 +1192,8 @@
       "https://www.interconnects.ai/p/was-i-wrong-about-open-models-and",
       "https://www.interconnects.ai/p/how-well-can-we-measure-open-model",
       "https://www.interconnects.ai/p/open-source-ai-without-jensen",
-      "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post"
+      "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post",
+      "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model"
     ],
     "karpathy": [
       "http://karpathy.github.io/2026/02/12/microgpt/",
@@ -1289,7 +1301,8 @@
       "https://www.oneusefulthing.org/p/the-overhang",
       "https://www.oneusefulthing.org/p/the-dot-and-the-swarm",
       "https://www.oneusefulthing.org/p/30-months-on-the-exponential-in-charts",
-      "https://www.oneusefulthing.org/p/fable-52-and-jagged-agi"
+      "https://www.oneusefulthing.org/p/fable-52-and-jagged-agi",
+      "https://www.oneusefulthing.org/p/the-organizational-ai-gap"
     ],
     "importai": [
       "https://importai.substack.com/p/import-ai-459-ai-oversight-is-difficult",
@@ -1673,7 +1686,10 @@
       "https://openai.com/index/openai-aws-reinvent-2026",
       "https://openai.com/business/customer-stories/netomi-2026",
       "https://openai.com/index/people-must-remain-in-control-of-the-future",
-      "https://openai.com/business/customer-stories/smart-biz-it-dots"
+      "https://openai.com/business/customer-stories/smart-biz-it-dots",
+      "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "https://openai.com/index/expanding-our-salesforce-partnership",
+      "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
     ],
     "deepmind": [
       "https://deepmind.google/blog/were-launching-the-google-deepmind-accelerator-program-in-asia-pacific-to-tackle-environmental-risks/",
@@ -1747,7 +1763,10 @@
       "https://deepmind.google/blog/introducing-gemini-4-neon/",
       "https://deepmind.google/blog/genie-4-is-now-available/",
       "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
-      "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/"
+      "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+      "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+      "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+      "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/"
     ],
     "hf-blog": [
       "https://huggingface.co/blog/Dharma-AI/direct-preference-optimization-beyond-chatbots",
@@ -1930,7 +1949,12 @@
       "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
       "https://huggingface.co/blog/video-trainium3",
       "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
-      "https://huggingface.co/blog/training-swarms"
+      "https://huggingface.co/blog/training-swarms",
+      "https://huggingface.co/blog/allenai/molmoweb2",
+      "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+      "https://huggingface.co/blog/voice-code-bench",
+      "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
     ],
     "anthropic-news": [
       "https://www.anthropic.com/news/claude-opus-4-8",
@@ -2063,23 +2087,23 @@
     ]
   },
   "blogsLastPolled": {
-    "simonwillison": "2026-12-01",
+    "simonwillison": "2026-12-02",
     "lilianweng": "2026-11-27",
-    "latentspace": "2026-12-01",
-    "interconnects": "2026-12-01",
-    "karpathy": "2026-11-29",
-    "raschka": "2026-11-29",
-    "eugeneyan": "2026-11-29",
+    "latentspace": "2026-12-02",
+    "interconnects": "2026-12-02",
+    "karpathy": "2026-12-02",
+    "raschka": "2026-12-02",
+    "eugeneyan": "2026-12-02",
     "chiphuyen": "2026-11-27",
-    "oneusefulthing": "2026-11-30",
+    "oneusefulthing": "2026-12-02",
     "importai": "2026-11-25",
     "thezvi": "2026-11-25",
-    "openai-news": "2026-12-01",
-    "deepmind": "2026-11-30",
-    "hf-blog": "2026-11-30",
-    "anthropic-news": "2026-12-01",
-    "steipete": "2026-11-30",
-    "openclaw-blog": "2026-11-30"
+    "openai-news": "2026-12-02",
+    "deepmind": "2026-12-02",
+    "hf-blog": "2026-12-02",
+    "anthropic-news": "2026-12-02",
+    "steipete": "2026-12-02",
+    "openclaw-blog": "2026-12-02"
   },
   "_note": "Tracked by scripts/radar/fetch-releases.sh + fetch-practices.ts + fetch-blogs.ts; updated atomically with each new changelog MDX commit."
 }

@@ -1,0 +1,23 @@
+---
+slug: 2026-12-01-blog-simonwillison-datasette-1-0a46
+title: "datasette 1.0a46 — Datasette 1.0a46 支持大 CSV 导入，并新增反向外键行展示"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/1/datasette-2/
+publishedAt: 2026-12-01
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette 1.0a46 支持大 CSV 导入，并新增反向外键行展示"
+broadcast: "这次更新最实用的是大 CSV 导入，批量数据能更快灌进 SQLite，工具链更顺手。另一个变化是行页面会直接列出指向这条记录的外键行，看单条数据时就能知道谁引用了它，少写额外查询。对做数据浏览层和 agent 的人来说，外键关系可以变成页面默认信息，不用再靠手写关联。"
+tags: [datasette, sqlite, csv-import, foreign-keys]
+---
+
+- 这个 alpha 版的核心新功能是**大 CSV 导入**，作者用新 advent calendar 系列的第一支视频做了演示；对需要把批量数据快速灌进 SQLite 的工具链来说，导入路径变得更实用。
+- 行页面现在会列出**指向该行的多对一外键行**，格式与新的多对多功能类似；这意味着 agent 或开发者查看单条记录时，能直接看到哪些数据引用了它，减少额外查询。
+- 作者以 legislators 数据库中 Alexandria Ocasio-Cortez 的页面为例展示该效果；对构建数据浏览层的人来说，这提示外键关系可以成为页面默认信息，而不必靠手写 join。
+
+---
+
+> 原文：[datasette 1.0a46](https://simonwillison.net/2026/Dec/1/datasette-2/) · 作者 Simon Willison

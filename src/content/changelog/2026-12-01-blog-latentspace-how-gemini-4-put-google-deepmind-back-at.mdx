@@ -1,0 +1,23 @@
+---
+slug: 2026-12-01-blog-latentspace-how-gemini-4-put-google-deepmind-back-at
+title: "How Gemini 4 Put Google DeepMind Back at the Frontier — — Google DeepMind 的 Melvin Johnson 和 Omar "
+source: "Latent Space"
+sourceUrl: https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/
+publishedAt: 2026-12-01
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Latent Space"
+hook: "Google DeepMind 的 Melvin Johnson 和 Omar Sanseviero 详解 Gemini 4 如何学会做真实工程工作，以及内部 10 万+ Antigravity 用户如何塑造后训练。"
+broadcast: "Google DeepMind 的两位工程师最近讲了他们新一代模型是怎么学会做真实工程工作的，关键就在后训练。后训练不只提升能力，还决定模型的行为和好不好用，所以做 agent 的开发者得在工具链里给后训练反馈留出接口。还有个细节值得注意：补丁逻辑对，也可能因为格式或上下文合不进去，代码生成后得加一道合并性校验。他们内部十万多用户的使用反馈，也直接参与了后训练。"
+tags: [gemini-4, post-training, agent-engineering, google-deepmind]
+---
+
+- **后训练决定能力、行为和可用性**：文章指出后训练不仅提升模型能力，还塑造其行为与可用性，这意味着 agent 开发者需在工具链中为后训练反馈留出接口。
+- **正确补丁仍可能无法通过可合并性测试**：即使补丁逻辑正确，也可能因格式或上下文问题无法合并，这提醒 agent 在代码生成后需加入合并性校验环节。
+- **10 万+ 内部 Antigravity 用户影响后训练**：Google 内部大规模用户使用 Antigravity 工具，其反馈直接用于模型后训练和 TPU 协同设计，表明真实用户数据对 agent 迭代至关重要。
+
+---
+
+> 原文：[How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero](https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/) · 作者 Latent Space
