@@ -1,0 +1,23 @@
+---
+slug: 2026-12-03-blog-openclaw-blog-openclaw-can-now-run-on-postgres-should-you
+title: "OpenClaw can now run on Postgres, should you make the — OpenClaw 新增 Postgres 后端，但 SQLite 仍是默认，作者"
+source: "OpenClaw"
+sourceUrl: https://openclaw.ai/blog/openclaw-runs-on-postgres/
+publishedAt: 2026-12-03
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "OpenClaw"
+hook: "OpenClaw 新增 Postgres 后端，但 SQLite 仍是默认，作者帮你判断是否该切换"
+broadcast: "OpenClaw 新增了 Postgres 后端，但要注意，SQLite 仍然是本地存储的默认选项，现有部署不用迁移，升级也不会强制改变存储层。那为什么值得关注？因为用上 Postgres 后，运维者可以把网关数据放到独立的数据库服务器上管理，适合集中运维或多实例共享数据的场景。作者其实是在帮运维者做取舍判断，不是默认推荐；对工具链开发者来说，接入时应该把存储后端当作可配置项，而不是硬编码。"
+tags: [openclaw, postgres, sqlite, storage-backend]
+---
+
+- 文章明确 SQLite 仍是本地存储的默认选项，Postgres 只是新增的可选后端，这意味着现有本地部署无需迁移，升级不会强制改变存储层。
+- 使用 Postgres 后，运维者可以把 Gateway 数据放到独立的数据库服务器上管理，对需要集中运维或多实例共享数据的场景更有意义。
+- 作者在标题里直接抛出「该不该切换」的问题，说明这是面向运维者的取舍判断，而不是默认推荐；对工具链开发者而言，接入时应把存储后端当作可配置项而非硬编码。
+
+---
+
+> 原文：[OpenClaw can now run on Postgres, should you make the switch?](https://openclaw.ai/blog/openclaw-runs-on-postgres/) · 作者 OpenClaw

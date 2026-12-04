@@ -1,0 +1,23 @@
+---
+slug: 2026-11-30-blog-hf-blog-autofa-towards-targeted-ai-improvement
+title: "AutoFA: Towards Targeted AI Improvement — Hugging Face 与 NVIDIA 提出 AutoFA，用自动化反馈回路"
+source: "Hugging Face"
+sourceUrl: https://huggingface.co/blog/nvidia/autofa
+publishedAt: 2026-11-30
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Hugging Face"
+hook: "Hugging Face 与 NVIDIA 提出 AutoFA，用自动化反馈回路定向改进 AI 模型，而非盲目扩大规模。"
+broadcast: "Hugging Face 和 NVIDIA 提出了一个叫 AutoFA 的方法，用自动化反馈回路来定向改进 AI 模型，而不是一味堆参数和数据。它先找出模型具体哪里不行，再针对性地优化，避免把资源浪费在已经表现不错的能力上。对国内开发者和 agent 开发者来说，这意味着评估和改进能形成闭环，模型迭代可以更像持续集成流程，工具链里也得内建可自动化的反馈信号。"
+tags: [autofa, model-improvement, automation, hugging-face]
+---
+
+- **AutoFA 的核心思路**：文章提出用自动化反馈机制定位模型短板并针对性优化，而不是一味堆参数或数据。对 agent 开发者意味着：评估与改进可以形成闭环，工具链需要内建可自动化的反馈信号。
+- **定向改进优于泛化训练**：方法强调先识别具体失败模式，再施加改进，避免资源浪费在已经表现良好的能力上。对工具链的含义是：评测指标要足够细粒度，才能驱动自动化决策。
+- **工程化落地**：AutoFA 把改进流程做成可复用的自动化管线，减少人工调参介入。对开发者的含义是：模型迭代可以更像 CI 流程，持续反馈、持续修正。
+
+---
+
+> 原文：[AutoFA: Towards Targeted AI Improvement](https://huggingface.co/blog/nvidia/autofa) · 作者 Hugging Face

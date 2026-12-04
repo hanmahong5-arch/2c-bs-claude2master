@@ -1,0 +1,23 @@
+---
+slug: 2026-12-03-blog-simonwillison-creating-tables-and-data-entry-in-datasette-datasette
+title: "Creating tables and data entry in Datasette (Datasette — Datasette 现在能直接在界面里建表、录数据、改表结构，还支持外键和多对多"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/
+publishedAt: 2026-12-03
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette 现在能直接在界面里建表、录数据、改表结构，还支持外键和多对多关系。"
+broadcast: "Datasette 现在能直接在界面里建表、录数据、改表结构，还支持外键和多对多关系，不再只是只读浏览工具。它还新增了标签列设置，别的表引用这张表时能自动知道用哪些列概括这一行，省掉展示层的额外配置。对做关系型数据工具链的开发者来说，这能少写不少配置。"
+tags: [datasette, sqlite, data-entry, uv]
+---
+
+- 视频演示了在 Datasette 中创建表、插入与更新数据、修改表结构，以及设置外键和多对多关系，说明它正从只读浏览工具扩展到可写的数据录入界面。
+- 新增的「label column」设置（Datasette 1.0a47 引入）让表被其他表引用时，Datasette 知道用哪些列来概括该行，对构建关系型数据工具链的开发者来说，这减少了展示层的额外配置。
+- 作者用 `uvx --pre datasette sightings.db --create --root` 免安装启动：`--pre` 取最新 alpha，`--create` 在库不存在时自动建库，`--root` 输出可直接以 root 登录的 URL，保证建表和写数据的权限。
+
+---
+
+> 原文：[Creating tables and data entry in Datasette (Datasette Advent Day 3)](https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/) · 作者 Simon Willison

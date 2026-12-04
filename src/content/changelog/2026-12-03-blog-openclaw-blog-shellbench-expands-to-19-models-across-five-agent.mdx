@@ -1,0 +1,23 @@
+---
+slug: 2026-12-03-blog-openclaw-blog-shellbench-expands-to-19-models-across-five-agent
+title: "ShellBench expands to 19 models across five agent — 19 个模型在五种 agent harness 下跑日常任务，揭示正确率、可复现"
+source: "OpenClaw"
+sourceUrl: https://openclaw.ai/blog/shellbench-december-update/
+publishedAt: 2026-12-03
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "OpenClaw"
+hook: "19 个模型在五种 agent harness 下跑日常任务，揭示正确率、可复现性与 token 成本的分歧"
+broadcast: "最近有一项研究把十九个模型放进五种不同的 agent 执行框架里跑日常任务，同时记录答得对不对、结果能不能复现，以及 token 花了多少。它真正想说的是，同一模型换个框架，表现会被分开测量，所以选模型不能只看单次答对，也不能直接套用别处的结论。对国内做 agent 的开发者来说，框架选型和模型选型得放在一起评估，还要按自己的成本约束去复核。"
+tags: [agent-benchmark, agent-harness, token-cost, reproducibility]
+---
+
+- ShellBench 十二月研究把 19 个模型放进五种 agent harness 中执行日常 agent 任务，并同时记录正确性、结果可复现性与 token 成本三项指标。对工具链的含义：评测 agent 不能只看单次答对，harness 配置本身就是变量。
+- 研究关注的是正确回答、可重复结果与 token 成本三者出现分歧的位置，而非单一排行榜分数。对开发者的含义：选模型时要按自身 harness 和成本约束复核，不能直接套用跨 harness 的结论。
+- 覆盖范围从模型扩展到五种 agent harness，说明同一模型在不同执行框架下表现会被分开测量。对 agent 构建者的含义：harness 选型与模型选型需要一起评估。
+
+---
+
+> 原文：[ShellBench expands to 19 models across five agent harnesses](https://openclaw.ai/blog/shellbench-december-update/) · 作者 OpenClaw

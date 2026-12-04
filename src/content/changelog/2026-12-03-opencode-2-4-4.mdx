@@ -1,0 +1,23 @@
+---
+slug: 2026-12-03-opencode-2-4-4
+title: "opencode v2.4.4 — 插件可直接应答模型 HTTP 请求，网关与 mock 更易实现"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.4.4
+publishedAt: 2026-12-03
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "插件可直接应答模型 HTTP 请求，网关与 mock 更易实现"
+broadcast: "这次更新里，插件可以直接应答模型的网络请求了，自定义网关、模拟服务和请求拦截都不用再绕路，模型调用层能做成可插拔的拦截点。另外新增了工具和权限的托管策略，命令解析不了时会强制提示，不会默认放行。对做 agent 的国内开发者来说，接入和调试都更省事。"
+insight: "这次 v2.4.4 对现有用户来说值得升级，重点在 session.http.request 钩子能直接设置 event.response 返回模型 HTTP 响应，做自定义网关或 mock 的可以少绕一层。现有 hook 配置需要检查：若依赖旧命令淘汰时删除已保存输出，或仍用 outputPath 字段，要改成 fullOutputPath 并确认不再删除产物。国内走 newapi.lurus.cn 代理是否受影响，摘要未提及，无法判断。"
+tags: [http-hooks, permission-policy, shell-output, plugin-api]
+---
+
+- `session.http.request` 钩子可设置 `event.response` 直接返回模型 HTTP 响应，自定义网关、mock 与请求拦截无需再绕路；harness 可把模型调用层做成可插拔拦截点。
+- 新增 `experimental.tool.auto` 与 `experimental.permission.save` 托管策略动作，shell 拒绝策略生效时对无法解析的命令强制提示；权限判定需覆盖不可解析输入，不能默认放行。
+- 长 shell 输出截断时保留首尾，`outputPath` 更名为 `fullOutputPath`，旧命令淘汰不再删除已保存输出；harness 的上下文裁剪要保留可回溯的完整产物路径。
+
+---
+
+> 原文 release：[sst/opencode v2.4.4](https://github.com/anomalyco/opencode/releases/tag/v2.4.4)

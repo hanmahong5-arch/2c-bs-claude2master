@@ -1,0 +1,23 @@
+---
+slug: 2026-12-03-claude-code-2-1-335
+title: "claude-code v2.1.335 — 新增 harness"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.335
+publishedAt: 2026-12-03
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "新增 harness-audit 命令，可自动找出为旧模型写的 agent harness 代码并给出修复 diff"
+broadcast: "这次更新加了一个叫 harness 审计的命令，能自动扫出你为旧模型写的 agent 编排代码，比如循环上限、子代理、上下文管理这些地方，还会直接给出修复用的 diff。对国内做 agent 的开发者来说，这意味着模型升级后不用再手工翻代码，可以批量审计、把对模型能力的假设显式写清楚，迁移成本会低不少。"
+insight: "这次 v2.1.335 最值得动手的是 harness-audit：如果你手上还有为旧模型写的循环上限、子代理、上下文管理或会话启动代码，建议先跑一遍扫描，按它给出的 diff 修，不必等下次模型升级再返工。Interrupt hook 和 session.stop 的 source、via 字段属于新增能力，现有 prompt 和 hook 配置不改也能继续用，想区分人为打断与系统终止再补。国内走 newapi.lurus.cn 代理不受影响，照常升级即可。"
+tags: [harness-audit, interrupt-hook, session-events, agent-harness]
+---
+
+- 新增 `/claude-api harness-audit`：扫描循环上限、子代理、上下文管理、注入提醒、会话启动代码等旧模型 harness 写法，并以 diff 形式提出修复；harness 设计应把模型能力假设显式化，便于随模型升级批量审计。
+- 新增 `Interrupt` hook 事件，触发时说明是人、其他会话还是系统中断；harness 可据此区分用户主动打断与系统级终止，做不同的清理与状态记录。
+- `session.stop` mod 事件新增 `source` 与 `via` 字段，标明 Stop 由谁发出、如何到达；多入口 harness 可据此归因停止来源，避免把外部停止误判为正常结束。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.335](https://github.com/anthropics/claude-code/releases/tag/v2.1.335)

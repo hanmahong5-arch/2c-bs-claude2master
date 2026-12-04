@@ -1,0 +1,23 @@
+---
+slug: 2026-12-02-blog-simonwillison-datasette-1-0a47
+title: "datasette 1.0a47 — Datasette 1.0a47 让表格列可拖拽排序、关系列可混排，并支持自定义"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/2/datasette/
+publishedAt: 2026-12-02
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette 1.0a47 让表格列可拖拽排序、关系列可混排，并支持自定义关联行标签模板"
+broadcast: "数据浏览工具 Datasette 发布新版本，表格列现在能直接拖拽排序，新顺序会写进网址并自动记住，下次打开还是原样。关联行和普通列也能混排，展示逻辑统一了。对国内做数据工具和 agent 的开发者来说，可复现的网址状态方便分享和脚本化访问，关联行标签还能用模板跨列组合，非开发者也能自己配置。"
+tags: [datasette, data-exploration, ui, release]
+---
+
+- 多对一关联行现在与多对多行在表页上以相同方式呈现，关系列不再固定排在末尾，可与普通列混排。对构建数据浏览工具的开发者而言，这意味着表结构展示逻辑可以统一，减少两套渲染路径。
+- 桌面端支持直接拖拽列调整顺序，无需打开单独的排序弹窗；新顺序会写入 URL 并保存到 localStorage，回到该表时自动恢复。对 agent 或自动化工具链来说，可复现的 URL 状态便于分享和脚本化访问。
+- 关联行标签支持模板配置，例如 `{first_name} {last_name}` 可跨多列组合标签，且该模板可在 UI 中设置。这让非开发者也能自定义关联数据的展示方式，降低配置门槛。
+
+---
+
+> 原文：[datasette 1.0a47](https://simonwillison.net/2026/Dec/2/datasette/) · 作者 Simon Willison

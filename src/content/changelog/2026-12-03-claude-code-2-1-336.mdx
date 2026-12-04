@@ -1,0 +1,23 @@
+---
+slug: 2026-12-03-claude-code-2-1-336
+title: "claude-code v2.1.336 — 企业管控钩子与状态行下发，agent 权限边界更可控"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.336
+publishedAt: 2026-12-03
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "企业管控钩子与状态行下发，agent 权限边界更可控"
+broadcast: "这次更新把企业控制台的钩子和状态行下发给本地工具，组织级钩子成了可远程配置的拦截层，不再是本地静态设置。对国内做 agent 的团队来说，权限边界更可控了，但也得注意：托管钩子和凭证助手不再收到组织设置的网关地址，不能再假设所有子进程共用同一个入口。"
+insight: "这次 v2.1.336 的核心变化是组织级 hooks 与状态行可远程下发，且托管 hooks、MCP 服务器与凭证助手不再继承组织设置的 ANTHROPIC_BASE_URL。对现有用户来说，若你依赖本地 hooks 静态配置，升级后需确认组织钩子会作为拦截层叠加生效，建议先在小范围验证再全量升级；走 newapi.lurus.cn 代理的国内用户要注意 base URL 作用域收窄，托管子进程可能不再自动指向代理地址，需在各自配置中显式指定，否则可能出现请求走错网关的情况。"
+tags: [enterprise-admin, hooks, managed-settings, base-url]
+---
+
+- 企业控制台下发的设置新增 hooks 与状态行，含控制台已保存的 hooks；harness 需把组织级钩子当作可远程配置的拦截层，而非本地静态配置。
+- 新增 `allowedAdminConsoleOrgUUIDs`，登录后应用组织设置但仍允许 API key 与 token，区别于 `forceLoginOrgUUID`；harness 设计需区分“强制登录”与“仅套用配置”两种管控强度。
+- 托管 hooks、MCP 服务器与凭证助手不再收到组织设置的 `ANTHROPIC_BASE_URL`；说明 base URL 的作用域被收窄，harness 不能假设所有子进程共享同一网关地址。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.336](https://github.com/anthropics/claude-code/releases/tag/v2.1.336)

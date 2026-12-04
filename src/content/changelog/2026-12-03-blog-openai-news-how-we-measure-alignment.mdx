@@ -1,0 +1,23 @@
+---
+slug: 2026-12-03-blog-openai-news-how-we-measure-alignment
+title: "How we measure alignment — OpenAI 说明对齐怎么测：静态评测、训练与部署监控、对抗审计各有盲区"
+source: "OpenAI"
+sourceUrl: https://openai.com/index/how-we-measure-alignment
+publishedAt: 2026-12-03
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "OpenAI"
+hook: "OpenAI 说明对齐怎么测：静态评测、训练与部署监控、对抗审计各有盲区"
+broadcast: "OpenAI 最近讲了他们怎么衡量对齐，把手段分成三类：静态评测、训练和部署期间的监控，还有对抗性审计，并且逐项说明每种能看到什么、在哪里会失效。这对做 agent 评测的人挺关键：光靠离线跑分覆盖不了部署期的风险，线上行为得当成持续信号来看，主动找漏洞的红队式检查也该进发布流程，而不是出事后再补。"
+tags: [alignment, evals, monitoring, ai-safety]
+---
+
+- 文章把对齐测量分成三类：静态评测、训练与部署期间的监控、对抗性审计，并逐项说明每种手段能揭示什么、在哪里失效。对做 agent 评测的人意味着，单靠离线 benchmark 不足以覆盖部署期风险。
+- 训练和部署阶段的监控被列为独立一环，而不是评测的附属品。这提示工具链需要把线上行为观测当作持续信号，而非一次性验收。
+- 对抗审计被单列，说明主动找漏洞与常规评测是互补关系。对开发者而言，红队式检查应进入发布流程，而不是事后补救。
+
+---
+
+> 原文：[How we measure alignment](https://openai.com/index/how-we-measure-alignment) · 作者 OpenAI

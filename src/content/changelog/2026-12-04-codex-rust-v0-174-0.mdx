@@ -1,0 +1,23 @@
+---
+slug: 2026-12-04-codex-rust-v0-174-0
+title: "codex rust-v0.174.0 — Codex 0.174 把 Cloud 会话、任务面板与权限审计搬进终端"
+source: openai/codex
+sourceUrl: https://github.com/openai/codex/releases/tag/rust-v0.174.0
+publishedAt: 2026-12-04
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "Codex 0.174 把 Cloud 会话、任务面板与权限审计搬进终端"
+broadcast: "Codex 这次更新把云端会话直接搬进了终端，你可以用命令行新建或恢复远端会话，还能按环境选择。同时新增的任务面板能并列查看本地和云端任务，状态和来源一目了然。状态查询也改成了分页报告，实时用量、速率限制和已确认权限都能直接查到、复制出来。对国内做 agent 的开发者来说，这意味着多任务编排和权限审计可以在同一个终端视图里完成。"
+insight: "这次 0.174 的核心是把 Cloud 会话、任务面板和权限审计搬进终端，对现有用户来说值得升级：`codex --cloud` 与 `resume --cloud` 让远端会话成为可恢复状态，`/status` 分页报告把用量、速率限制和已确认权限变成可查询事实。现有 prompt 和 hook 配置无需改动，但 harness 要把远端会话当一等状态处理。国内走 newapi.lurus.cn 代理不受影响，摘要未涉及代理层变化。"
+tags: [cloud-sessions, tui-workspace, permissions, status-report]
+---
+
+- 新增 `codex --cloud` 与 `codex resume --cloud`，可用 `--env` 选环境并按项目记忆选择；harness 需把远端会话当作可恢复的一等状态。
+- Agent Command Center 可并列浏览本地与 Cloud 任务，`features.tui_workspace` 下支持停靠与缩放；多任务编排要能在同一视图里区分来源与状态。
+- `/status` 改为分页报告，展示实时用量、速率限制与当前会话已确认权限；权限与配额应作为可查询、可复制的运行时事实暴露。
+
+---
+
+> 原文 release：[openai/codex rust-v0.174.0](https://github.com/openai/codex/releases/tag/rust-v0.174.0)

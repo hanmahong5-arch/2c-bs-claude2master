@@ -1,0 +1,23 @@
+---
+slug: 2026-12-03-blog-simonwillison-datasette-graphql-3-1a0
+title: "datasette-graphql 3.1a0 — Datasette 的 GraphQL 插件 3.1a0：查询按登录身份执行，支"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/3/datasette-graphql/
+publishedAt: 2026-12-03
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette 的 GraphQL 插件 3.1a0：查询按登录身份执行，支持鉴权实例"
+broadcast: "Datasette 的 GraphQL 插件出了新版本，现在查询会按登录身份执行，带 token 的自动化客户端能直接查受保护的实例和表，不用再绕过鉴权，这对 agent 工具链挺关键。内置调试界面也升级了，子路径部署和纯浏览器环境里都能把查询发到正确端点，不用手工改地址。作者还特意停在某个版本，因为更新的界面在手机上跑不好。"
+tags: [datasette, graphql, graphiql, authentication]
+---
+
+- GraphQL 查询现在以已登录 actor 的身份运行，因此可以在需要认证的实例和表上工作，无论 actor 是通过 cookie 还是 API token 登录（#97）。对 agent 工具链的含义：自动化客户端只要带上 token，就能直接查询受保护的 Datasette 端点，不必再绕过鉴权。
+- 内置 GraphiQL 从 1.5.1 升级到 4.1.2（#106），并且当 Datasette 配置了 base_url 时，GraphiQL 会把查询发到正确的端点，Datasette Lite 中也是如此。对开发者的含义：在子路径部署和纯浏览器环境里调试 GraphQL 都不再需要手工改地址。
+- 作者特意停在 GraphiQL 4.1.2，因为 5 和 6 用 Monaco 替换了 CodeMirror，而 Monaco 在手机上仍没有好的运行方案。对工具选型的含义：移动端可用性会直接限制依赖升级的上限。
+
+---
+
+> 原文：[datasette-graphql 3.1a0](https://simonwillison.net/2026/Dec/3/datasette-graphql/) · 作者 Simon Willison

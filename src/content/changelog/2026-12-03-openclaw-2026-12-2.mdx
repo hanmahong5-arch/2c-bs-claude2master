@@ -1,0 +1,23 @@
+---
+slug: 2026-12-03-openclaw-2026-12-2
+title: "openclaw v2026.12.2 — 更新不再卡盘、Gateway 不再假死、压缩后长聊可续"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.2
+publishedAt: 2026-12-03
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "更新不再卡盘、Gateway 不再假死、压缩后长聊可续"
+broadcast: "这次更新主要解决三个卡顿问题：原地更新不再要求完整复制状态，插件通告也不再阻塞收尾，磁盘紧张时不容易失败；超长错误信息和超大目录读取不再拖住网关或挂起新会话；小上下文窗口的聊天在压缩后能恢复，首个请求不再被误判为溢出。对做 agent 的国内开发者来说，这些改动提醒我们，更新流程要和状态拷贝解耦，错误路径和文件访问要设上限，还要区分首次请求和真实溢出。"
+insight: "这次 v2026.12.2 值得升级，重点不是新功能，而是修掉了更新卡盘、Gateway 假死和小窗口压缩后长聊断掉这三类实际痛点。现有用户直接原地更新即可，更新流程已与状态拷贝解耦，磁盘紧张时也不易失败。prompt 和 hook 配置不用改，摘要里没有涉及配置变更。国内走 newapi.lurus.cn 代理的用户，摘要未提及代理相关变化，按现有方式使用即可，升级后主要受益是会话更稳、错误路径不再拖住全局。"
+tags: [gateway-reliability, update-flow, context-compaction, agent-harness]
+---
+
+- 原地更新不再要求完整复制状态，插件通告也不再阻塞更新收尾；harness 设计上应把更新流程与状态拷贝解耦，避免磁盘紧张时失败。
+- 超长 provider 错误信息、超大目录缺失文件读取、worktree 上限不再拖住 Gateway 或挂起新会话；harness 需对错误路径与文件访问设上限，防止单点阻塞全局。
+- 小上下文窗口的聊天在压缩后可恢复，首个请求不再被误判为溢出；harness 应区分首次请求与真实溢出，并让压缩在可用模型上执行。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.2](https://github.com/openclaw/openclaw/releases/tag/v2026.12.2)
