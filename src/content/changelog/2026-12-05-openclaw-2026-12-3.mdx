@@ -1,0 +1,23 @@
+---
+slug: 2026-12-05-openclaw-2026-12-3
+title: "openclaw v2026.12.3 — 插件安装安全与模型回退修复，值得关注"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.3
+publishedAt: 2026-12-05
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "插件安装安全与模型回退修复，值得关注"
+broadcast: "这次更新主要修了三件事。插件安装被中断后，在能力获批之前不会加载，等于给插件加了道审批门禁。模型调用工具卡住时能恢复，主模型续不上会尝试备用，限流后也不会重复执行命令。另外停止操作现在精确作用于当前运行轮次，还会报告停掉了什么。对做 agent 的开发者来说，这些改动直接关系到插件安全和回退时的副作用控制。"
+insight: "这次 v2026.12.3 的改动集中在插件安装安全、模型回退和 Stop 语义三处，都是运行时行为修复，不涉及 prompt 或 hook 配置格式变更，现有配置无需改动。是否升级取决于你是否踩过中断安装插件被提前加载、回退时命令重复执行或 Stop 误伤排队消息的问题，有则值得升。摘要未提及代理或接口层变化，国内走 newapi.lurus.cn 的用户按现有方式使用即可，升级前建议先小范围验证。"
+tags: [plugin-safety, model-fallback, turn-control, agent-harness]
+---
+
+- **插件安装安全**：中断安装的插件在能力获批前无法加载（#211376）。harness 设计需将插件能力审批作为加载前置门禁。
+- **模型回退不重复命令**：模型在工具调用卡住时可恢复，CLI 模型无法续跑时尝试备用，限流后不重跑命令（#209416、#210587、#210904）。harness 需记录工具调用状态，回退时避免副作用重复执行。
+- **Stop 精确作用于运行轮次**：即使运行无聊天来源也能停止，并报告停止内容，保留未被该轮接受的排队消息（#211205、#208887、#210632）。harness 的取消语义应绑定轮次而非会话，并区分已接受与待处理消息。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.3](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3)

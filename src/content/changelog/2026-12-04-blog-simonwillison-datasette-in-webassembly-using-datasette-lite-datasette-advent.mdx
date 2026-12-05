@@ -1,0 +1,23 @@
+---
+slug: 2026-12-04-blog-simonwillison-datasette-in-webassembly-using-datasette-lite-datasette-advent
+title: "Datasette in WebAssembly using Datasette Lite — Datasette 用 WebAssembly 跑进浏览器，服务端 Python"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/4/datasette-lite/
+publishedAt: 2026-12-04
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette 用 WebAssembly 跑进浏览器，服务端 Python 应用无需后端即可运行"
+broadcast: "有个叫 Datasette 的数据工具，现在借助网页汇编技术，把原本跑在服务器上的 Python 应用整个搬进了浏览器，不用再部署后端。它演示了直接加载松鼠普查数据、查询并出地图，说明静态托管就能承载交互式数据应用，省去服务器运维。对国内开发者和 agent 工具链来说，这类轻量数据探索工具可以零安装分发，试用和集成门槛都降低了。"
+tags: [datasette, webassembly, pyodide, browser-data]
+---
+
+- Datasette Lite 借助 WebAssembly 与 Pyodide，把原本服务端的 Datasette Python 应用整体搬进浏览器运行，无需部署后端。对 agent 与工具链的含义：轻量数据探索工具可以零安装分发，降低试用与集成门槛。
+- 文中演示用 2019 年松鼠普查数据在 Datasette Lite 里直接出地图，说明浏览器内即可完成加载数据、查询与可视化。对开发者的含义：静态托管即可承载交互式数据应用，省去服务器运维。
+- 作者指向 Datasette Lite 文档，说明该工具支持多种选项，覆盖不同使用方式。对工具链的含义：能力边界以文档为准，接入前应先核对支持范围而非假设与完整版一致。
+
+---
+
+> 原文：[Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)](https://simonwillison.net/2026/Dec/4/datasette-lite/) · 作者 Simon Willison

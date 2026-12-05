@@ -1,0 +1,23 @@
+---
+slug: 2026-12-04-goose-1-62-0
+title: "goose v1.62.0 — 无 release notes，仅版本号变更，30 秒可跳过"
+source: block/goose
+sourceUrl: https://github.com/aaif-goose/goose/releases/tag/v1.62.0
+publishedAt: 2026-12-04
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "无 release notes，仅版本号变更，30 秒可跳过"
+broadcast: "这次 block/goose 发布了一个新版本，但官方没有提供任何更新说明，只挂了个版本号。对做 agent 开发的国内同学来说，这意味着你没法判断它到底改了什么、有没有兼容性风险，升级前最好自己比对提交记录，或者先锁定版本做回归测试。如果你有自动化升级流水线，遇到这种没有说明的发布，建议当成需要人工确认的信号来处理。"
+insight: "这次 v1.62.0 只有版本号、没有任何 release notes，我的判断是现有用户不必急着升级，先锁住当前版本更稳妥。摘要里明确说了无法确认新增功能或修复项，也判断不了兼容性风险，所以 prompt 和 hook 配置暂时不用改，等能比对提交记录、跑完回归测试再说。国内走 newapi.lurus.cn 代理的用户同样不受影响，因为这次连变更说明都没有，没有需要同步适配的内容。自动化升级流水线应把缺失 notes 当人工确认信号，别自动跟进。"
+tags: [release-notes, versioning, agent-harness, upgrade-safety]
+---
+
+- 发布内容：v1.62.0 未提供任何 release notes，无法确认新增功能或修复项。对 agent harness 设计的含义：无法据此评估能力变化，升级前需自行比对提交记录。
+- 版本标识：仅有 tag 与标题 v1.62.0，无变更说明。对 agent harness 设计的含义：依赖方难以判断兼容性风险，建议锁定版本并做回归测试。
+- 信息缺口：仓库与发布页均无说明文本。对 agent harness 设计的含义：自动化升级流水线应把缺失 notes 视为需人工确认的信号。
+
+---
+
+> 原文 release：[block/goose v1.62.0](https://github.com/aaif-goose/goose/releases/tag/v1.62.0)

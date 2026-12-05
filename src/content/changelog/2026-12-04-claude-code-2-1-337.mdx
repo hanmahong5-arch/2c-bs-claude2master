@@ -1,0 +1,23 @@
+---
+slug: 2026-12-04-claude-code-2-1-337
+title: "claude-code v2.1.337 — 插件可从 git 地址直接安装，MCP 服务器新增 built_in 标记，后台"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.337
+publishedAt: 2026-12-04
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "插件可从 git 地址直接安装，MCP 服务器新增 built_in 标记，后台技能可脱离会话运行"
+broadcast: "这次更新里，插件可以直接从 git 地址安装，填完地址装好就能用，不用再折腾本地路径。另外，MCP 服务器详情多了个内置标记，能区分系统自带和用户自己添加的服务器，其中部分内置的还能执行命令、控制电脑，做授权和审计时得留意。后台技能也能脱离会话单独跑了，但技能声明里可以设置成留在对话内。"
+insight: "这次 v2.1.337 对普通用户的实际影响有限，不必急着升级：插件支持 git 地址安装、MCP 新增 built_in 标记、技能可后台运行，都是面向 harness 与插件作者的能力，现有 prompt 和 hook 配置无需改动。国内走 newapi.lurus.cn 代理的用户也不受影响，摘要里没有任何涉及代理或鉴权变更的内容。建议等有插件安装或后台技能需求时再升。"
+tags: [plugin-install, mcp, background-tasks, hooks]
+---
+
+- `/plugin install <git address>` 支持 `git@`、`https://`、`owner/repo` 三种地址，装完即可使用；harness 需要把插件来源抽象为可解析的地址，而不是本地路径。
+- hooks 收到的 MCP 服务器详情新增 `built_in` 字段，Claude Desktop 自带的服务器会带上它，其中部分能执行命令或控制电脑；harness 在授权与审计时应区分内置服务器与用户添加的服务器。
+- Desktop、cloud 与 Remote Control 会话中的运行中技能可“Run in background”，frontmatter 里 `background: false` 则留在对话内；harness 需要把技能执行与对话生命周期解耦，并支持按技能声明覆盖默认行为。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.337](https://github.com/anthropics/claude-code/releases/tag/v2.1.337)

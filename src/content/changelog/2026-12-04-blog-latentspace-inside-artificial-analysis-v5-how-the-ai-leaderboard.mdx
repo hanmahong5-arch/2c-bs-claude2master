@@ -1,0 +1,23 @@
+---
+slug: 2026-12-04-blog-latentspace-inside-artificial-analysis-v5-how-the-ai-leaderboard
+title: "Inside Artificial Analysis v5: How the AI Leaderboard — AI 排行榜如何避免被刷榜：Artificial Analysis v5 把六成"
+source: "Latent Space"
+sourceUrl: https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/
+publishedAt: 2026-12-04
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Latent Space"
+hook: "AI 排行榜如何避免被刷榜：Artificial Analysis v5 把六成权重换成私有测试集"
+broadcast: "AI 排行榜正在换一种做法：新版把六成权重改成私有测试集和留出答案，编码、科学、知识工作、通用能力各占相同份额，公开榜单的可信度开始依赖看不见的评分任务。对国内开发者来说，这意味着引用排名时要意识到可复现性下降；同时新开源的 token 路由网关能把榜单分数当成质量下限，再路由到最便宜的可选模型，让排名真正变成工程决策的输入。"
+tags: [ai-benchmarks, agent-evaluation, llm-routing, leaderboard]
+---
+
+- Intelligence Index v5 中 60% 的权重来自私有测试集或留出答案，编码、科学、知识工作、通用能力各占相同份额；这意味着公开榜单的可信度开始依赖不可见的评分任务，开发者引用排名时需要意识到其可复现性下降。
+- AA-Briefcase 的一次运行中，agent 在数据室里走了数百步、耗时约两小时才产出可评分的投行委员会 deck；token 成本可以预先估算，但轮数、上下文复用和成品质量才是有效对比维度，说明 agent 评测不能只看单价。
+- 团队新开源的 Tokedex 是 token 路由与网关，可用其基准分数设质量下限、再路由到最便宜的可选模型；这把榜单分数变成了工程决策的输入，而不是单纯的排名。
+
+---
+
+> 原文：[Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt](https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/) · 作者 Latent Space

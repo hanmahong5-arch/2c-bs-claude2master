@@ -1,0 +1,23 @@
+---
+slug: 2026-12-04-opencode-2-4-5
+title: "opencode v2.4.5 — MCP 断连不再丢工具，会话启动不等慢服务器"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.4.5
+publishedAt: 2026-12-04
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "MCP 断连不再丢工具，会话启动不等慢服务器"
+broadcast: "这次更新解决了一个很实际的痛点：MCP 服务器断连后，工具不再从列表里消失，下次调用会自动重连，新会话也直接用已保存的工具清单，不用再等慢服务器连上。对做 agent 的国内开发者来说，这提醒我们工具注册表应该和连接状态解耦，别让启动被阻塞；另外会话会沿用上次的模型选择，权限拒绝也会干净地结束当前轮次。"
+insight: "这次 v2.4.5 值得现有用户升级，重点在 MCP 断连后工具仍保留并自动重连、新会话不再等待服务器连接，启动阻塞问题被直接解决。如果你在 opencode 里配了 MCP 工具或 hook，建议升级后检查工具清单是否按会话持久化，未配默认模型时会沿用最近会话模型，别只依赖全局默认。国内走 newapi.lurus.cn 代理是否受影响，摘要未提及，无法判断。"
+tags: [mcp-resilience, session-model, permission-handling, tool-orchestration]
+---
+
+- MCP 服务器断连后工具仍保留在列表中，下次调用时自动重连；新会话直接使用已保存的工具清单，不再等待服务器连接。对 harness 设计意味着工具注册表应与连接状态解耦，避免启动阻塞。
+- 未配置默认模型时，`opencode run`、ACP 和 API 客户端会沿用最近会话的模型，且会话保持上次运行的模型。这意味着 harness 需要持久化会话级模型选择，而非依赖全局默认。
+- 拒绝权限请求会干净地结束当前轮次，失败的工具调用会停止其并行兄弟调用，中断的流不再留下未关闭的步骤。对 harness 设计意味着并行工具调用需要失败传播机制，且权限拒绝应作为终止信号而非忽略。
+
+---
+
+> 原文 release：[sst/opencode v2.4.5](https://github.com/anomalyco/opencode/releases/tag/v2.4.5)
