@@ -1,0 +1,23 @@
+---
+slug: 2026-12-05-blog-simonwillison-datasette-llm-0-2a0
+title: "datasette-llm 0.2a0 — Datasette 新增 llm 子命令，插件用户不必再单独安装 LLM 命令行"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/5/datasette-llm/
+publishedAt: 2026-12-05
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette 新增 llm 子命令，插件用户不必再单独安装 LLM 命令行工具"
+broadcast: "Datasette 新增了一个 llm 子命令，把原来要单独安装的命令行工具直接搬进了宿主命令里，配置密钥也能直接用它完成。为什么值得关注？因为以前通过包管理器装好 Datasette 再装插件时，那个命令行工具根本不在路径上，这是 agent 工具链里很常见的坑。现在依赖链被收拢到一个入口，开发者配置密钥时不用再猜该调用哪个程序了。"
+tags: [datasette, llm, cli, python-packaging]
+---
+
+- datasette-llm 0.2a0 为 Datasette 增加了 `datasette llm` 子命令，把 LLM 的标准命令都搬了进来，例如用 `datasette llm keys set openai` 配置 API key。含义：插件依赖的 CLI 能力被收进宿主命令，减少工具链割裂。
+- 作者指出，此前必须直接使用 LLM；但如果 Datasette 是通过 Homebrew 或 `uv tool install datasette` 安装、再装插件，LLM 就不在 `$PATH` 上。含义：Python 工具的分发方式会直接影响依赖 CLI 是否可达，这是 agent 工具链常见的坑。
+- 安装 Datasette Agent 总会拉入 datasette-llm，而后者又拉入 LLM。含义：依赖链被显式收拢到一个入口，开发者配置密钥时不必再猜该调用哪个二进制。
+
+---
+
+> 原文：[datasette-llm 0.2a0](https://simonwillison.net/2026/Dec/5/datasette-llm/) · 作者 Simon Willison

@@ -1,0 +1,23 @@
+---
+slug: 2026-12-05-blog-openai-news-joint-statement-from-openai-and-anthropic-on-recent
+title: "Joint statement from OpenAI and Anthropic on recent — OpenAI 与 Anthropic 联合提示部分在线加密存在弱点，呼吁加速迁移"
+source: "OpenAI"
+sourceUrl: https://openai.com/index/joint-statement-recent-advances-cryptography
+publishedAt: 2026-12-05
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "OpenAI"
+hook: "OpenAI 与 Anthropic 联合提示部分在线加密存在弱点，呼吁加速迁移到 NIST 后量子标准"
+broadcast: "OpenAI 和 Anthropic 联合发了个声明，说现在互联网上有些加密算法存在弱点，而 NIST 的后量子标准不受这些弱点影响，所以呼吁大家加快迁移，别只停在评估阶段。这事对咱们开发者挺实际的，依赖库和传输配置的升级可能得排期了，做 agent 的更要提前确认密钥管理和传输层支不支持后量子算法，免得迁移期出现兼容缺口。"
+tags: [post-quantum, cryptography, security, nist-standards]
+---
+
+- OpenAI 与 Anthropic 联合声明指出，当前互联网使用的一些加密算法存在弱点，并明确 NIST 的后量子标准不受这些弱点影响。对 agent 与工具链的含义：长期保存的密钥、日志与模型权重加密方案需要纳入后量子迁移的评估范围。
+- 两家公司支持加快采用 NIST 后量子标准，而非停留在评估阶段。对开发者的含义：依赖库与 TLS 配置的升级节奏，可能从“以后再说”变成需要排期的工程事项。
+- 声明把问题定位在“部分在线加密”而非全部体系，并强调后量子标准可用。对 agent 基础设施的含义：密钥管理与传输层的选型应优先确认是否已支持后量子算法，避免在迁移期出现兼容缺口。
+
+---
+
+> 原文：[Joint statement from OpenAI and Anthropic on recent advances in cryptography](https://openai.com/index/joint-statement-recent-advances-cryptography) · 作者 OpenAI

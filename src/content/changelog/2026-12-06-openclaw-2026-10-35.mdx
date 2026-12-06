@@ -1,0 +1,23 @@
+---
+slug: 2026-12-06-openclaw-2026-10-35
+title: "openclaw v2026.10.35 — extended"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.10.35
+publishedAt: 2026-12-06
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "extended-stable 补丁：网关更新与子代理会话可靠性修复"
+broadcast: "这次更新主要修的是网关更新流程和子代理会话的可靠性。以前更新中途可能重启网关，自检误判还会导致回滚，现在更新和健康检查分开了。子代理返回结果时会保留已选模型，断连后也能恢复完整回复。对做 agent 的国内开发者来说，这意味着异步结果注入时得显式锁定路由和模型状态，还得提供回合级取消和工具上下文继承。"
+insight: "这次 v2026.10.35 是 extended-stable 补丁，重点在网关更新与子代理会话可靠性。现有用户值得升级：Doctor 不再在更新中途重启 Gateway，更新与健康检查解耦，能减少自检误判导致的回滚；子代理结果返回时保留已选模型、断连后恢复完整 ACP 回复，异步链路更稳。现有 prompt 和 hook 配置不必改动，摘要未提配置变更。国内走 newapi.lurus.cn 代理是否受影响，摘要未涉及，无法判断。"
+tags: [gateway, subagent, acp, mcp]
+---
+
+- 更新流程：Doctor 不再在更新中途重启 Gateway，协议变更或使用 Tailscale Serve/Funnel 时健康网关仍能通过校验。含义：harness 应把更新与健康检查解耦，避免自检误判导致回滚。
+- 会话：子代理结果返回时保留已选模型，Codex 排队跟进保持在订阅路由，断连后恢复完整 ACP 回复。含义：harness 需在异步结果注入时显式锁定路由与模型状态。
+- 渠道与工具：Slack 线程纯文本回复可送达运行中的回合，`/acp cancel` 可终止活跃 ACP 回合，配置的 MCP 工具对派生 agent 运行保持可用。含义：harness 应提供回合级取消与工具上下文继承。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.10.35](https://github.com/openclaw/openclaw/releases/tag/v2026.10.35)
