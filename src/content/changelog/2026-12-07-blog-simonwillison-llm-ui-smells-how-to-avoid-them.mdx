@@ -1,0 +1,23 @@
+---
+slug: 2026-12-07-blog-simonwillison-llm-ui-smells-how-to-avoid-them
+title: "LLM UI Smells & How to Avoid Them — Simon Willison 总结 Claude 生成 UI 的典型痕迹，并给出"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/7/llm-ui-smells/
+publishedAt: 2026-12-07
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Simon Willison 总结 Claude 生成 UI 的典型痕迹，并给出可粘贴给 agent 的审查清单"
+broadcast: "Simon Willison 总结了 Claude 生成界面时的典型痕迹，比如爱加全大写小标题、文件上传就写“所有文件在浏览器本地处理”，还有顶部带彩色弧形边框的卡片。这些装饰会掩盖信息层级，文案还会把实现细节当卖点。他把这份清单当审查提示用，在自己的项目里跑出了漏网项，做 agent 生成界面的团队值得把这几项列进检查。"
+tags: [llm-ui, claude, agent-audit, design-smells]
+---
+
+- **Monospace 小标题与“战术装饰”**：Claude 爱在页面或区块顶部加全大写小标题。这类装饰性元素会掩盖信息层级，做 agent 生成 UI 的团队应把“无意义 eyebrow 标签”列入审查项。
+- **文案与标题泄露上下文**：只要用到 `<input type="file">`，模型就忍不住写“所有文件在浏览器本地处理”。这说明模型会把实现细节当卖点，工具链应在生成后校验文案是否与真实行为一致。
+- **“指甲盖”卡片与卡片套卡片**：顶部带彩色弧形边框的卡片是高频痕迹，Taylor Finley 还提到“每个界面都像焦虑的创业公司落地页”的表演式营销文案。作者把这份 Gist 当 agent 审查提示用，在自己的项目里跑出了漏网项。
+
+---
+
+> 原文：[LLM UI Smells & How to Avoid Them](https://simonwillison.net/2026/Dec/7/llm-ui-smells/) · 作者 Simon Willison

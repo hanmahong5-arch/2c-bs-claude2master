@@ -1,0 +1,23 @@
+---
+slug: 2026-12-07-openclaw-2026-12-4
+title: "openclaw v2026.12.4 — 重启不再越权恢复，模型权限覆盖非聊天场景"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.4
+publishedAt: 2026-12-07
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "重启不再越权恢复，模型权限覆盖非聊天场景"
+broadcast: "这次更新主要改的是重启恢复和权限校验。共享会话重启时，如果原请求者没保存、又有别人加入，中断的任务不会再拿会话所有者的权限接着跑，得先确认请求者身份。另外，语音对话、转写和媒体生成现在都按调用方的模型策略走，权限校验也统一到调用方，不再看通道。对做 agent 的开发者来说，这意味着重启后的越权风险小了，但恢复逻辑和 worker 检出目标都得自己持久化校验好。"
+insight: "这次升级对现有用户是值得的，重点在权限边界收紧：重启恢复不再以会话所有者权限续跑，Talk、转写、媒体生成改为遵循调用方模型策略。因此现有 prompt 不必改，但 hook 配置要检查，把权限校验统一到调用方而非通道，并让 harness 把请求者身份作为恢复前置条件、持久化已接受工作。摘要未提及 newapi.lurus.cn 代理，国内走代理是否受影响暂无依据，建议先在小范围验证再全量升级。"
+tags: [restart-recovery, model-permissions, agent-harness, cloud-workers]
+---
+
+- 共享会话重启恢复时，若原请求者未保存且已有他人加入，中断任务不再以会话所有者权限续跑，harness 需把请求者身份作为恢复前置条件。
+- Talk、转写、媒体生成现在遵循调用方模型策略，且不会因策略无白名单而阻断已配置的非聊天模型，harness 的权限校验应统一到调用方而非通道。
+- 已确认的后续任务在重启打断启动时保留，父会话重启后子结果仍可用；配对设备与云 worker 可按指定分支、标签或提交检出后启动任务，harness 需持久化已接受工作并校验 worker 检出目标。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.4](https://github.com/openclaw/openclaw/releases/tag/v2026.12.4)

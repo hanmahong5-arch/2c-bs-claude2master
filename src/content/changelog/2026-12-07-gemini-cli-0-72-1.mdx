@@ -1,0 +1,23 @@
+---
+slug: 2026-12-07-gemini-cli-0-72-1
+title: "gemini-cli v0.72.1 — v0.72.1 是补丁版，只含一个 cherry"
+source: google-gemini/gemini-cli
+sourceUrl: https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1
+publishedAt: 2026-12-07
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "v0.72.1 是补丁版，只含一个 cherry-pick 修复，值得确认它是否影响你的 harness"
+broadcast: "谷歌那个命令行智能体工具刚发了个补丁版本，只包含一次从分支挑过来的修复，没有加任何新功能。对国内做 agent 的开发者来说，这意味着升级基本算低风险，不用重做能力适配；但要注意它走的是补丁分支而不是主干，版本追踪时得区分开。另外发布说明没写具体修了什么，只给了对比链接，所以自己的工具最好留好变更记录和差异入口，方便人工核对。"
+insight: "这次 v0.72.1 只是补丁版，仅含一次 cherry-pick 修复且无新增功能，现有用户不必为能力适配而升级，但值得确认该修复是否触及你的 harness。现有 prompt 或 hook 配置无需改动，因为 release notes 未披露具体修复内容，只能通过 compare 链接和 diff 人工核对。国内走 newapi.lurus.cn 代理的用户，摘要未提及代理受影响，按低风险补丁对待即可，同时注意该补丁走的是 release 分支而非主干，版本追踪别误判功能面。"
+tags: [patch-release, cherry-pick, versioning, gemini-cli]
+---
+
+- 版本由 v0.72.0 打补丁升至 0.72.1，仅含一次 cherry-pick（PR #30593），无新增功能；含义：harness 升级应视为低风险修复，不必重做能力适配。
+- 变更以 fix(patch) 形式直接进入 release/v0.72.0-pr-30415 分支，而非主干合并；含义：harness 的版本追踪需区分补丁分支与主干，避免误判功能面。
+- release notes 未披露具体修复内容，仅给出 compare 链接；含义：harness 设计上应保留可回溯的 changelog 与 diff 入口，便于人工核对补丁影响。
+
+---
+
+> 原文 release：[google-gemini/gemini-cli v0.72.1](https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1)

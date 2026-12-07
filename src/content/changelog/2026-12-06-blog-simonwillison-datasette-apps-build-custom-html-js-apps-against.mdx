@@ -1,0 +1,23 @@
+---
+slug: 2026-12-06-blog-simonwillison-datasette-apps-build-custom-html-js-apps-against
+title: "Datasette Apps - build custom HTML+JS apps against your — Datasette 新增 Apps 功能，可在沙箱内用 HTML+JS 直接对数"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/6/datasette-apps/
+publishedAt: 2026-12-06
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette 新增 Apps 功能，可在沙箱内用 HTML+JS 直接对数据构建自定义应用"
+broadcast: "Datasette 新增了 Apps 功能，让你能在受控沙箱里直接用网页技术对数据搭建自定义应用，只能按授权查询挂载的数据库。作者用鹈鹕目击数据现场做了个仪表盘，说明从数据到可交互界面不必另起一套前后端工程。对国内做 agent 和工具链的开发者来说，这意味着数据查询层可以直接当作应用运行时的受控后端。"
+tags: [datasette, sandbox, data-apps, sqlite]
+---
+
+- Datasette Apps 是运行在 Datasette 内部的 HTML+JavaScript 应用，处于受控沙箱中，只能按授权对挂载的数据库执行查询，扩展能力与数据访问边界被明确分开。
+- 作者用 iNaturalist 的鹈鹕目击数据现场演示，构建了一个自定义仪表盘应用，说明从数据到可交互界面不必另起一套前后端工程。
+- 具体用法与权限细节写在 datasette-apps 的 README 里，视频只做演示；对 agent 与工具链而言，这意味着数据查询层可以直接作为应用运行时的受控后端。
+
+---
+
+> 原文：[Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)](https://simonwillison.net/2026/Dec/6/datasette-apps/) · 作者 Simon Willison
