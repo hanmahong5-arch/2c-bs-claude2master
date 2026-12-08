@@ -1,0 +1,23 @@
+---
+slug: 2026-12-08-openclaw-2026-12-5
+title: "openclaw v2026.12.5 — 工具权限随会话走，超时不再重复执行工具"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.5
+publishedAt: 2026-12-08
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "工具权限随会话走，超时不再重复执行工具"
+broadcast: "这次更新把工具权限改成跟着会话走，直连网关、各类应用和电话工具都按所属会话和代理的策略执行，需要沙箱的会话不会落到配对设备上。另外，命令行工具超时后不再换模型重跑，避免重复执行带来副作用；长会话还能在工具调用之间压缩上下文。对做代理的开发者来说，权限绑定会话、记录工具已执行状态、在工具边界触发压缩，都是要跟着调整的地方。"
+insight: "这次 v2026.12.5 的核心变化是权限绑定会话、超时不再重跑工具、工具边界可压缩上下文，对现有用户来说值得升级，尤其是跑长会话或依赖 MCP、ACP 的场景。升级后要检查 harness 是否把权限绑到会话上下文而非全局默认，并记录工具已执行状态，否则重试仍可能重复副作用；prompt 本身不必改。国内走 newapi.lurus.cn 代理是否受影响，摘要未提及，无法判断。"
+tags: [tool-permissions, session-context, timeout-retry, compaction]
+---
+
+- **工具权限跟随会话**：直连 Gateway、MCP Apps、ACP agent 与电话工具都按所属会话和 agent 的策略执行，需沙箱的会话不落到配对设备上。harness 应把权限绑定到会话上下文，而非全局默认。
+- **Claude CLI 超时不再重跑工具**：已启动工具的轮次超时后不回退到其他模型重跑命令。harness 需记录工具已执行状态，避免重试造成副作用重复。
+- **长会话上下文管理更可靠**：上下文引擎保持当前轮次可见，并可在工具调用之间请求压缩。harness 应允许在工具边界触发压缩，而非只在轮次结束时。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.5](https://github.com/openclaw/openclaw/releases/tag/v2026.12.5)

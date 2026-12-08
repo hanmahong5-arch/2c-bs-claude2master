@@ -1,0 +1,22 @@
+---
+slug: 2026-12-08-trending-wrong-nebula-sculta
+title: "sculta — 纯 Rust 重写无头 Blender，1.2MB 给 AI agent 做 3"
+source: wrong-nebula/sculta
+sourceUrl: https://github.com/wrong-nebula/sculta
+publishedAt: 2026-12-08
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: trending
+hook: "纯 Rust 重写无头 Blender，1.2MB 给 AI agent 做 3D 建模"
+broadcast: "最近有个新项目，用纯 Rust 重写了一个无头版的 Blender，体积只有 1.2 MB，专门给 AI agent 做 3D 建模用。它解决的是 agent 没法直接驱动那些重型 3D 软件的问题，而且是以 MCP server 的形式把建模能力暴露出来，明显是按 agent 工具链的接口来设计的。对做 agent 和工具链的开发者来说，可以看看它怎么把 B-rep 建模封装成 MCP 工具，后端同学也能参考这种纯 Rust 引擎的轻量交付方式。"
+tags: [rust, mcp, 3d-modeling, ai-agents]
+---
+
+- 它是一个纯 Rust 实现的 3D B-rep 建模引擎，附带 CLI 和 MCP server，定位是给 AI agent 用的无头 Blender 替代品，解决 agent 无法直接驱动重型 3D 软件的问题。
+- 值得关注的是体积仅 1.2 MB、无头运行，并以 MCP server 形式暴露能力，说明它按 agent 工具链的接口形态设计，而非传统 GUI 建模器。
+- 对 agent 与工具链开发者有参考价值：可看它如何把 B-rep 建模封装成 MCP 工具；后端开发者可参考纯 Rust 引擎的轻量交付方式。
+
+---
+
+> 项目：[wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) · ⭐ 13411 · Rust

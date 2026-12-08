@@ -1,0 +1,23 @@
+---
+slug: 2026-12-08-blog-hf-blog-post-quantum-ssh-on-the-hub
+title: "Post-quantum SSH on the Hub — Hugging Face 为 Hub 的 SSH 接入部署后量子密钥交换，说明量"
+source: "Hugging Face"
+sourceUrl: https://huggingface.co/blog/ssh-post-quantum
+publishedAt: 2026-12-08
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Hugging Face"
+hook: "Hugging Face 为 Hub 的 SSH 接入部署后量子密钥交换，说明量子威胁已进入工程落地阶段。"
+broadcast: "Hugging Face 给 Hub 的 SSH 接入换上了后量子密钥交换，让代码推送和模型仓库操作在传输层就能抵御先存后解的量子攻击。这意味着量子威胁已经进入工程落地阶段，平台侧先升级之后，客户端和依赖库的兼容性就成了下一处要验证的环节。依赖 SSH 的 CI、部署脚本和自动化同步流程，安全假设都得按后量子标准重新评估。"
+tags: [post-quantum, ssh, hugging-face, security]
+---
+
+- Hugging Face 在 Hub 的 SSH 接入中启用了后量子密钥交换，让代码推送与模型仓库操作在传输层抵御“先存后解”的量子攻击。对 agent 与工具链的含义：依赖 SSH 的 CI、部署脚本和自动化同步流程，其安全假设需要按后量子标准重新评估。
+- 文章把后量子迁移放在 Hub 这一实际服务入口，而非停留在算法讨论。对开发者的含义：平台侧先行升级后，客户端与依赖库的兼容性会成为下一处需要验证的环节。
+- 变更涉及 SSH 握手层的密钥交换算法选择，属于可渐进替换的工程路径。对工具链的含义：自建 Git 服务与内部跳板机可参照同样思路，先覆盖入口流量再逐步扩展。
+
+---
+
+> 原文：[Post-quantum SSH on the Hub](https://huggingface.co/blog/ssh-post-quantum) · 作者 Hugging Face

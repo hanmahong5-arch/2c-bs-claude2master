@@ -1,0 +1,23 @@
+---
+slug: 2026-12-07-blog-simonwillison-datasette-llm-0-3a0
+title: "datasette-llm 0.3a0 — Datasette 新增模型权限管理页，可按用途配置默认模型并审计变更"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/7/datasette-llm-2/
+publishedAt: 2026-12-07
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette 新增模型权限管理页，可按用途配置默认模型并审计变更"
+broadcast: "Datasette 新增了模型权限管理页，持有权限的用户可以在页面上为每个用途选择默认模型，还能设置哪些模型被允许或禁止。这意味着模型路由从写死在代码里，变成了可授权的运行时管理，agent 的模型选择可以交给运维角色。改动会写入内部数据库，页面能看到谁在何时改了什么，多人多 agent 共用实例时便于排查行为漂移。不过配置文件仍然优先，页面操作可能被覆盖，部署时要注意两层配置的冲突。"
+tags: [datasette, llm, permissions, audit-log]
+---
+
+- 新增 `manage-llm-models` 权限：持有该权限的用户可在 `/-/llm` 页面为每个用途选择默认模型，并设置哪些模型被允许或禁止。这意味着模型路由从代码配置转为可授权的运行时管理，agent 的模型选择可以交给运维角色而非开发者。
+- 配置优先级明确：`datasette.yaml` 中的设置优先于页面上的改动。对工具链的含义是配置文件仍是权威来源，页面操作属于可被覆盖的运行时层，部署时需注意两层配置的冲突。
+- 改动写入 Datasette 内部数据库，页面展示谁在何时改了什么的历史记录。对多人和多 agent 共用同一实例的场景，这提供了模型配置变更的可追溯性，便于排查行为漂移。
+
+---
+
+> 原文：[datasette-llm 0.3a0](https://simonwillison.net/2026/Dec/7/datasette-llm-2/) · 作者 Simon Willison

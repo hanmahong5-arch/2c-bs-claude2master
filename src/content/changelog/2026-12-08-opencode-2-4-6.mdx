@@ -1,0 +1,23 @@
+---
+slug: 2026-12-08-opencode-2-4-6
+title: "opencode v2.4.6 — 音视频直读与媒体超限自动恢复，影响上下文预算设计"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.4.6
+publishedAt: 2026-12-08
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "音视频直读与媒体超限自动恢复，影响上下文预算设计"
+broadcast: "这次更新让模型能直接读十五种音视频格式，但媒体体积会算进上下文预算，不再只算文本。附件太多或请求过大时，会话会先裁掉较旧的内联媒体再压缩，避免整轮失败。对做 agent 的国内开发者来说，得把媒体体积纳入预算，并内置分级降载策略。"
+insight: "这次 v2.4.6 对现有用户值得升级，重点在音视频内联读取和媒体超限自动恢复。升级后要改上下文预算设计：把媒体体积按 60MiB/4 段、30MiB/2 段的滚动预算计入，不能只算文本 token；同时内置先裁剪旧内联媒体、再回退压缩的分级降载，避免整轮失败。若你依赖远程访问，注意 experimental.server.pair 可禁用配对链接、非回环请求与远程隧道，需确认策略。国内走 newapi.lurus.cn 代理是否受影响，摘要未提及，无法判断。"
+tags: [media-budget, context-compaction, remote-access-policy, gemini]
+---
+
+- Gemini 原生路由支持 15 种音视频格式内联读取，带滚动预算（60MiB/4 段降至 30MiB/2 段）与按体积估算压缩 token：harness 需把媒体体积纳入上下文预算，而非只算文本 token。
+- 提供方拒绝附件过多或请求体过大时，会话先裁剪较旧内联媒体再回退压缩：harness 应内置分级降载策略，避免整轮失败。
+- 新增 `experimental.server.pair` 托管策略，可禁用配对链接、非回环请求与远程隧道：远程访问需作为可策略关闭的独立能力，而非默认开启。
+
+---
+
+> 原文 release：[sst/opencode v2.4.6](https://github.com/anomalyco/opencode/releases/tag/v2.4.6)

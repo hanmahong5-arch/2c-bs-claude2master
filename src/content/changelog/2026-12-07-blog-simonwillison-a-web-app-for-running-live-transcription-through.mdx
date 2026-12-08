@@ -1,0 +1,23 @@
+---
+slug: 2026-12-07-blog-simonwillison-a-web-app-for-running-live-transcription-through
+title: "A web app for running live transcription through Cohere — Cohere 开源语音转写模型上线当天，他用手机远程指挥 Claude 做出一个"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/7/transcribe-2/
+publishedAt: 2026-12-07
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Cohere 开源语音转写模型上线当天，他用手机远程指挥 Claude 做出一个实时转写 Web 应用"
+broadcast: "Cohere 开源了语音转写模型，完整版和轻量版都能本地部署，许可也更宽松。模型本身不支持实时转写，但有人用 Claude 检测音频里的短停顿，把片段反复重算、逐步修正，硬是做出了实时转写应用。这种流式输出的思路对做 agent 工具链的开发者很有参考价值。更关键的是，他全程只用手机远程指挥编码 agent，在笔记本上完成安装、调试和预览，说明远程指挥 agent 干完整套活已经可行。"
+tags: [speech-to-text, cohere, claude-code, vibe-coding]
+---
+
+- Cohere 发布 Transcribe 2 系列，含完整版与 nano 版，均采用 Apache 2.0 许可，体积分别为 4.32GB 和 933MB，在 Hugging Face OpenASR 榜单上表现良好；这意味着本地部署语音转写时，模型体积与许可限制都更宽松了。
+- 模型本身不支持实时转写，Claude Opus 5.5 的做法是检测音频中的短停顿，把从起点到停顿处的片段反复重新处理，并以 20 秒为上限；这种“反复重算、逐步修正”的思路，对需要流式输出的 agent 工具链有参考价值。
+- 作者全程用手机通过 Claude Code Remote Control 远程操作 MacBook Pro，并借助 Tailscale 预览应用；这说明远程指挥编码 agent 完成安装、调试、预览的完整流程已经可行。
+
+---
+
+> 原文：[A web app for running live transcription through Cohere Transcribe 2](https://simonwillison.net/2026/Dec/7/transcribe-2/) · 作者 Simon Willison

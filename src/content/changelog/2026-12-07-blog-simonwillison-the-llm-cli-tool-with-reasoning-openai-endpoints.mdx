@@ -1,0 +1,23 @@
+---
+slug: 2026-12-07-blog-simonwillison-the-llm-cli-tool-with-reasoning-openai-endpoints
+title: "The LLM CLI tool with reasoning, OpenAI endpoints, and — Simon Willison 演示 LLM CLI 今年两大新功能：推理 tok"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/7/llm/
+publishedAt: 2026-12-07
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Simon Willison 演示 LLM CLI 今年两大新功能：推理 token 展示与任意 OpenAI 兼容端点直连"
+broadcast: "Simon Willison 演示了 LLM 命令行工具今年的两个新能力。一是模型推理过程会以灰色文字单独输出，还能通过接口被程序读取，方便开发者审计；二是一条命令就能直连任意兼容 OpenAI 的接口，换模型后端更省事。对做 agent 的国内开发者来说，推理过程可被程序化捕获，模型选择也正从参数变成可管理的配置层。"
+tags: [llm-cli, reasoning-tokens, openai-compatible, datasette]
+---
+
+- LLM 0.32 起支持推理内容展示：模型的 reasoning token 以灰色文字输出到 stderr，同时被记录并可通过 Python API 取用；对 agent 开发者意味着推理过程可被程序化捕获与审计，而不只是终端里的装饰。
+- 新增 `llm openai endpoint` 命令，一条命令即可对任意 OpenAI 兼容 API 发提示；配合 uvx 无需预先安装 LLM，示例用本地 llama-server 上的 Qwen4-35B-A3B 描述照片，降低了切换模型后端的成本。
+- 作者当天为 datasette-llm 加了管理界面，用于配置 LLM 中哪些模型可用于哪些用途；这提示工具链正把「模型选择」从命令行参数变成可治理的配置层。
+
+---
+
+> 原文：[The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)](https://simonwillison.net/2026/Dec/7/llm/) · 作者 Simon Willison

@@ -1,0 +1,24 @@
+---
+slug: 2026-12-07-claude-code-2-1-339
+title: "claude-code v2.1.339 — 账户切换提示、远程控制与权限交互的多处修正"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.339
+publishedAt: 2026-12-07
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "账户切换提示、远程控制与权限交互的多处修正"
+broadcast: "这次更新主要修了几处交互细节：跨账户或组织继续对话前会先提示，你可以退出、换登录或在副本里继续；后台和分叉会话现在能看运行中命令的实时输出；有未发送消息时权限提问会等你处理完再作答。另外还修了换行符被整篇重写、以及恢复后首条消息重复发送并重复计费的问题，对做 agent 的人来说，身份边界、草稿状态和计费幂等都得当成显式状态来处理。"
+insight: "这次 v2.1.339 的改动对现有用户来说值得升级：账户切换前会显式提示，权限提示会等待未发送消息处理，还修复了 CRLF/LF 混用被 Edit 重写行尾、暂停恢复后首条消息重复发送并重复计费的问题，这些直接影响编辑与计费的正确性。现有 prompt 和 hook 配置无需改动，摘要未涉及相关变更。国内用户走 newapi.lurus.cn 代理是否受影响，摘要中没有提到，无法判断。"
+tags: [account-switch, remote-control, permission-prompt, edit-integrity]
+---
+
+- 终端在对话跨账户或组织继续前会先提示，可选退出、换登录或在副本中继续；harness 需把身份边界当作可中断的显式状态，而非隐式延续。
+- Code Mode 新增 Remote Control、`/background` 与 `/fork`，远程会话可查看运行中命令的实时输出；意味着后台与分叉会话要共享可观测的执行流。
+- 权限提示与提问在存在未发送消息时会等待，需发送、清空或 Ctrl+S 暂存后才作答；交互层要把草稿状态纳入权限流程的调度。
+- 修复混用 CRLF/LF 文件被 Edit 重写全部行尾，以及暂停或恢复后首条消息偶发重复发送并重复计费；编辑与计费路径需保持字节级与幂等语义。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.339](https://github.com/anthropics/claude-code/releases/tag/v2.1.339)
