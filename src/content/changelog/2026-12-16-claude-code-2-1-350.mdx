@@ -1,0 +1,23 @@
+---
+slug: 2026-12-16-claude-code-2-1-350
+title: "claude-code v2.1.350 — 只有一句笼统说明，没有可提炼的具体变化"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.350
+publishedAt: 2026-12-16
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "只有一句笼统说明，没有可提炼的具体变化"
+broadcast: "这次 Claude Code 发布了一个新版本，但发布说明里只写了一句“修复缺陷、提升可靠性”，没有列出任何具体修复项或新增功能。对做 agent 的开发者来说，这意味着你没法判断可靠性改进落在哪一层，得去看提交记录或问题单才能评估。所以这类没有细节的版本，最好当成纯稳定性更新，别据此调整你的架构或依赖假设。"
+insight: "这次 v2.1.350 的发布说明只有“Bug fixes and reliability improvements”一句，没有任何具体修复项或新增功能，因此现有用户不必急着升级，等看到 commit 或 issue 里的实际改动再决定也不迟；现有 prompt 和 hook 配置同样不需要改，因为摘要里没有任何涉及它们的变更。国内走 newapi.lurus.cn 代理的用户，摘要也未提到代理相关变化，暂时按不受影响处理即可。"
+tags: [claude-code, release-notes, bug-fixes, reliability]
+---
+
+- 发布说明仅写“Bug fixes and reliability improvements”，未列出任何具体修复项或新增功能
+- 对 agent harness 设计的含义：无法据此判断可靠性改进落在哪一层，需查看 commit 或 issue 才能评估
+- 对 agent harness 设计的含义：此类无细节版本应视为纯稳定性更新，不宜据此调整 harness 架构或依赖假设
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.350](https://github.com/anthropics/claude-code/releases/tag/v2.1.350)

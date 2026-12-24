@@ -1,0 +1,23 @@
+---
+slug: 2026-12-23-hermes-agent-1-1-0
+title: "hermes-agent v1.1.0 — Hermes v1.1：视频可导演、插件 SDK 测试版、电脑操作批量规划"
+source: NousResearch/hermes-agent
+sourceUrl: https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0
+publishedAt: 2026-12-23
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "Hermes v1.1：视频可导演、插件 SDK 测试版、电脑操作批量规划"
+broadcast: "这期更新里，视频生成从二十一个模型扩到四十九个，能按参考图、首尾帧和分镜来导演；插件也出了测试版，函数加个装饰器就能变成工具，还能离线测试；电脑操作可以一次规划最多十六步点击按键，点之前先校验控件。对做智能体的开发者来说，这意味着多模态输入要按模型能力声明，插件要可测，多步动作要当成可验证的计划来执行。"
+insight: "值得升级。v1.1 把 FAL 模型从 21 扩到 49，并支持参考图、首尾帧和六镜头分镜，做视频生成的用户直接受益；插件侧新增 hermes_sdk 装饰器与 TestHost 离线测试，旧 register(ctx) 仍兼容，现有插件和 prompt 无需改动即可平滑过渡。电脑操作支持一次规划最多 16 步，能明显减少每步回模型的调用。摘要未涉及代理或网络配置，走 newapi.lurus.cn 的用户不受影响。"
+tags: [hermes-agent, plugin-sdk, computer-use, video-generation]
+---
+
+- **视频生成可导演**：FAL 模型从 21 增至 49，支持参考图/片段/音频、首尾帧、六镜头分镜与换人换物；含义：多模态工具需按模型能力声明输入，而非统一接口。
+- **Python 插件 SDK（beta）**：`hermes_sdk` 用装饰器把函数变成工具，`TestHost` 可离线测试，旧 `register(ctx)` 仍可用；含义：插件应有可测的宿主抽象与能力清单。
+- **电脑操作批量规划**：可一次规划最多 16 步点击/按键，点击前校验控件、等待慢屏；含义：harness 应把多步动作作为可验证计划执行，减少每步回模型。
+
+---
+
+> 原文 release：[NousResearch/hermes-agent v1.1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0)

@@ -1,0 +1,23 @@
+---
+slug: 2026-12-23-blog-latentspace-openai-best-practices-for-persistent-mode-skydive-and
+title: "OpenAI Best Practices for Persistent Mode, Skydive and — OpenAI 开发者体验负责人谈持久模式、Skydive 与 dots 的实战用"
+source: "Latent Space"
+sourceUrl: https://latent.space/p/openai-agentic-modes/
+publishedAt: 2026-12-23
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Latent Space"
+hook: "OpenAI 开发者体验负责人谈持久模式、Skydive 与 dots 的实战用法"
+broadcast: "OpenAI 开发者体验负责人分享了几条实战经验：持久模式把整个任务压进一个超长回合，长任务不用再人为切分轮次，但验收标准得提前定好，agent 跑得越久，验收设计越比提示词重要。另外，个人 agent 正从聊天框走向常驻后台的助理层，每天汇总消息、代拟回复、自动占日历，还替盯 CI。"
+tags: [openai, agentic-coding, persistent-mode, computer-use]
+---
+
+- **持久模式（Persistent Mode）**：GPT-6.3 Astra 把整个任务压进一个超长 turn，取代此前“目标模式”多轮切换导致的上下文损耗；VB 用它从 OpenAI 开发者文档中删掉 2–3 万行重复抽象。含义：长时任务不再需要人为切分轮次，但验证标准要前置定义。
+- **长任务测试**：对代码重构这类非视觉任务，需先明确“好输出/坏输出”的度量（如冷启动省几秒），再配合 AGENTS.md 护栏与 Slack/GitHub/Linear 上下文。含义：agent 跑得越久，验收设计越比提示词重要。
+- **Skydive 与 dots**：Skydive 用音视频流替代截图，主打同步工作流（如多视角 QA），但隐私与 token 成本是硬伤；VB 的 dot 每天晨间汇总 PR/Slack/邮件、代拟回复并自动占日历，还替盯 CI。含义：个人 agent 正从聊天框走向常驻后台的“助理层”。
+
+---
+
+> 原文：[OpenAI Best Practices for Persistent Mode, Skydive and Dots](https://latent.space/p/openai-agentic-modes/) · 作者 Latent Space

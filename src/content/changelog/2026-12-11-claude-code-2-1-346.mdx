@@ -1,0 +1,23 @@
+---
+slug: 2026-12-11-claude-code-2-1-346
+title: "claude-code v2.1.346 — 沙箱可建仓库、OTel 可观测性增强，还有一批 agent 会话可靠性修复。"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.346
+publishedAt: 2026-12-11
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "沙箱可建仓库、OTel 可观测性增强，还有一批 agent 会话可靠性修复。"
+broadcast: "这次更新里，沙箱在苹果电脑上可以按仓库单独开关写入权限，让命令在项目里新建或克隆代码仓库，而不是整体放开。可观测性也加强了，系统提示能写进追踪，失败轮次会标成错误，监控面板和告警得按新状态重新核对。另外修了一批会话和子代理的可靠性问题，比如中断后丢消息、回退丢上下文、超时被提前终止，做 agent 的开发者要留意这些语义是否一致。"
+insight: "这次 v2.1.346 值得升级，重点是会话可靠性修复：Esc 后吞消息、/rewind 丢上下文、子代理提前结束、超时被误杀，这些直接影响日常使用。升级后建议核对监控面板与告警，因为失败轮次状态已改为 error；OTEL_LOG_SYSTEM_PROMPTS 默认关闭，不主动开启则无额外开销。现有 prompt 与 hook 配置无需改动，macOS 沙箱的 allowNewRepositories 按需开启即可。走 newapi.lurus.cn 代理的用户不受影响。"
+tags: [sandbox, observability, agent-harness, session-reliability]
+---
+
+- **沙箱新增 `sandbox.allowNewRepositories`（macOS）**：开启后沙箱内命令可在项目里 clone 或新建 git 仓库；harness 设计上应把「写权限」按仓库粒度显式开关，而非整体放开。
+- **OTel 追踪扩展**：新增 `OTEL_LOG_SYSTEM_PROMPTS`（默认关）把系统提示写入 span，并加入 `error.type`、请求设置与工具名，失败轮次状态改为 error；意味着监控面板与告警需按新状态重新核对。
+- **会话与子代理可靠性修复**：修复 Esc 后忽略下一条消息、`/rewind` 摘要丢上下文、子代理启动 Monitor 后无结果提前结束、超 10 分钟 timeout 被提前终止等；harness 需保证中断、恢复与超时语义一致。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.346](https://github.com/anthropics/claude-code/releases/tag/v2.1.346)

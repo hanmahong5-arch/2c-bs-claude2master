@@ -1,0 +1,23 @@
+---
+slug: 2026-12-18-opencode-2-6-4
+title: "opencode v2.6.4 — 工具输出默认中段截断，长上下文 agent 更省 token"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.6.4
+publishedAt: 2026-12-18
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "工具输出默认中段截断，长上下文 agent 更省 token"
+broadcast: "这次更新最值得留意的是工具输出默认改成保留头尾、省略中段，并标出省略范围和完整输出存放位置，长上下文 agent 的 token 预算因此更可控。另外，非交互命令默认关掉颜色和交互提示，长连接和事件流也做了优化，跑自动化任务时更不容易被卡住。"
+insight: "v2.6.4 值得升级：工具输出默认中段截断并标注省略范围与完整输出位置，长上下文 agent 更省 token；非交互 shell 默认 TERM=dumb、NO_COLOR=1、GIT_TERMINAL_PROMPT=0，管道命令更少被分页器和交互提示卡住。现有 prompt 与 hook 配置无需改动，直接升到该版本即可。摘要未涉及 newapi.lurus.cn 代理，国内用户走代理是否受影响无法据此判断。"
+tags: [agent-harness, context-management, http-performance, tool-output]
+---
+
+- **工具输出中段截断**：长输出默认保留头尾、省略中段，并统一标注省略范围与完整输出保存位置。对 harness 的含义：上下文预算可控，同时保留首尾关键信息。
+- **非交互 shell 环境默认值**：管道命令默认 `TERM=dumb`、`NO_COLOR=1`、`GIT_TERMINAL_PROMPT=0` 等，交互 PTY 不变。对 harness 的含义：非交互执行更少被分页器、颜色和交互提示卡住。
+- **HTTP 与事件流优化**：keep-alive 从 5s 提到 60s，`/api/event` 支持按帧 flush 的 gzip，JSON 目录接口加弱 ETag 与 304。对 harness 的含义：长连接与轮询开销更低，事件流可压缩而不缓冲更新。
+
+---
+
+> 原文 release：[sst/opencode v2.6.4](https://github.com/anomalyco/opencode/releases/tag/v2.6.4)

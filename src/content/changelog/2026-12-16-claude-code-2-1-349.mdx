@@ -1,0 +1,23 @@
+---
+slug: 2026-12-16-claude-code-2-1-349
+title: "claude-code v2.1.349 — MCP 事件订阅与并发子代理上限翻倍，harness 设计需重看"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.349
+publishedAt: 2026-12-16
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "MCP 事件订阅与并发子代理上限翻倍，harness 设计需重看"
+broadcast: "Claude Code 这次更新有三处值得留意：一是 agent 可以被动接收 MCP 服务端推送的事件，harness 得从纯请求响应转向事件驱动的上下文注入；二是并发子代理上限从二十提到六十四，调度器要处理更高并发下的资源和结果合并；三是崩溃恢复后不再盲目重跑，会提示命令可能已执行，harness 需要为工具调用建立幂等和去重语义。"
+insight: "这版对现有用户值得升级：并发子代理上限从 20 提到 64（≤4GB 内存为 32），可用 CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS 调整，但调度器要处理更高并发下的资源与结果合并。MCP 事件订阅目前是 Pro/Max/Ultra 可选 beta，harness 需从纯请求-响应转向事件驱动注入，现有 hook 配置建议先评估再改。崩溃恢复后提示“可能已执行”，工具调用需补幂等/去重语义。摘要未提及 newapi.lurus.cn 代理，国内用户是否受影响暂无依据。"
+tags: [mcp, subagents, agent-harness, crash-recovery]
+---
+
+- **MCP 事件订阅（Pro/Max/Ultra 可选 beta）**：agent 可被动接收 MCP server 推送的事件，harness 需从纯请求-响应转向事件驱动的上下文注入。
+- **并发子代理上限 20→64（≤4GB 内存为 32）**：可用 `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` 调整，调度器需处理更高并发下的资源与结果合并。
+- **崩溃恢复后提示“可能已执行”**：恢复会话不再盲目重跑命令或编辑，harness 需为工具调用建立幂等/去重语义。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.349](https://github.com/anthropics/claude-code/releases/tag/v2.1.349)

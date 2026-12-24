@@ -1,0 +1,23 @@
+---
+slug: 2026-12-16-openclaw-2026-12-13
+title: "openclaw v2026.12.13 — 发布说明只给链接，却专门提供面向 AI 的纯 Markdown 变更日志"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.13
+publishedAt: 2026-12-16
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "发布说明只给链接，却专门提供面向 AI 的纯 Markdown 变更日志"
+broadcast: "这次发布说明只给了个链接，但专门提供了一份面向人工智能的纯文本变更日志，让工具可以直接读取，不用再去解析网页。这次改动量不小，有一百多个提交、四十多位贡献者，还给出了包、哈希和持续集成链接，方便校验。对做智能体的人来说，这等于多了一个机器可读的变更来源。"
+insight: "这次发布对现有用户来说值得升级：162 个 commit、121 个 PR 的体量不小，但官方同时提供了纯 Markdown 变更日志，harness 可直接消费，无需解析渲染页面，按 PR 粒度检索归因也更方便。建议升级前用 npm 包、tarball、integrity 哈希和 release SHA 校验产物完整性，并留意 Telegram beta E2E 未提供、Android APK 跳过这两项验证缺口。摘要未提及 newapi.lurus.cn 代理，国内走代理是否受影响无法判断。"
+tags: [release-notes, agent-harness, changelog, supply-chain]
+---
+
+- 发布说明与变更日志内容相同，但提供两种格式：面向人的 Release notes 与面向 AI agent 和工具的纯 Markdown Changelog。含义：harness 可直接消费机器可读的变更源，无需解析渲染后的页面。
+- 本次包含 162 个 commit、121 个 PR、49 位贡献者。含义：变更体量大，harness 需要能按 PR 粒度检索与归因。
+- 发布验证给出 npm 包、tarball、integrity 哈希、release SHA 及多条 CI 运行链接，并注明 Telegram beta E2E 未提供、Android APK 跳过（Android 发布独立于 Gateway）。含义：harness 可据此校验产物完整性，并区分哪些验证项实际缺失。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.13](https://github.com/openclaw/openclaw/releases/tag/v2026.12.13)

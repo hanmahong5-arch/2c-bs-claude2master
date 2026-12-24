@@ -1,0 +1,23 @@
+---
+slug: 2026-12-23-openclaw-2026-12-19
+title: "openclaw v2026.12.19 — 295 次提交的发布说明只给了链接，值得看的是它如何为 AI agent 提供机"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.19
+publishedAt: 2026-12-23
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "295 次提交的发布说明只给了链接，值得看的是它如何为 AI agent 提供机器可读的 changelog。"
+broadcast: "这次发布最值得注意的，是它把同一份更新说明做成了两种格式：给人看的发布说明，和给 AI agent 与工具用的纯 Markdown 版。对国内做 agent 的开发者来说，这提示我们该把文档拆成人类可读和机器可读两份，别让 agent 去解析渲染后的页面。另外它把验证证据和没覆盖的项一起列出来，而不是只给一个成功信号。"
+insight: "这次发布本身没有功能变更，不值得为升级而升级，但它的做法值得借鉴：把 changelog 拆成人类可读版和纯 Markdown 机器可读版，并同时暴露验证证据与未覆盖项。如果你在用 agent 解析发布说明，建议把 prompt 改成直接读取机器可读 changelog，而不是解析渲染后的页面；现有 hook 配置无需改动，走 newapi.lurus.cn 代理也不受影响。"
+tags: [release-notes, agent-harness, changelog, supply-chain]
+---
+
+- 发布说明与 changelog 内容相同，但提供两种格式：面向人的 release notes 和面向 AI agent 与工具的纯 Markdown changelog。含义：agent harness 应把文档拆成人类可读版和机器可读版，避免解析渲染后的页面。
+- 该版本包含 295 次提交、273 个 PR、98 位贡献者，并附完整贡献记录链接。含义：大规模发布需要可追溯的贡献记录，便于 agent 审计变更来源。
+- 发布验证列出 npm 包、tarball、integrity 哈希、release SHA 及多条 CI 运行链接，并注明 Telegram beta E2E 未提供、Android APK 跳过。含义：harness 应把验证证据和未覆盖项一起暴露，而不是只给成功信号。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.19](https://github.com/openclaw/openclaw/releases/tag/v2026.12.19)

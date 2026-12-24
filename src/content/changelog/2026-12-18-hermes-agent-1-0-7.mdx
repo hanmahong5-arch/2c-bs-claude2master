@@ -1,0 +1,23 @@
+---
+slug: 2026-12-18-hermes-agent-1-0-7
+title: "hermes-agent v1.0.7 — 148 个 PR 打包成稳定版，全渠道同步发布"
+source: NousResearch/hermes-agent
+sourceUrl: https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7
+publishedAt: 2026-12-18
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "148 个 PR 打包成稳定版，全渠道同步发布"
+broadcast: "Hermes Agent 发布了稳定版，从上一个版本到现在合并了一百四十八个改动，覆盖九百多个文件，还关掉了三十二个问题。这次桌面、命令行、容器和云端是同一个版本号一起发的，所以做 agent 开发的要注意，各渠道得分别验证回归，别让版本漂移。另外一些新功能被留到下一个版本，这个补丁版只做稳定化。"
+insight: "v1.0.7 是稳定化补丁版，148 个 PR 覆盖 925 个文件，桌面、CLI、Docker、Cloud 同 tag 发布，值得升级，但建议按渠道分别回归验证，避免渠道漂移。ghost text、Portal 标签页状态、Inkling 2 Mini 本地运行时等改动已明确延后到 v1.1.0，现有 prompt 和 hook 配置无需改动。摘要未涉及 newapi.lurus.cn 代理，国内用户走代理是否受影响暂无依据。"
+tags: [release-notes, hermes-agent, cross-platform, agent-harness]
+---
+
+- 自 v1.0.6 起合并 148 个 PR、398 个非合并提交，覆盖 925 个文件（+34,855/−5,160），并关闭 32 个 issue；对 harness 设计而言，这意味着补丁窗口已足够大，需要按渠道（桌面、CLI、Docker、Cloud）分别验证回归。
+- 同一版本号同时发布 macOS、Windows（含 Microsoft Store）、Linux AppImage、CLI、Docker 与 Hermes Cloud 构建；对 harness 设计而言，多运行时共用同一 tag 要求构建产物与版本号严格对齐，避免渠道漂移。
+- 发布说明明确将部分改动（如桌面输入框的 ghost text 建议、Portal 标签页状态标记、Inkling 2 Mini 本地运行时选项）留到 v1.1.0 统一整理；对 harness 设计而言，补丁版应只做稳定化，功能叙述延后到次版本，便于审计。
+
+---
+
+> 原文 release：[NousResearch/hermes-agent v1.0.7](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7)

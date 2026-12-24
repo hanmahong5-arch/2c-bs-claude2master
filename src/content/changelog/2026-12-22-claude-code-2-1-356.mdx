@@ -1,0 +1,23 @@
+---
+slug: 2026-12-22-claude-code-2-1-356
+title: "claude-code v2.1.356 — 只有一句笼统的修复说明，值得看的是它没说什么"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.356
+publishedAt: 2026-12-22
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "只有一句笼统的修复说明，值得看的是它没说什么"
+broadcast: "Claude Code 刚发了个新版本，发布说明只有一句笼统的“修复缺陷、提升可靠性”，没写任何具体改了什么。这反而值得注意：你没法判断修复范围，升级前最好自己回归验证一遍，别把它当成已知问题的解药。对做 agent 的开发者来说，这类维护性发布也不该让你调整集成假设。"
+insight: "这版发布说明只有一句笼统的修复描述，没列出任何具体缺陷或行为变化，因此不建议把它当成已知问题的解药。现有用户若没有明确痛点，可以暂缓升级；要升的话，升级后自行回归验证关键链路。现有 prompt 和 hook 配置无需因这个版本改动，因为摘要里没有任何功能条目或行为变更可依据。国内用户经 newapi.lurus.cn 代理是否受影响，摘要未提及，无法判断。"
+tags: [claude-code, release-notes, bug-fixes, agent-harness]
+---
+
+- 发布说明全文仅一句「Bug fixes and reliability improvements」，未列出任何具体缺陷、模块或行为变化。
+- 对 agent harness 设计的含义：无法据此推断修复范围，升级前需自行回归验证，不能把该版本当作已知问题的解药。
+- 版本号从 2.1.x 递增但无功能条目，说明该 tag 属于维护性发布，harness 侧不应据此调整集成假设或依赖行为。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.356](https://github.com/anthropics/claude-code/releases/tag/v2.1.356)

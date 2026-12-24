@@ -1,0 +1,23 @@
+---
+slug: 2026-12-09-claude-code-2-1-341
+title: "claude-code v2.1.341 — 沙箱默认不再读 SSH 和云登录凭据，权限与后台会话行为多处收紧。"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.341
+publishedAt: 2026-12-09
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "沙箱默认不再读 SSH 和云登录凭据，权限与后台会话行为多处收紧。"
+broadcast: "这次更新里，沙箱默认不再读取已保存的 SSH 和云登录凭据，要放开得显式授权；另外新增了用命令给模型请求注入请求头的设置，方便对接需要短期令牌的网关；命令行遇到别的账号或密钥的会话也会先停下，得显式允许才继续。对做 agent 的国内开发者来说，凭据访问和账号边界都变成了必须自己声明的显式状态，不能再默认继承环境。"
+insight: "这次 v2.1.341 对现有用户值得升级，但升级前要先自查：如果沙箱里跑过依赖 SSH 或云凭据的命令，需要显式配置 sandbox.filesystem.allowRead 或把 credentials.preset 设为 none，否则会直接失败；用 claude -p 跨账号续跑的脚本要补上 --allow-account-switch。走 newapi.lurus.cn 代理的用户不受影响，但若网关需要短期令牌，可改用新增的 customHeadersHelper 注入请求头，不必把令牌写死在静态配置里。"
+tags: [sandbox-credentials, custom-headers, account-boundary, agent-harness]
+---
+
+- 沙箱命令默认不再读取已保存的 SSH、云登录等凭据，需用 `sandbox.filesystem.allowRead` 或 `sandbox.credentials.preset: "none"` 放开；harness 设计应把凭据访问做成显式授权项，而非默认继承环境。
+- 新增 `customHeadersHelper` 设置，用命令为模型请求注入 HTTP 头，适配需要短期令牌的网关；harness 应把认证令牌获取抽象为可插拔钩子，避免把短期凭据写进静态配置。
+- `claude -p` 遇到其他账号或 API key 的会话会先停下，需 `--allow-account-switch` 才继续；harness 设计应把账号边界当作显式状态，跨账号续跑必须由调用方声明。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.341](https://github.com/anthropics/claude-code/releases/tag/v2.1.341)

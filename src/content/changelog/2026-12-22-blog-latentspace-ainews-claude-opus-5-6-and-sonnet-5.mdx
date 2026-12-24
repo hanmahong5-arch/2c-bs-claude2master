@@ -1,0 +1,23 @@
+---
+slug: 2026-12-22-blog-latentspace-ainews-claude-opus-5-6-and-sonnet-5
+title: "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA — Claude Opus 5.6 与 Sonnet 5.6 发布：智能成本降 10"
+source: "Latent Space"
+sourceUrl: https://latent.space/p/ainews-claude-opus-sonnet-5-6/
+publishedAt: 2026-12-22
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Latent Space"
+hook: "Claude Opus 5.6 与 Sonnet 5.6 发布：智能成本降 10 倍，却撞上 #DeClaude 抵制"
+broadcast: "Claude 新出的 Opus 5.6 和 Sonnet 5.6 把同等智能的成本压到了原来的十分之一，低档位每任务只要一块四毛二，而上一代最高档要十二块多，这意味着同样的预算能跑更多推理步数。但要注意，它在编码基准上领先、幻觉也降了，可在智能体知识工作类任务上出现回退，结构化输出也不再保证严格匹配，失败请求照样计费，还强制留存三十天。做智能体的团队最好按每任务成本选型，并先做自己的回归测试。"
+tags: [claude, llm-benchmarks, api-changes, ai-safety]
+---
+
+- **成本效率大幅提升**：Opus 5.6 在 Artificial Analysis 智能指数上以 65 分登顶，但更关键的是同等智能下的成本——低档位 59 分仅 $1.42/任务，对比 Opus 5.5 最高档 55 分要 $12.22。对 agent 开发者意味着：同一预算能跑更多推理步数，选型时该按「每任务成本」而非 token 单价比较。
+- **能力与回归并存**：Opus 5.6 在 Terminal-Bench 4.1（73%）、FrontierCode 2.0（51%）等编码基准领先，幻觉率降 19 点；但在 AA-Briefcase 等 agentic 知识工作基准上出现回退。工具链上不能只看榜单总分，要按自己的任务类型做回归测试。
+- **API 与政策变化**：结构化输出不再保证严格匹配 JSON schema 且失败请求仍计费；Opus 5.6 强制 30 天提示/输出留存；同时因新增对外部 LLM 预训练研究的限制，模型在部分 ML 研究任务上直接拒答，引发开发者抵制。依赖 schema 校验或做预训练研究的团队需提前评估迁移风险。
+
+---
+
+> 原文：[[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy](https://latent.space/p/ainews-claude-opus-sonnet-5-6/) · 作者 Latent Space

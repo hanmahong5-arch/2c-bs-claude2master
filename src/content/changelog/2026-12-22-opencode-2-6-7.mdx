@@ -1,0 +1,23 @@
+---
+slug: 2026-12-22-opencode-2-6-7
+title: "opencode v2.6.7 — Persistent 模式扩到更多模型，会话可导出 Markdown"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.6.7
+publishedAt: 2026-12-22
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "Persistent 模式扩到更多模型，会话可导出 Markdown"
+broadcast: "这次更新把持续执行模式扩展到了更多模型，而且能不能用、用多少，要按接口逐个协商，子任务不再自动继承，这对做 agent 的团队来说，意味着得把持续执行当成能力协商项，而不是一个全局开关。另外会话现在能导出成 Markdown 或 JSON，方便离线审计和回归对比；本地 HTML 也能在文件面板里直接预览，前端产出不用来回切工具验证。"
+insight: "这次 v2.6.7 对现有用户值得升：Persistent 变体扩到更多 Responses API 模型，但它是按 API 提供 effort 列表、子 agent 不继承，所以现有 prompt 和 hook 配置要按模型能力协商来改，别再把持续执行当全局开关。会话导出 Markdown/JSON 和本地 HTML 内联预览对离线审计、回归对比和前端验证都有用。摘要未涉及代理，走 newapi.lurus.cn 是否受影响无法判断。"
+tags: [agent-harness, persistent-mode, session-export, html-preview]
+---
+
+- **Persistent 变体扩展到更多 Responses API 模型**：支持声明 `disabled` effort 的模型，按 API 提供 effort 列表且子 agent 不继承。含义：harness 需把「持续执行到验证结果」做成模型能力协商项，而非全局开关。
+- **会话可导出为 Markdown 或 JSON**：Desktop 与 OpenCode Web 的 Export 菜单/命令面板新增导出，`/export` 仍为 JSON。含义：transcript 成为可移植产物，便于离线审计与回归对比。
+- **本地 HTML 内联预览**：Files 面板内直接预览 `.html`，Desktop 支持实时 CSS/JS/资源与链接。含义：agent 产出前端结果可在同一面板验证，减少工具往返。
+
+---
+
+> 原文 release：[sst/opencode v2.6.7](https://github.com/anomalyco/opencode/releases/tag/v2.6.7)

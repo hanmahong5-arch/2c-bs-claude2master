@@ -1,0 +1,23 @@
+---
+slug: 2026-12-24-claude-code-2-1-358
+title: "claude-code v2.1.358 — Windows 自动模式现在能识别 Git Bash 里未写全路径的 rm，减少"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.358
+publishedAt: 2026-12-24
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "Windows 自动模式现在能识别 Git Bash 里未写全路径的 rm，减少误拦"
+broadcast: "Windows 上的自动模式这次更新了一个细节：它能识别 Git Bash 里没写全路径的删除命令，比如先切换目录再删当前目录下的文件，不再直接询问或拒绝。这意味着权限判断开始理解 shell 语义，而不是只匹配命令字符串。对做 agent 的开发者来说，自动模式能在保持安全的同时减少交互中断，降低循环被权限提示打断的概率。"
+insight: "这次 v2.1.358 的改动只影响 Windows 自动模式下的权限判定，对现有 prompt 和 hook 配置没有影响，不需要改。如果你在 Windows 上使用自动模式，并经常在 Git Bash 里执行 `cd out && rm -rf *` 这类相对路径删除，升级后能少几次权限提示，agent 循环被打断的概率也会降低，值得升级。国内用户走 newapi.lurus.cn 代理不受影响，按正常方式升级即可。"
+tags: [claude-code, windows, auto-mode, permissions]
+---
+
+- Windows 自动模式会检查 Git Bash 中目标未写全的 `rm`，例如 `cd out && rm -rf *`，不再直接询问或拒绝。
+- 含义：harness 的权限判定需要理解 shell 语义（`cd` 后相对路径），而非只匹配命令字符串。
+- 含义：自动模式可在保持安全的前提下减少交互中断，降低 agent 循环被权限提示打断的概率。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.358](https://github.com/anthropics/claude-code/releases/tag/v2.1.358)

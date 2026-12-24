@@ -1,0 +1,23 @@
+---
+slug: 2026-12-21-claude-code-2-1-354
+title: "claude-code v2.1.354 — Opus 5.6 与 Sonnet 5.6 成为默认模型，1M 上下文，但 ef"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.354
+publishedAt: 2026-12-21
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "Opus 5.6 与 Sonnet 5.6 成为默认模型，1M 上下文，但 effort 与自动压缩设置不继承。"
+broadcast: "Claude Code 这次更新把 Opus 5.6 和 Sonnet 5.6 设成了多数套餐的默认模型，上下文窗口拉到一百万。但要注意，之前保存的 effort 和自动压缩设置不会跟着迁移，企业网关和部分区域也还停在旧版。做 agent 的朋友最好把模型别名、回退链和会话参数都做成可配置，别硬编码版本。"
+insight: "这次升级值得跟进：多数套餐默认切到 Opus 5.6 / Sonnet 5.6 并带 1M 上下文，但 5.5 保存的 effort 与自动压缩窗口不会继承，升级后需重新确认会话级参数。若你的 harness 硬编码了模型别名或回退链，建议改成可配置，并在启动时探测可用模型、显式设置 ANTHROPIC_DEFAULT_*_MODEL 与 fallbackModel。摘要未提及 newapi.lurus.cn 代理，走代理是否受影响需另行验证。"
+tags: [model-defaults, agent-harness, effort-control, provider-compat]
+---
+
+- **默认模型升级**：Opus 5.6 / Sonnet 5.6 成为多数套餐默认，1M 上下文，$4/$20 与 $2/$10 每 Mtok；harness 需把模型别名与回退链做成可配置，避免硬编码版本。
+- **effort 与自动压缩重置**：5.6 默认从 medium 起步，5.5 保存的 effort / auto-compact 窗口不迁移；harness 应把这类会话级参数按模型族版本化存储，而非全局沿用。
+- **企业网关与区域差异**：Claude apps gateway 默认排除 5.6，Bedrock EU/JP/AU 暂留旧版，Foundry 默认 Sonnet 5.6；harness 需在启动时探测可用模型并显式设置 `ANTHROPIC_DEFAULT_*_MODEL` 与 fallbackModel。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.354](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)

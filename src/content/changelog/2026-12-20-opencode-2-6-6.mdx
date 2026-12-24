@@ -1,0 +1,23 @@
+---
+slug: 2026-12-20-opencode-2-6-6
+title: "opencode v2.6.6 — GUI 插件可跑在 Web 与远程服务器，且按服务器隔离"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.6.6
+publishedAt: 2026-12-20
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "GUI 插件可跑在 Web 与远程服务器，且按服务器隔离"
+broadcast: "这次更新让图形界面插件能跑在网页端和远程服务器上，而且插件状态按服务器分开管理，切换服务器时宿主插件不会掉。对做 agent 的开发者来说，这意味着插件不能再按单实例全局来设计，远程分发也得考虑版本和配额。另外启动和空闲开销也降了，插件启动和轮询成本被移出了关键路径。"
+insight: "这次 v2.6.6 对现有用户值得升级：GUI 插件能跑在 Web 和远程 opencode serve 上，且发现、密钥、刷新与重连同步按服务器隔离，切换服务器时宿主插件保持加载，因此如果你在远程或 Web 场景用插件，建议升到该版本。现有 prompt 与 hook 配置无需改动，摘要未涉及相关变更；走 newapi.lurus.cn 代理的用户也不受影响，本次改动集中在插件分发与启动、空闲开销优化。"
+tags: [gui-plugins, remote-servers, plugin-distribution, performance]
+---
+
+- **GUI 插件支持 Web 与远程服务器**：实验性 GUI 插件现可在 OpenCode Web 及 Desktop 连接远程 `opencode serve` 时运行，发现、密钥、刷新与重连同步按服务器隔离，切换服务器时宿主插件保持加载。含义：插件状态必须按 server 维度建模，不能假设单实例全局。
+- **插件包按需拉取**：`GET /api/plugin/gui` 新增 `include=files` 与条件 `revision`，带扩展名、符号链接与大小校验（512 文件 / 单文件 2 MiB / 总计 16 MiB），未变更包跳过重下载。含义：远程插件分发需要版本化与配额约束。
+- **启动与空闲开销下降**：内置插件改用预生成元数据而非启动时加载，空闲轮询改为事件驱动，隐藏窗口跳过流式唤醒。含义：harness 应把插件启动与轮询成本从关键路径移出。
+
+---
+
+> 原文 release：[sst/opencode v2.6.6](https://github.com/anomalyco/opencode/releases/tag/v2.6.6)

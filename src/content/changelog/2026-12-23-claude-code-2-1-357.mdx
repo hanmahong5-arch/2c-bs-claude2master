@@ -1,0 +1,23 @@
+---
+slug: 2026-12-23-claude-code-2-1-357
+title: "claude-code v2.1.357 — 仅一句“bug 修复与可靠性改进”，无具体细节可挖"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.357
+publishedAt: 2026-12-23
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "仅一句“bug 修复与可靠性改进”，无具体细节可挖"
+broadcast: "Claude Code 刚发了一个小版本更新，发布说明里只写了一句“修复缺陷、提升可靠性”，没有列出任何具体修复项，也没提到新功能、配置项或接口变化。对国内做 agent 的开发者来说，这类没有细节的补丁只能按行为不变、稳定性提升来处理，建议用回归测试去验证，而不是急着改文档。"
+insight: "这次 v2.1.357 只写了“Bug fixes and reliability improvements”，没有任何具体修复项、新功能或配置变更，属于行为不变的稳定性补丁。现有用户不必急着升级，等回归测试通过后再跟进即可；现有 prompt 和 hook 配置无需改动，因为摘要里没有提到任何契约变化。国内用户走 newapi.lurus.cn 代理是否受影响，摘要中没有任何相关信息，无法判断，建议先观察再决定。"
+tags: [claude-code, release-notes, bugfix, reliability]
+---
+
+- 发布说明只写“Bug fixes and reliability improvements”，未列出任何具体修复项或行为变化。
+- 没有提到新功能、配置项或接口变更，因此无法据此推断 harness 层需要调整的契约。
+- 对 agent harness 设计的含义：此类无细节补丁只能按“行为不变、稳定性提升”处理，建议以回归测试而非文档更新来验证。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.357](https://github.com/anthropics/claude-code/releases/tag/v2.1.357)

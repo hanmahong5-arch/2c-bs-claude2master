@@ -1,0 +1,24 @@
+---
+slug: 2026-12-16-cline-sdk-sdk-v0-2-3
+title: "cline sdk/sdk/v0.2.3 — 本地模型管理、工作区信任与工具循环缓存，三条都直接影响 agent harnes"
+source: cline/cline
+sourceUrl: https://github.com/cline/cline/releases/tag/sdk/sdk/v0.2.3
+publishedAt: 2026-12-16
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "本地模型管理、工作区信任与工具循环缓存，三条都直接影响 agent harness 设计"
+broadcast: "这次更新把本地模型的探测和拉取直接做进了开发工具包，还加了按目录精确校验的工作区信任，以及让工具循环里的缓存检查点能穿过工具结果继续命中。对做 agent 的国内开发者来说，本地模型管理不用各宿主自己实现了，但多轮工具调用的成本模型得按缓存命中重算，压缩摘要也要区分可摘要文本和不可摘要的二进制。"
+insight: "值得升级到 SDK v0.2.3：本地模型探测与拉取已下沉为 @cline/core 标准能力，工作区信任改为精确目录校验，工具循环的 prompt cache 检查点会穿过 tool result 继续前进，多轮工具调用成本模型需按缓存命中重算。现有 prompt 与 hook 配置建议同步调整，工具执行前补路径级信任校验，压缩策略区分可摘要文本与不可摘要二进制。走 newapi.lurus.cn 代理的国内用户不受影响。"
+tags: [local-models, workspace-trust, prompt-cache, compaction]
+---
+
+- **本地模型管理下沉到 SDK**：`@cline/core` 导出 `getLocalModelsStatus`、`LOCAL_RUNTIME_BACKENDS`、`startLocalModelPull`、`cancelLocalModelPull`，`@cline/shared` 导出 `LOCAL_MODEL_CATALOG`、`evaluateLocalModelFit`、`getRecommendedLocalModel`，`@cline/core` 新增 `ollama` 依赖。含义：harness 可把本地运行时探测与拉取当作标准能力，而非各宿主自行实现。
+- **工作区信任白名单**：`@cline/shared/storage` 新增 `isWorkspaceTrusted`、`trustWorkspace`、`resolveTrustedWorkspacesPath`，信任只作用于精确目录、不继承子目录，Cline 自身目录始终可信。含义：harness 需在工具执行前做路径级信任校验，而非按根目录放行。
+- **工具循环中的 prompt cache 推进**：Anthropic 与 Bedrock 的缓存检查点现在会穿过 tool result 继续前进，此前最后一条用户消息之后的每个工具结果轮次都未命中缓存。含义：多轮工具调用的成本模型要按缓存命中重算。
+- **压缩摘要保留结构化工具结果**：`run_commands`、`read_files` 等输出不再被摘要器视为空，嵌套图片负载被排除。含义：压缩策略需区分可摘要文本与不可摘要二进制。
+
+---
+
+> 原文 release：[cline/cline sdk/sdk/v0.2.3](https://github.com/cline/cline/releases/tag/sdk/sdk/v0.2.3)

@@ -1,0 +1,23 @@
+---
+slug: 2026-12-15-gemini-cli-0-74-0
+title: "gemini-cli v0.74.0 — 沙箱镜像瘦身与搜索超时，直接影响 agent 稳定性"
+source: google-gemini/gemini-cli
+sourceUrl: https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0
+publishedAt: 2026-12-15
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "沙箱镜像瘦身与搜索超时，直接影响 agent 稳定性"
+broadcast: "谷歌的 Gemini 命令行工具刚发了新版本，这次改的是沙箱镜像和搜索超时。搜索加了时间上限，中断后不再重试，工具调用不会无限挂起；镜像改用多阶段构建，还默认去掉了全局 npm 和 npx，攻击面更小。对做 agent 的国内开发者来说，这提醒我们给外部工具设好超时和取消，默认最小权限，把额外工具做成显式配置。"
+insight: "这次 v0.74.0 值得升，尤其是跑 agent 的团队：web search 加了超时并在 abort 后停止重试，能直接解决工具调用无限挂起的问题；沙箱镜像改多阶段 Node 22 并移除全局 npm/npx，环境更可复现、攻击面更小。升级时注意默认镜像不再自带 npm/npx，需要的话得显式 opt-in，否则原有脚本可能报错。走 newapi.lurus.cn 代理的用户不受影响，摘要未涉及代理层改动。"
+tags: [gemini-cli, agent-harness, sandbox, release-notes]
+---
+
+- **web search 加时间上限，abort 后停止重试**：工具调用不再无限挂起；harness 应为每个外部工具设超时与取消语义，避免重试放大延迟。
+- **Docker 改为多阶段 Node 22 运行时并打包 CLI**：镜像更干净可复现；harness 应把运行时版本钉死，减少环境漂移。
+- **默认沙箱镜像移除全局 npm/npx，改为显式 opt-in**：缩小攻击面；harness 应默认最小权限，把额外工具作为显式配置。
+
+---
+
+> 原文 release：[google-gemini/gemini-cli v0.74.0](https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0)

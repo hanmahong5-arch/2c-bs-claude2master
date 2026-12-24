@@ -1,0 +1,23 @@
+---
+slug: 2026-12-23-codex-rust-v0-180-0
+title: "codex rust-v0.180.0 — exec 可调推理强度与审批策略，MCP 长任务可追踪"
+source: openai/codex
+sourceUrl: https://github.com/openai/codex/releases/tag/rust-v0.180.0
+publishedAt: 2026-12-23
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "exec 可调推理强度与审批策略，MCP 长任务可追踪"
+broadcast: "Codex 这次更新把推理强度和审批策略做成了每次调用都能单独指定的参数，本地执行还能控制联网搜索和记忆读取，默认审批也能被策略覆盖。更关键的是，它现在能跟踪长时间的 MCP 任务并实时显示进度。对做 agent 的开发者来说，这意味着推理预算和工具权限该按次显式传参，长任务也要支持异步句柄和进度回传。"
+insight: "值得升级。0.180.0 把推理强度、审批策略、web search 与 memory 读取都变成 exec 每次调用的显式参数，现有把推理预算和工具权限写在全局配置里的 prompt 与 hook 配置建议改成按调用传入；workspace-write 默认自动审批也需确认托管策略能覆盖默认值。长时 MCP 任务可追踪进度，对走 newapi.lurus.cn 代理的国内用户无额外影响。"
+tags: [codex, agent-harness, mcp, cli]
+---
+
+- `codex exec`/`review` 新增 `--effort`、`--verbosity`、`--reasoning-summary`，本地 exec 还能控制 service tier、审批审阅者、web search 与 memory 读取：harness 应把推理预算与工具权限做成每次调用的显式参数，而非全局配置。
+- 符合条件的 `workspace-write` 会话默认走自动审批审阅，同时尊重显式选择与托管策略：默认放行需可被策略覆盖，审批层要区分默认值与用户意图。
+- Codex 可跟踪长时 MCP 任务至完成，并在 TUI 与 `codex exec` 显示实时进度：工具调用需支持异步任务句柄与进度回传，而非一次性返回。
+
+---
+
+> 原文 release：[openai/codex rust-v0.180.0](https://github.com/openai/codex/releases/tag/rust-v0.180.0)

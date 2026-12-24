@@ -1,0 +1,23 @@
+---
+slug: 2026-12-17-opencode-2-6-1
+title: "opencode v2.6.1 — v2.6.1 修 WSL 卡死、Web UI 升级丢标签、输入法崩溃"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.6.1
+publishedAt: 2026-12-17
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "v2.6.1 修 WSL 卡死、Web UI 升级丢标签、输入法崩溃"
+broadcast: "开源终端编程工具刚发了个小版本，修了三类问题：网页端升级会丢标签和设置，现在能迁移旧状态；在 Windows 的 Linux 子系统里启动会卡死，现在失败能降级到内置命令行；还有地址栏多字节字符崩溃和输入法问题。对做 agent 的开发者来说，升级时显式迁移持久化状态、给启动失败留降级路径，这两点值得抄作业。"
+insight: "v2.6.1 值得升级，尤其是 WSL/Linux 用户：它修了 >4KiB stdin 的 sidecar 死锁并加了内置 CLI 回退，还修了 fcitx5 输入法崩溃，这两项直接影响国内开发者的日常使用。升级时注意 Web UI 会迁移 v2.5.1 的 localStorage 标签与设置，建议先备份再升，避免会话上下文静默丢失。本次改动不涉及代理链路，走 newapi.lurus.cn 的用户不受影响，现有 prompt 与 hook 配置无需改动。"
+tags: [web-ui, wsl, input-method, release-notes]
+---
+
+- **Web UI 升级迁移**：从 v2.5.1 迁移 localStorage 标签、侧栏状态与设置，并显示真实版本/渠道；对 harness 的含义是升级路径必须显式迁移持久化状态，否则用户会话上下文会静默丢失。
+- **WSL/Linux 启动**：修复 >4KiB stdin 的 sidecar 死锁，staging 失败时回退到内置 Linux CLI；对 harness 的含义是跨环境启动需有可观测的错误与降级路径，而非无限等待。
+- **输入与浏览器修复**：修复地址栏多字节 UTF-8 崩溃、macOS cookie 导入重试、Linux fcitx5 IME；对 harness 的含义是输入层与凭据迁移的边界条件应纳入回归测试。
+
+---
+
+> 原文 release：[sst/opencode v2.6.1](https://github.com/anomalyco/opencode/releases/tag/v2.6.1)

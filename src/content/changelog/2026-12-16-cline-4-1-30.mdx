@@ -1,0 +1,23 @@
+---
+slug: 2026-12-16-cline-4-1-30
+title: "cline v4.1.30 — 只改了退款公告的排版，但暴露了产品通知的交互细节"
+source: cline/cline
+sourceUrl: https://github.com/cline/cline/releases/tag/v4.1.30
+publishedAt: 2026-12-16
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "只改了退款公告的排版，但暴露了产品通知的交互细节"
+broadcast: "这次更新只动了退款公告的排版，但细节挺值得琢磨。弹窗标题缩小、间距统一，退款政策链接从按钮改成正文里的一句话，说明通知类界面该把关键政策信息直接内联，而不是靠一个独立入口。横幅也改成整条可点击跳转公告，对做 agent 的来说，单一明确的跳转目标比多个可点击区域更好定位信息。另外这次没有功能变更，也提醒设计者，通知层的改动同样该记进版本记录，别和能力变更混在一起。"
+insight: "这次 v4.1.30 只是退款公告的文案与样式整理，无功能变更，现有用户不必为此升级，按常规节奏跟进即可；prompt 和 hook 配置也无需改动。对国内走 newapi.lurus.cn 代理的用户没有影响。真正值得留意的是通知层改动同样应纳入版本记录，避免与能力变更混淆，后续看更新日志时别把它误读成功能升级。"
+tags: [release-notes, ui-polish, notifications, agent-harness]
+---
+
+- 公告弹窗标题缩小、间距统一，退款政策链接从按钮改为正文中的一句话：说明通知类 UI 应把关键政策信息内联，而非依赖独立操作入口。
+- 横幅改为整条可点击并跳转公告：对 agent harness 而言，单一明确跳转目标比多个可点击区域更利于用户定位信息。
+- 本次仅涉及 Cline credits 与 ClinePass 结束通知的文案与样式整理，无功能变更：提示 harness 设计者，通知层改动也应纳入版本记录，避免与能力变更混淆。
+
+---
+
+> 原文 release：[cline/cline v4.1.30](https://github.com/cline/cline/releases/tag/v4.1.30)

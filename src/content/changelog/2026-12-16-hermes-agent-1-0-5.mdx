@@ -1,0 +1,23 @@
+---
+slug: 2026-12-16-hermes-agent-1-0-5
+title: "hermes-agent v1.0.5 — 358 个 PR 打包成补丁版，机器设备与插件控制是重点"
+source: NousResearch/hermes-agent
+sourceUrl: https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5
+publishedAt: 2026-12-16
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "358 个 PR 打包成补丁版，机器设备与插件控制是重点"
+broadcast: "Hermes Agent 刚发了一个补丁版，把三百五十八个改动打包进来，重点在机器设备和插件控制。它现在能把远程主机当成正式设备来管理，插件也能把人工编辑排除在后台自动审查之外。对做 agent 的开发者来说，这意味着远程机器和人工干预的边界开始被显式定义，值得留意。"
+insight: "这次 v1.0.5 是 358 个 PR 打包的补丁版，重点在机器设备与插件控制，属于功能增强而非破坏性变更。现有用户值得升级，尤其需要把远程主机当一等设备管理的团队，可直接用 `hermes machines` 命令；插件侧新增的 skill 编辑排除开关，建议按需显式配置，不必大改现有 prompt 或 hook。摘要未涉及代理或网络层改动，走 newapi.lurus.cn 的国内用户预计不受影响。"
+tags: [agent-harness, ssh-devices, plugins, release-notes]
+---
+
+- 新增命名 SSH 机器作为 agent 设备，并提供 `hermes machines` 命令：harness 需要把远程主机当作一等设备管理，而不是临时连接。
+- 插件可将 skill 编辑排除在自动后台审查之外：说明后台审查与人工编辑的边界需要显式开关。
+- 桌面端长对话缩放时保持最新回复可见，向上滚动仍保留位置：长会话 UI 状态需区分“跟随最新”与“用户已手动定位”。
+
+---
+
+> 原文 release：[NousResearch/hermes-agent v1.0.5](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5)

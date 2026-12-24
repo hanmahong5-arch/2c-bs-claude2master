@@ -1,0 +1,23 @@
+---
+slug: 2026-12-15-claude-code-2-1-348
+title: "claude-code v2.1.348 — 钩子：UserPromptSubmit 钩子现在能拿到附件，权限与自动模式修复密"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.348
+publishedAt: 2026-12-15
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "钩子：UserPromptSubmit 钩子现在能拿到附件，权限与自动模式修复密集。"
+broadcast: "这次更新里，提示提交前的钩子现在能拿到图片和文档附件，还带文件路径，也就是说在提示真正提交之前，就能对附件做校验、路由或者审计，不再只盯着文字。另外，非交互流水线里钩子跑不起来或者超时，现在只给警告继续走，不会直接中止，所以做自动化的时候得自己处理失败信号。还有自动模式误拦已批准步骤、网关报错重复发送这些权限和重试问题也修了。"
+insight: "现有用户值得升级到 v2.1.348：UserPromptSubmit 钩子新增 attachments，可做附件级校验；claude -p 在钩子失败时改为警告并继续，非交互流水线需显式处理失败信号。若你的 hook 配置依赖失败即中止，或依赖旧版重试行为，建议同步调整。国内走 newapi.lurus.cn 代理是否受影响，摘要未提及，无法判断。"
+tags: [claude-code, hooks, agent-harness, permissions]
+---
+
+- `UserPromptSubmit` 钩子输入新增 `attachments`（图片与文档，图片带文件路径）：harness 可在提示提交前做附件级校验、路由或审计，而不只处理文本。
+- `claude -p` 在托管钩子无法运行、超时或返回非法 JSON 时改为 stderr 警告并继续，且新增 `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` 自动从最新可用备份恢复损坏的 `~/.claude.json`：非交互流水线需要显式处理钩子失败信号，不能假设失败即中止。
+- 修复自动模式误拦已批准计划步骤、误判删除类 Bash 命令、以及网关 400/422 时重复发送最多 13 次：权限与重试策略需区分“用户已批准”与“规则命中”，并对不可解释错误设置重试上限。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.348](https://github.com/anthropics/claude-code/releases/tag/v2.1.348)

@@ -1,0 +1,24 @@
+---
+slug: 2026-12-22-blog-simonwillison-using-opentelemetry-traces-in-datasette-to-fix-slow
+title: "Using OpenTelemetry Traces in Datasette to fix slow SQL — 用 OpenTelemetry 追踪 700 万航班数据里的慢 SQL，再用索引"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/22/opentelemetry-traces/
+publishedAt: 2026-12-22
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "用 OpenTelemetry 追踪 700 万航班数据里的慢 SQL，再用索引修好。"
+broadcast: "今天聊一个很实用的例子：有人给数据工具加上了链路追踪，用它在一个七百万条航班数据的仪表盘里，直接定位到那条慢查询，然后加个索引就修好了。值得关注的是，追踪数据还能通过插件导出到现有的分析链路里，以后排查慢查询不用再靠猜了。"
+tags: [opentelemetry, datasette, sql-performance, observability]
+---
+
+- Alex Garcia 今年给 Datasette 加了 OpenTelemetry 支持，并在 Datasette Advent 第 22 天的视频里用它定位一个基于 700 万条航班数据的仪表盘中的慢 SQL 查询。
+- 定位之后，他通过加索引修复了这条慢查询，演示了从观测到优化的完整闭环。
+- 视频用到三个由 Alex 开发的插件：datasette-otel-viewer 用于本地调试 trace，datasette-otel-otlp-exporter 把 trace 发往 OTLP 端点，datasette-otel-file-exporter 把 trace 导出为 JSON 或 Parquet（本地或 S3）。
+- 对开发者的含义：把 trace 观测直接接进数据工具，慢查询排查不必再靠猜，插件化导出也让 trace 能进入现有 OTLP 或文件分析链路。
+
+---
+
+> 原文：[Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)](https://simonwillison.net/2026/Dec/22/opentelemetry-traces/) · 作者 Simon Willison

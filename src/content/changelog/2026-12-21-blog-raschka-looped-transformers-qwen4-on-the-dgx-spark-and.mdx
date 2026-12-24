@@ -1,0 +1,23 @@
+---
+slug: 2026-12-21-blog-raschka-looped-transformers-qwen4-on-the-dgx-spark-and
+title: "Looped Transformers, Qwen4 on the DGX Spark, and the — Raschka 播客首期：循环 Transformer、Qwen4 显存实测与开"
+source: "Sebastian Raschka"
+sourceUrl: https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3
+publishedAt: 2026-12-21
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Sebastian Raschka"
+hook: "Raschka 播客首期：循环 Transformer、Qwen4 显存实测与开源权重差距"
+broadcast: "这期播客聊了三件事。作者实测发现，名字里参数量相同的两个模型，加载显存能差出十二个G，所以部署前别光看名字，得自己跑一遍。他还讨论了循环 Transformer 和隐藏推理的关系，这是架构上值得盯的方向。另外他估算了开源权重模型和闭源大模型的差距，提醒大家选型要看趋势，别只盯一次榜单。"
+tags: [llm-architecture, open-weight-models, inference-memory, looped-transformers]
+---
+
+- **Qwen4 显存实测**：作者在 DGX Spark 上运行 Qwen4，仅加载就比 Qwen3.6 多约 12 GB，尽管两者名称都带 35B-A3B。含义：模型名里的参数量不能直接推算显存，部署前需实测。
+- **循环 Transformer**：作者在文章中讨论了 looped transformers 与隐藏推理的关系。含义：这是架构层面值得跟踪的方向，可能影响推理效率与模型设计。
+- **开源权重差距**：作者估算了开源权重模型与闭源 LLM 之间的差距，并对比了 Kimi K3.1 Pro 与 DeepSeek V4.1 Flash。含义：选型时需关注这一差距的变化趋势，而非只看单次榜单。
+
+---
+
+> 原文：[Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap](https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3) · 作者 Sebastian Raschka

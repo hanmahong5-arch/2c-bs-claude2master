@@ -1,0 +1,23 @@
+---
+slug: 2026-12-16-cline-cli-v3-0-77
+title: "cline cli-v3.0.77 — 本地模型一键接入，未信任目录先拦截"
+source: cline/cline
+sourceUrl: https://github.com/cline/cline/releases/tag/cli-v3.0.77
+publishedAt: 2026-12-16
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "本地模型一键接入，未信任目录先拦截"
+broadcast: "这次更新给命令行工具加上了本地模型的一键接入，能直接查看硬件、运行时和已下载的模型，还能下载、加载、卸载后切换使用。另外，在未信任的目录里启动前会先询问，因为规则、技能、钩子这些扩展点会自动加载，非交互运行则直接退出。对做 agent 的开发者来说，本地推理变成了可枚举、可切换的后端资源，信任边界也更明确了。"
+insight: "这次升级对本地模型用户最值得：cline local 把硬件、运行时和模型变成可枚举可切换的后端，配合 --json 便于脚本化。但未信任目录现在会先拦截，非交互运行直接 exit 1，CI 或自动化流程需提前设 CLINE_TRUST_WORKSPACE=1，否则会断。现有 prompt 和 hook 配置不必改，压缩摘要保留 run_commands 与 read_files 输出、工具循环中推进 prompt caching，对长工具链成本是正向的。走 newapi.lurus.cn 代理的用户不受影响，按需升级即可。"
+tags: [local-models, workspace-trust, prompt-caching, compaction]
+---
+
+- 新增 `cline local`：展示硬件、已装运行时与已下载模型，并可启动运行时、下载/加载/卸载/删除模型后切换 Cline；`--json` 或非终端输出同样信息。含义：本地推理可被 harness 当作可枚举、可切换的后端资源。
+- 未信任目录启动前会询问，因为规则、skills、hooks、plugins 会自动加载；非交互运行直接 exit 1，可用 `CLINE_TRUST_WORKSPACE=1` 放行。含义：自动加载扩展点前需要显式信任边界。
+- 压缩摘要保留 `run_commands` 与 `read_files` 输出（此前摘要器看到为空）；Anthropic/Bedrock 的 prompt caching 在工具循环中推进。含义：长工具链的上下文压缩与缓存策略直接影响成本与连续性。
+
+---
+
+> 原文 release：[cline/cline cli-v3.0.77](https://github.com/cline/cline/releases/tag/cli-v3.0.77)

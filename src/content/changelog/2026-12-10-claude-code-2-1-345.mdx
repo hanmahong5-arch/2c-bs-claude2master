@@ -1,0 +1,23 @@
+---
+slug: 2026-12-10-claude-code-2-1-345
+title: "claude-code v2.1.345 — 工作流可续跑、钩子拿到模型与上下文窗口，harness 可观测性升级"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.345
+publishedAt: 2026-12-10
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "工作流可续跑、钩子拿到模型与上下文窗口，harness 可观测性升级"
+broadcast: "这次更新让工作流可以从中断处接着跑，已经完成的智能体不会再重来一遍，前提是系统按智能体粒度记好完成状态。同时，钩子现在能拿到模型和上下文窗口大小，策略可以按情况分支；另外自动模式不再采信技能和命令钩子的批准，沙箱里的命令也不再自动放行，审批来源得区分可信层级。"
+insight: "这次升级值得做，尤其对依赖 hook 的团队：钩子现在能拿到 model 和 context_window_size，策略可以按模型与窗口分支，不必再写死假设；/workflows 按 p 续跑失败工作流，已完成的 agent 不重跑，长流程省时。但要注意自动模式不再采信 skill/命令/agent 钩子的批准，沙箱化 Bash 也不再自动放行，现有 hook 配置里依赖这些放行的部分需要复核。国内走 newapi.lurus.cn 代理的调用方式不受影响。"
+tags: [agent-harness, workflow-resume, hooks, permissions]
+---
+
+- `/workflows` 按 `p` 可续跑失败或中止的工作流，已完成的 agent 不再重跑：harness 需要按 agent 粒度记录完成状态，才能做幂等恢复。
+- 工具、权限与 Stop 钩子新增 `model` 和 `context_window.context_window_size`：钩子策略可按模型与窗口大小分支，而非写死假设。
+- 自动模式不再采信 skill/命令/agent 钩子的批准，且沙箱化 Bash 不再被 `sandbox.autoAllowBashIfSandboxed` 自动放行：审批来源需区分可信层级，沙箱不等于免审。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.345](https://github.com/anthropics/claude-code/releases/tag/v2.1.345)

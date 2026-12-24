@@ -1,0 +1,23 @@
+---
+slug: 2026-12-16-hermes-agent-1-0-6
+title: "hermes-agent v1.0.6 — 配对成功但推送不通？v1.0.6 修好了网关重启后的推送状态"
+source: NousResearch/hermes-agent
+sourceUrl: https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6
+publishedAt: 2026-12-16
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "配对成功但推送不通？v1.0.6 修好了网关重启后的推送状态"
+broadcast: "这次更新解决了一个挺实际的问题：之前配对成功了，推送却不通，重启网关也没用，现在中继模式下推送能一直保持可用。另外网关重启后还能记住上次的结果，聊天里图片会被压缩，请求超限也不会再把会话清空。对做智能体的开发者来说，这提醒我们关键状态得持久化，别只放在内存里。"
+insight: "如果你在用 Team Gateway 的 relay 模式，v1.0.6 值得升：它修好了网关重启后推送断开的问题，并让重启结果跨进程保留，配对成功却推不通的坑基本填上了。现有 prompt 和 hook 配置不用改，因为改动都在网关与 harness 状态维护层，不涉及调用协议。走 newapi.lurus.cn 代理的国内用户不受影响，按原方式升级即可。"
+tags: [push-notifications, gateway, session-resilience, release-notes]
+---
+
+- **推送在 relay 模式下保持可用**：此前 Team Gateway 会让推送连接断开，重启网关也无效；现在 relay 模式持续保留出站推送。含义：harness 的通道状态不能依赖单次握手成功，需在运行期持续维护。
+- **重启结果跨进程记忆**：新的 gateway 进程接管后仍记得上次重启结果。含义：agent harness 应把关键状态持久化，而非只存在进程内存里。
+- **聊天侧防护**：内联图片会被压缩，provider 拒绝超大请求时不再重置会话。含义：请求体积与失败恢复要作为 harness 的一等约束，避免一次超限清空上下文。
+
+---
+
+> 原文 release：[NousResearch/hermes-agent v1.0.6](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6)

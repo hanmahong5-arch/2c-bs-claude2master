@@ -1,0 +1,23 @@
+---
+slug: 2026-12-12-blog-raschka-how-us-and-chinese-llms-build-on-each
+title: "How US and Chinese LLMs Build on Each Other — 美中开源模型互相借鉴架构，谁贡献了哪些组件？"
+source: "Sebastian Raschka"
+sourceUrl: https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on
+publishedAt: 2026-12-12
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Sebastian Raschka"
+hook: "美中开源模型互相借鉴架构，谁贡献了哪些组件？"
+broadcast: "最近有篇分析讲美中开源大模型怎么互相借鉴架构。最典型的是旋转位置编码，最早由深圳一家公司提出，后来被美国主流模型明确致谢并采用，现在几乎所有大模型都在用。对国内开发者来说，这意味着位置编码这类基础组件已经高度标准化，做模型选型和复现时，顺着技术报告里的引用链去查，比猜谁先提出更靠谱。"
+tags: [llm-architecture, rope, open-weight-models, model-lineage]
+---
+
+- **RoPE 是中国到美国的第一条箭头**：RoFormer（2021，深圳追一科技）提出旋转位置编码，LLaMA 论文明确致谢并采用；如今几乎所有 transformer LLM 都用 RoPE，作者称唯一显著例外是 Inkling 2 Small 改用学习式相对位置偏置。含义：位置编码这类基础组件已高度标准化，agent 工具链可默认假设 RoPE 存在。
+- **跨阵营引用是可追溯的**：作者用实线表示后续团队在技术报告中明确引用或使用，虚线表示同一思路但无法建立直接联系（如 Primer 与 Kimi Linear 都对 Q/K/V 做短卷积，Kimi 实际引用 Gated DeltaNet）。含义：做模型选型或复现时，技术报告的引用链比“谁先提出”的猜测更可靠。
+- **文章只覆盖架构组件，刻意排除训练技巧**：原因是多数实验室不公开训练方法，难以归功或统计采用率。含义：想比较模型能力来源时，架构可查、训练配方不可查，评估需留出这块盲区。
+
+---
+
+> 原文：[How US and Chinese LLMs Build on Each Other](https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on) · 作者 Sebastian Raschka

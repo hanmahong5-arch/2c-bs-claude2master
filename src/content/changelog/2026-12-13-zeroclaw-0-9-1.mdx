@@ -1,0 +1,23 @@
+---
+slug: 2026-12-13-zeroclaw-0-9-1
+title: "zeroclaw v0.9.1 — 运行中可插话、无人值守收紧审批，升级前必读破坏性变更"
+source: zeroclaw-labs/zeroclaw
+sourceUrl: https://github.com/zeroclaw-labs/zeroclaw/releases/tag/v0.9.1
+publishedAt: 2026-12-13
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "运行中可插话、无人值守收紧审批，升级前必读破坏性变更"
+broadcast: "这期更新最值得留意的是，运行中可以直接插话追问，但只能在步骤之间送进去，长工具调用打断不了；无人值守的定时任务、心跳和子代理，也统一走同一套风险审批，不再另开旁路。另外这次有破坏性变更，升级前记得看迁移说明。"
+insight: "v0.9.1 属于必须看破坏性变更再升的版本：gemini_cli 提供者与工具被移除、IRC/Twitch 迁为插件、证书账本升到 v4，现有用户升级前应先确认是否依赖这些提供者与通道，并准备好迁移与降级路径。无人值守场景下 cron、心跳、子代理只能调用 auto_approve 内工具，always_ask 需人工，现有审批配置建议按此收紧。摘要未涉及 newapi.lurus.cn 代理，国内走代理是否受影响暂无依据。"
+tags: [agent-harness, turn-steering, security-policy, breaking-changes]
+---
+
+- **ZeroCode 回合内插话**：运行中按 Enter 的追问会在步骤间送入当前回合，但无法打断长工具调用；ACP 客户端可用 `_zeroclaw/session/steer`。含义：harness 需要“步骤边界”作为可注入点，而非中断执行。
+- **无人值守统一走风险配置审批**：cron、心跳、子代理只能调用 `auto_approve` 内工具，`always_ask` 需人工；MCP 工具参数也走文件策略。含义：无人值守路径必须复用同一审批策略，不能另开旁路。
+- **破坏性变更**：`gemini_cli` 提供者与工具移除（改用 `antigravity_cli`），IRC/Twitch 迁为插件，证书账本升到 v4。含义：harness 的提供者与通道应可插拔，升级需带迁移与降级路径。
+
+---
+
+> 原文 release：[zeroclaw-labs/zeroclaw v0.9.1](https://github.com/zeroclaw-labs/zeroclaw/releases/tag/v0.9.1)

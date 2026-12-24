@@ -1,0 +1,23 @@
+---
+slug: 2026-12-09-opencode-2-5-0
+title: "opencode v2.5.0 — 远程 MCP 连接池化，插件策略收紧，升级前必看"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.5.0
+publishedAt: 2026-12-09
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "远程 MCP 连接池化，插件策略收紧，升级前必看"
+broadcast: "这次更新把远程 MCP 的连接做了池化，同一配置的服务器跨目录共用一条连接，多目录场景下连接数不再线性增长。同时插件准入策略收紧了，改为按实际安装结果校验，通配符不再生效。对国内做 agent 的开发者来说，升级前要检查插件来源配置，并注意超时会被当作请求过大处理，触发压缩而不是重试。"
+insight: "值得升级，但别直接升。多目录 harness 用户能直接受益于远程 MCP 连接池化，连接数不再随目录线性增长，想保留旧行为可设 pool: false。真正要提前改的是插件配置：plugin.use 现在按 npm 实际安装结果校验，Git/URL 源需精确 allow 规则，通配符失效、别名按真实包名检查，升级前务必核对现有 allow 列表，否则插件会被拦。摘要未涉及 newapi.lurus.cn 代理，走代理的用户不受影响。"
+tags: [mcp-connection-pooling, plugin-policy, copilot, context-compaction]
+---
+
+- **远程 MCP 连接池化**：同一配置的远程 MCP server 跨目录共享一条连接，可用 `pool: false` 退出。含义：多目录 harness 的连接数不再随目录线性增长。
+- **`plugin.use` 策略更严格**：按 npm 实际安装结果校验，Git/URL 源需精确 allow 规则，通配符不再匹配，别名按真实包名检查。含义：插件准入需基于解析后的真实来源，而非声明字符串。
+- **Copilot 超时视为请求过大**：`user_request_timeout` 触发压缩而非重试。含义：harness 应把可恢复的上下文超限映射为压缩动作。
+
+---
+
+> 原文 release：[sst/opencode v2.5.0](https://github.com/anomalyco/opencode/releases/tag/v2.5.0)

@@ -1,0 +1,23 @@
+---
+slug: 2026-12-14-claude-code-2-1-347
+title: "claude-code v2.1.347 — 权限、沙箱与 MCP 任务三处收紧，agent harness 需重审边界"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.347
+publishedAt: 2026-12-14
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "权限、沙箱与 MCP 任务三处收紧，agent harness 需重审边界"
+broadcast: "Claude Code 这次更新在权限、沙箱和 MCP 长任务三处都收紧了。最需要注意的是，像 rm 这类允许规则不再覆盖通过 xargs 调用的命令，改为询问或在非交互模式下直接拒绝，所以做 agent harness 的朋友得重新审视权限匹配，要解析实际执行链，而不是只看顶层命令名。另外新增了删除保护，拒绝删家目录和系统目录，脚本里同样生效。"
+insight: "这次 v2.1.347 是破坏性变更，现有用户值得升级，但升级前必须重审权限配置：`Bash(rm *)` 这类 allow 规则不再覆盖 `xargs` 调用的命令，依赖顶层命令名匹配的 harness 会直接失效，需改为解析实际执行链。新增的 rm 保护检查在脚本内同样生效，属于执行层护栏，无需改 prompt。MCP 长任务默认开启，若不想承担状态持久化与取消语义的改造，可先用 CLAUDE_CODE_DISABLE_MCP_TASKS=1 关闭。走 newapi.lurus.cn 代理的用户不受影响。"
+tags: [permissions, mcp-tasks, sandbox, breaking-change]
+---
+
+- **破坏性变更：`Bash(rm *)` 等 allow 规则不再覆盖 `xargs` 调用的命令**，改为询问或在 `claude -p` 中被拒。含义：harness 的权限匹配必须解析实际执行链，而非只看顶层命令名。
+- **新增 `rm` 保护检查**：macOS/Linux/WSL 上拒绝删除家目录、整盘或顶层系统目录，脚本内同样生效。含义：安全护栏应下沉到工具执行层，而非依赖提示词约束。
+- **MCP 长任务（tasks）扩展到 fork、子代理及 Bedrock/Vertex/Foundry**，可用 `CLAUDE_CODE_DISABLE_MCP_TASKS=1` 关闭。含义：harness 需为长时工具调用设计状态持久化与取消语义。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.347](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)

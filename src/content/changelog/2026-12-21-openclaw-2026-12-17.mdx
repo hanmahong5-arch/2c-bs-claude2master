@@ -1,0 +1,23 @@
+---
+slug: 2026-12-21-openclaw-2026-12-17
+title: "openclaw v2026.12.17 — 发布说明与 changelog 双格式，专为 AI agent 消费设计"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.17
+publishedAt: 2026-12-21
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "发布说明与 changelog 双格式，专为 AI agent 消费设计"
+broadcast: "这次发布把同一份内容做成了两种格式：给人看的发布说明，和给 AI agent 和工具直接抓取的纯 Markdown 变更记录，不用再解析网页。它还附了完整贡献记录和发布校验信息，包括包、哈希和持续集成运行链接，方便 agent 做供应链校验。对国内做 agent 的开发者来说，这意味着变更溯源和验证都能结构化读取。"
+insight: "这版对现有用户值得升级：发布说明同时提供面向人的 release notes 和面向 AI agent 的纯 Markdown changelog，harness 可直接抓取原始 Markdown 而不用解析 HTML，241 commits、199 PR 的变更溯源也能被结构化读取。发布验证给出 npm 包、tarball、integrity 哈希、release SHA 与多条 CI 链接，可据此做供应链校验。Android APK 明确跳过，与 Gateway 发布解耦，不影响走代理的国内用户。"
+tags: [release-notes, agent-harness, changelog, supply-chain]
+---
+
+- 同一内容提供两种格式：面向人的 release notes 与面向 AI agent 和工具的纯 Markdown changelog，意味着 harness 可直接抓取原始 Markdown 而非解析 HTML。
+- 本版含 241 commits、199 PR、88 位贡献者，并附完整贡献记录文件，说明变更溯源可被 agent 结构化读取。
+- 发布验证给出 npm 包、tarball、integrity 哈希、release SHA 与多条 CI 运行链接，harness 可据此做供应链校验；Android APK 明确跳过，与 Gateway 发布解耦。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.17](https://github.com/openclaw/openclaw/releases/tag/v2026.12.17)

@@ -1,0 +1,23 @@
+---
+slug: 2026-12-09-opencode-2-5-1
+title: "opencode v2.5.1 — 配额错误、拒绝响应、多端同步，三处影响 agent 可靠性"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.5.1
+publishedAt: 2026-12-09
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "配额错误、拒绝响应、多端同步，三处影响 agent 可靠性"
+broadcast: "这次更新改了三处，都跟 agent 的可靠性有关。一是配额用完不再反复重试，而是直接报出带重置时间的限额错误，避免空转消耗；二是模型的结构化拒绝会被归为内容过滤，提示被服务方拦截，得区分开拒绝和正常文本，不然会误判步骤成功；三是多个客户端的模型和 agent 选择会互相同步，会话级配置得当成共享状态，不能只当本地缓存。"
+insight: "这次 v2.5.1 对 harness 行为有实质影响，建议现有用户升级。若你的 harness 仍把 plan 限额当可重试错误，升级后应改为识别带重置时间的 quota error 并终止，避免空转；同时要区分 content-filter 拒绝与正常文本，否则会误判步骤成功。多端同步意味着会话级模型/agent 配置应视为共享状态而非本地缓存。走 newapi.lurus.cn 代理的用户不受这些改动影响。"
+tags: [agent-harness, quota-handling, error-classification, multi-client-sync]
+---
+
+- **配额错误不再重试**：Claude Agent 的 plan 限额现在报为带重置时间的 quota error，而非反复重试。harness 应把限额视为可终止状态，避免空转消耗。
+- **结构化拒绝归为内容过滤**：OpenAI 结构化拒绝以 content-filter 结果结束，显示“Provider blocked the response”。harness 需区分“模型拒绝”与“正常文本”，否则会误判步骤成功。
+- **多客户端模型/agent 同步**：composer 的模型与 agent 选择器会跟随其他客户端对会话的修改。harness 设计需把会话级配置当作共享状态，而非本地缓存。
+
+---
+
+> 原文 release：[sst/opencode v2.5.1](https://github.com/anomalyco/opencode/releases/tag/v2.5.1)

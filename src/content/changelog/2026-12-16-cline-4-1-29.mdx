@@ -1,0 +1,23 @@
+---
+slug: 2026-12-16-cline-4-1-29
+title: "cline v4.1.29 — 本地模型一键接入，未信任文件夹先询问，工具循环缓存也修了"
+source: cline/cline
+sourceUrl: https://github.com/cline/cline/releases/tag/v4.1.29
+publishedAt: 2026-12-16
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "本地模型一键接入，未信任文件夹先询问，工具循环缓存也修了"
+broadcast: "这次更新把本地模型接进编辑器，设置页能看硬件、下载和切换模型，还能调上下文长度，想跑本地推理的开发者可以直接上手。另外，打开未信任的文件夹前会先问一句，里面的钩子不会自动加载，多根窗口也会逐个确认。技能描述现在模型能看到，工具循环里的缓存也修好了。"
+insight: "这次更新对现有用户值得升级：本地模型设置页把运行时和模型管理做成一等入口，未信任文件夹的 hooks 不再自动加载，工具循环的 prompt caching 也修好了。如果你在用 Anthropic/Bedrock 长工具循环，升级后缓存命中会更稳；若依赖本地模型，可直接在设置页切换。走 newapi.lurus.cn 代理的用户不受影响，无需改配置。"
+tags: [local-models, trust-boundary, skills, prompt-caching]
+---
+
+- **Local Models 设置页**：可查看硬件、已装运行时与已下载模型，并启动运行时、下载/加载/卸载/删除模型、切换 Cline 使用；每个模型有上下文长度滑块，支持按名称或 Hugging Face 链接下载，可配置 server URL 与 API key。含义：harness 需把本地推理运行时当作可发现、可配置的一等后端。
+- **未信任文件夹启动前询问**：因文件夹的 rules、skills、hooks、plugins 会自动加载，多根窗口逐文件夹询问，未信任文件夹的 hooks 不加载。含义：自动加载的扩展点必须受信任边界约束。
+- **Skills 与缓存修复**：模型可见每个 skill 的描述，并能按 skill 文件夹解析其引用文件；Anthropic/Bedrock 的 prompt caching 现在贯穿工具循环。含义：技能元数据要可发现，长工具循环需保持缓存命中。
+
+---
+
+> 原文 release：[cline/cline v4.1.29](https://github.com/cline/cline/releases/tag/v4.1.29)

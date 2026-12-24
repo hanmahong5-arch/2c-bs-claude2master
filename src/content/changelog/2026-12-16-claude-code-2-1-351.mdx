@@ -1,0 +1,26 @@
+---
+slug: 2026-12-16-claude-code-2-1-351
+title: "claude-code v2.1.351 — 只有一句笼统的修复说明，值得看的是它没说什么"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.351
+publishedAt: 2026-12-16
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "只有一句笼统的修复说明，值得看的是它没说什么"
+broadcast: "Claude Code 刚发了一个新版本，发布说明只有一句笼统的“修复缺陷、提升可靠性”，没列任何具体功能、接口或行为变更，也没提破坏性变更和迁移指引。对国内做 agent 的开发者来说，这意味着升级风险主要在隐性行为变化，不能靠发布说明判断差异，得自建回归测试、锁定版本，灰度发布并留好可回滚的基线。"
+insight: "这次 v2.1.351 的发布说明只有一句笼统的修复描述，没提任何配置项、工具或权限模型调整，也没给破坏性变更指引。我的判断是：现有用户不必急着升级，先灰度发布并保留可回滚的版本基线更稳妥；现有 prompt 和 hook 配置暂时不用改，但别指望靠 release notes 判断行为差异，应自建回归测试、用日志和 trace 做跨版本对比。国内走 newapi.lurus.cn 代理的用户，摘要未提及代理相关变化，按原计划观察即可。"
+tags: [release-notes, claude-code, reliability, versioning]
+---
+
+- 发布说明仅写「Bug fixes and reliability improvements」，未列出任何具体功能、接口或行为变更。
+  - 含义：harness 设计不能依赖 release notes 判断行为差异，需自建回归测试与版本锁定。
+- 未提及新增配置项、工具或权限模型调整。
+  - 含义：升级风险主要在隐性行为变化，建议灰度发布并保留可回滚的版本基线。
+- 未给出破坏性变更或迁移指引。
+  - 含义：跨版本对比应基于实际运行观测（日志、trace）而非文档，纳入持续验证流程。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.351](https://github.com/anthropics/claude-code/releases/tag/v2.1.351)

@@ -1,0 +1,23 @@
+---
+slug: 2026-12-17-opencode-2-6-3
+title: "opencode v2.6.3 — Home 回归、MCP Apps 恢复，核心修复提示缓存与延迟"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.6.3
+publishedAt: 2026-12-17
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "Home 回归、MCP Apps 恢复，核心修复提示缓存与延迟"
+broadcast: "这次更新把主页重新放回桌面端，侧边栏和标题栏都能一键打开，按天列出各服务器的项目会话，设置也搬进了主页，多服务器导航终于有了统一入口。另外，MCP 应用重新启用，并修好了迟到响应被误判成断连的问题；提示缓存前缀保持稳定，停止未应答提示时那一秒多的延迟也消除了。对做 agent 的开发者来说，这些都是实打实的体验修复。"
+insight: "v2.6.3 值得升级：Home 回归桌面端，多服务器会话导航集中到一个入口，设置也迁入 Home；MCP Apps 在既有 mcp_apps 开关后恢复，并修复迟到响应被误报为断连；压缩后保持 /goal 提醒前缀稳定以保留 prompt caching，跳过仅元数据回退阶段的 git 快照，消除停止未应答提示时 1–1.4 秒延迟。现有 prompt 与 hook 配置无需改动，走 newapi.lurus.cn 代理不受影响。"
+tags: [opencode, mcp-apps, prompt-caching, desktop-ui]
+---
+
+- **Home 回归桌面端**：侧边栏与标题栏重新提供 Home，按天列出各服务器项目会话，`Alt+Home`/`Cmd+B` 打开，设置迁入 Home。含义：多服务器会话导航应集中到一个入口，而非分散在侧栏。
+- **MCP Apps 重新启用**：在既有 `mcp_apps` 开关后恢复 `io.modelcontextprotocol/ui` 前端支持，并修复迟到 MCP 响应被误报为断连。含义：MCP 客户端需区分超时与真实断连，避免把延迟响应当失败。
+- **提示缓存与停止延迟**：压缩后保持 `/goal` 提醒前缀稳定以保留 prompt caching；跳过仅元数据回退阶段的 git 快照，消除停止未应答提示时 1–1.4 秒延迟。含义：harness 应保证可缓存前缀稳定，并避免在无内容变更时做昂贵快照。
+
+---
+
+> 原文 release：[sst/opencode v2.6.3](https://github.com/anomalyco/opencode/releases/tag/v2.6.3)

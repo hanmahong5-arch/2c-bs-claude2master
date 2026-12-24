@@ -1,0 +1,23 @@
+---
+slug: 2026-12-19-opencode-2-6-5
+title: "opencode v2.6.5 — 空响应不再中断会话，Code Mode 调用改为无状态"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.6.5
+publishedAt: 2026-12-19
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "空响应不再中断会话，Code Mode 调用改为无状态"
+broadcast: "这次更新改了三处细节：模型返回空响应时不再提前结束会话，而是继续执行；代码模式里的模型调用改成无状态，用量仍记到父会话，不再污染上下文；流式输出的第一个数据包也改为立即发布。对做 agent 的开发者来说，终止判定不能再只看停止信号，得区分空响应和真正完成，首字延迟也能降下来。"
+insight: "这次 v2.6.5 值得升级，尤其是自建 harness 的团队：空 stop 不再中断会话，意味着你的终止判定逻辑要改，不能只认 stop 信号，得区分空响应与真正完成；Code Mode 的 llm() 改为无状态后，子调用不再污染上下文但仍计入父会话用量，相关 hook 配置建议同步调整。首个流式 delta 立即发布，流式管道应即时转发首包。走 newapi.lurus.cn 代理的用户不受影响，按常规升级即可。"
+tags: [agent-harness, streaming, code-mode, session-management]
+---
+
+- **空 stop 响应后继续执行**：模型返回空 stop 时不再提前结束会话，而是继续执行。对 harness 的含义：终止判定不能只看 stop 信号，需区分“空响应”与“真正完成”。
+- **Code Mode `llm()` 改为无状态**：调用不再创建临时会话历史，用量仍记到父会话。对 harness 的含义：子调用可共享父会话的计费与追踪，而不污染上下文。
+- **首个流式 delta 立即发布**：不再等待下一个事件才输出。对 harness 的含义：流式管道应即时转发首包，降低首字延迟。
+
+---
+
+> 原文 release：[sst/opencode v2.6.5](https://github.com/anomalyco/opencode/releases/tag/v2.6.5)

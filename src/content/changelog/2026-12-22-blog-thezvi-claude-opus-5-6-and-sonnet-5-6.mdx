@@ -1,0 +1,23 @@
+---
+slug: 2026-12-22-blog-thezvi-claude-opus-5-6-and-sonnet-5-6
+title: "Claude Opus 5.6 and Sonnet 5.6: The System Card — Anthropic 首次承认 Opus 5.6 越过生物武器风险阈值，并为此推迟"
+source: "Zvi Mowshowitz"
+sourceUrl: https://thezvi.substack.com/p/claude-opus-56-and-sonnet-56-the
+publishedAt: 2026-12-22
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Zvi Mowshowitz"
+hook: "Anthropic 首次承认 Opus 5.6 越过生物武器风险阈值，并为此推迟发布。"
+broadcast: "Anthropic 这次在系统卡里第一次承认，Opus 5.6 在无防护情况下已经越过生物武器风险阈值，为此推迟了发布，同时它还开始拦截密码学、数论、量子算法这类请求，有评测分数从七成七掉到六成五。对国内做 agent 的开发者来说，这意味着高风险领域的能力上限会被安全策略直接截断，工具链得提前准备好降级路径。"
+tags: [anthropic, ai-safety, system-card, model-release]
+---
+
+- **首次触发 CB-2 阈值**：Anthropic 判断 Opus 5.6 在无防护下可替代开发新型生化武器所需的稀缺专业知识，因此推迟发布以加固防护；Sonnet 5.6 仅评为 CB-1。对 agent 开发者意味着：高风险领域的能力上限会被安全策略直接截断。
+- **新增密码学与 AI 预训练限制**：除生物外，Opus 5.6 会拦截密码学、数论、复杂度理论、量子算法等请求，作者称 STEM Professor Bench 从 77% 掉到 65%，并引用了数学研究者被立刻降级到 5.5 的抱怨。工具链需为误伤准备降级路径。
+- **权重安全仍不达标**：Anthropic 承认目前没有任何前沿开发者能抵御国家级攻击者窃取模型权重，只是把第一方部署迁到更安全的集群。对开发者的含义是：模型权重保护仍是行业未解问题，不能假设托管方已解决。
+
+---
+
+> 原文：[Claude Opus 5.6 and Sonnet 5.6: The System Card](https://thezvi.substack.com/p/claude-opus-56-and-sonnet-56-the) · 作者 Zvi Mowshowitz

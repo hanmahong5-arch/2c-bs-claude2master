@@ -1,0 +1,23 @@
+---
+slug: 2026-12-17-claude-code-2-1-352
+title: "claude-code v2.1.352 — 堆叠分支一次审完，MCP 权限可细到参数"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.352
+publishedAt: 2026-12-17
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "堆叠分支一次审完，MCP 权限可细到参数"
+broadcast: "这次更新有两处值得留意：代码审查现在能一次把分支和它堆叠的分支全部审完，结果按分支分组，带评论时每条发现会发到对应分支的合并请求上，多分支工作流的审查可以交给工具统一调度。另外，权限规则能细到单个工具的具体参数，比如限定某个仓库范围，策略引擎得支持参数匹配。"
+insight: "这次 v2.1.352 的改动对现有用户是值得升级的：如果你用多分支工作流，`/code-review --stack` 能把堆叠分支一次审完并按分支分组，`--comment` 还能把发现发到对应 PR，省掉手动编排。现有 hook 和 prompt 配置不用改，但 MCP 权限规则可以顺手细化到参数级，比如 `mcp__github__create_pull_request(repo:acme*)`，比工具级 deny/ask 更精准。走 newapi.lurus.cn 代理的用户不受影响，摘要里没有涉及代理或鉴权变更。"
+tags: [code-review, mcp-permissions, plugin-management, agent-harness]
+---
+
+- `/code-review --stack` 一次审查分支及其堆叠分支，结果按分支分组；`--comment` 时每条发现发到对应分支 PR。含义：多分支工作流的审查编排可交给 harness 统一调度。
+- 设置文件支持对单个 MCP 工具参数设 deny/ask 规则，如 `mcp__github__create_pull_request(repo:acme*)`。含义：权限粒度从工具级下沉到参数级，策略引擎需支持参数匹配。
+- 新增 `pluginRedirects` 托管设置，组织可把用户从插件迁到自管市场的审核副本，保留启用状态与非敏感选项。含义：插件供应链可被集中重定向，harness 需处理插件身份映射。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.352](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)

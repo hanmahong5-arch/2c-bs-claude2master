@@ -1,0 +1,23 @@
+---
+slug: 2026-12-18-claude-code-2-1-353
+title: "claude-code v2.1.353 — MCP 技能正式可用，后台多轮结果可读，权限与沙箱修复密集"
+source: anthropics/claude-code
+sourceUrl: https://github.com/anthropics/claude-code/releases/tag/v2.1.353
+publishedAt: 2026-12-18
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "MCP 技能正式可用，后台多轮结果可读，权限与沙箱修复密集"
+broadcast: "这期更新里，来自外部协议的服务端技能正式可用了，框架可以直接把外部能力当一等技能加载，不用再自己搭注册表。另外后台多轮任务现在能读到前序回答，做多轮编排时记得显式保留历史结果，别只读最后一轮。权限和沙箱也修了一批问题，被拦的站点或命令可以拒绝后继续，无效的沙箱配置也不会再误开沙箱。"
+insight: "这次 v2.1.353 值得升级：MCP 技能已 GA，harness 可直接把外部能力当一等技能加载，省掉自建注册表；若你在用后台多轮编排，务必改配置显式保留历史结果，因为 `claude -p --output-format json` 新增的 `earlier_results` 只返回前序回答，不保留就只剩末轮。权限与沙箱修复也建议跟进，把拒绝做成可继续状态并校验托管 sandbox 策略值。走 newapi.lurus.cn 代理的用户不受影响，按常规升级即可。"
+tags: [mcp-skills, headless-cli, permissions, sandbox]
+---
+
+- **MCP 服务器技能 GA**：来自 MCP 的技能正式可用；harness 可把外部能力当一等技能加载，减少自建注册表。
+- **`claude -p --output-format json` 新增 `earlier_results`**：后台工作触发新轮次时返回前序回答；多轮后台编排需显式保留历史结果，避免只读末轮。
+- **权限与沙箱修复**：`ctrl+x d` 可拒绝被拦站点/命令并继续；无效托管 `sandbox` 值不再误开沙箱；harness 应把拒绝做成可继续状态，并校验策略值。
+
+---
+
+> 原文 release：[anthropics/claude-code v2.1.353](https://github.com/anthropics/claude-code/releases/tag/v2.1.353)

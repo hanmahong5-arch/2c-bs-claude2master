@@ -1,16 +1,16 @@
 {
   "lastSeen": {
-    "anthropics/claude-code": "v2.1.339",
-    "openai/codex": "rust-v0.174.0",
+    "anthropics/claude-code": "v2.1.358",
+    "openai/codex": "rust-v0.180.0",
     "Aider-AI/aider": "v0.86.0",
-    "cline/cline": "v4.1.28",
-    "block/goose": "v1.62.0",
-    "sst/opencode": "v2.4.6",
+    "cline/cline": "v4.1.30",
+    "block/goose": "v1.64.0",
+    "sst/opencode": "v2.6.7",
     "RooCodeInc/Roo-Code": "v3.54.0",
-    "google-gemini/gemini-cli": "v0.72.1",
-    "openclaw/openclaw": "v2026.12.5",
-    "zeroclaw-labs/zeroclaw": "v0.9.0",
-    "NousResearch/hermes-agent": "v0.23.6"
+    "google-gemini/gemini-cli": "v0.74.1",
+    "openclaw/openclaw": "v2026.12.19",
+    "zeroclaw-labs/zeroclaw": "v0.9.1",
+    "NousResearch/hermes-agent": "v1.1.0"
   },
   "trendingSeen": [
     "pewdiepie-archdaemon/odysseus",
@@ -285,7 +285,12 @@
     "beautifulrem/tdl-next",
     "yiyihuohuo/WMPFWorkbench-go",
     "wrong-nebula/sculta",
-    "microsoft/FreeHand"
+    "microsoft/FreeHand",
+    "walidboulanouar/freefall",
+    "tiann/iDroid",
+    "rokartur/rscode",
+    "LewisOrton/tailremote",
+    "gary23w/f-ck_data_brokers"
   ],
   "practicesSeen": {
     "anthropic-engineering": [
@@ -412,11 +417,11 @@
     "hermes-guides": []
   },
   "practicesLastPolled": {
-    "anthropic-engineering": "2026-12-08",
-    "claude-code-docs": "2026-12-04",
-    "openai-codex-blog": "2026-12-04",
-    "openclaw-concepts": "2026-12-04",
-    "hermes-guides": "2026-12-04"
+    "anthropic-engineering": "2026-12-24",
+    "claude-code-docs": "2026-12-24",
+    "openai-codex-blog": "2026-12-24",
+    "openclaw-concepts": "2026-12-24",
+    "hermes-guides": "2026-12-24"
   },
   "blogsSeen": {
     "simonwillison": [
@@ -929,7 +934,12 @@
       "https://simonwillison.net/2026/Dec/6/datasette-apps/",
       "https://simonwillison.net/2026/Dec/7/llm/",
       "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-      "https://simonwillison.net/2026/Dec/7/datasette-llm-2/"
+      "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
+      "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+      "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+      "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
+      "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
+      "https://simonwillison.net/2026/Dec/22/llm-anthropic/"
     ],
     "lilianweng": [
       "https://lilianweng.github.io/posts/2025-05-01-thinking/",
@@ -1187,7 +1197,12 @@
       "https://latent.space/p/aisys/",
       "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
       "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/",
-      "https://latent.space/p/multiply/"
+      "https://latent.space/p/multiply/",
+      "https://latent.space/p/openai-agentic-modes/",
+      "https://latent.space/p/ainews-openhands-micro1/",
+      "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+      "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/",
+      "https://latent.space/p/yc-ai/"
     ],
     "interconnects": [
       "https://www.interconnects.ai/p/farewell-ai2",
@@ -1240,7 +1255,11 @@
       "https://www.interconnects.ai/p/open-source-ai-without-jensen",
       "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post",
       "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
-      "https://www.interconnects.ai/p/rsis-human-factors"
+      "https://www.interconnects.ai/p/rsis-human-factors",
+      "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+      "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads",
+      "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek",
+      "https://www.interconnects.ai/p/advice-for-new-people-in-ml"
     ],
     "karpathy": [
       "http://karpathy.github.io/2026/02/12/microgpt/",
@@ -1277,7 +1296,11 @@
       "https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and",
       "https://magazine.sebastianraschka.com/p/classifier-history-and-jev",
       "https://magazine.sebastianraschka.com/p/building-reasoning-models",
-      "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings"
+      "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings",
+      "https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42",
+      "https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3",
+      "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4",
+      "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on"
     ],
     "eugeneyan": [
       "https://eugeneyan.com//writing/working-with-ai/",
@@ -1312,7 +1335,8 @@
       "https://eugeneyan.com/writing/eval-process",
       "https://eugeneyan.com/writing/writing-faq",
       "https://eugeneyan.com/speaking/nvidia-gtc-2025",
-      "https://eugeneyan.com/writing/public-evals"
+      "https://eugeneyan.com/writing/public-evals",
+      "https://eugeneyan.com/speaking/neurips-2026"
     ],
     "chiphuyen": [
       "https://huyenchip.com//2025/01/16/ai-engineering-pitfalls.html",
@@ -1349,7 +1373,8 @@
       "https://www.oneusefulthing.org/p/the-dot-and-the-swarm",
       "https://www.oneusefulthing.org/p/30-months-on-the-exponential-in-charts",
       "https://www.oneusefulthing.org/p/fable-52-and-jagged-agi",
-      "https://www.oneusefulthing.org/p/the-organizational-ai-gap"
+      "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+      "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep"
     ],
     "importai": [
       "https://importai.substack.com/p/import-ai-459-ai-oversight-is-difficult",
@@ -1363,7 +1388,12 @@
       "https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks",
       "https://importai.substack.com/p/import-ai-481-ai-sub-contractors",
       "https://importai.substack.com/p/import-ai-480-self-sustaining-space",
-      "https://importai.substack.com/p/import-ai-479-spacewar-low-latency"
+      "https://importai.substack.com/p/import-ai-479-spacewar-low-latency",
+      "https://importai.substack.com/p/import-ai-472-deepminds-cheating",
+      "https://importai.substack.com/p/import-ai-471-why-hugging-face-worries",
+      "https://importai.substack.com/p/import-ai-470-no-rights-for-machines",
+      "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai",
+      "https://importai.substack.com/p/import-ai-483-googles-self-healing"
     ],
     "thezvi": [
       "https://thezvi.substack.com/p/trump-signs-executive-order-for-ai",
@@ -1377,7 +1407,12 @@
       "https://thezvi.substack.com/p/gpt-62-astra-and-sol-the-system-card",
       "https://thezvi.substack.com/p/on-dwarkesh-patels-november-2026",
       "https://thezvi.substack.com/p/ai-195-opening-bell",
-      "https://thezvi.substack.com/p/quickly-theres-no-time"
+      "https://thezvi.substack.com/p/quickly-theres-no-time",
+      "https://thezvi.substack.com/p/how-not-to-torture-minds",
+      "https://thezvi.substack.com/p/claude-opus-56-and-sonnet-56-the",
+      "https://thezvi.substack.com/p/write-wedding",
+      "https://thezvi.substack.com/p/lack-of-observed-active-damage-from",
+      "https://thezvi.substack.com/p/trying-to-avoid-rsi-and-misalignment"
     ],
     "openai-news": [
       "https://openai.com/index/introducing-new-capabilities-to-gpt-rosalind",
@@ -1746,7 +1781,12 @@
       "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
       "https://openai.com/business/customer-stories/godaddy",
       "https://openai.com/business/customer-stories/momentic",
-      "https://openai.com/index/joint-statement-recent-advances-cryptography"
+      "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "https://openai.com/index/animating-worlds",
+      "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "https://openai.com/index/chatgpt-financial-services-updates",
+      "https://openai.com/index/openai-safety-cases-update",
+      "https://openai.com/index/opening-an-openai-office-in-canada"
     ],
     "deepmind": [
       "https://deepmind.google/blog/were-launching-the-google-deepmind-accelerator-program-in-asia-pacific-to-tackle-environmental-risks/",
@@ -1823,7 +1863,12 @@
       "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
       "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
       "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
-      "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/"
+      "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
+      "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
     ],
     "hf-blog": [
       "https://huggingface.co/blog/Dharma-AI/direct-preference-optimization-beyond-chatbots",
@@ -2021,7 +2066,12 @@
       "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
       "https://huggingface.co/blog/agent-evals-on-the-hub",
       "https://huggingface.co/blog/ssh-post-quantum",
-      "https://huggingface.co/blog/harness-adapters-for-all"
+      "https://huggingface.co/blog/harness-adapters-for-all",
+      "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "https://huggingface.co/blog/qwen4-harness-adapters",
+      "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
     ],
     "anthropic-news": [
       "https://www.anthropic.com/news/claude-opus-4-8",
@@ -2104,7 +2154,12 @@
       "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
       "https://www.anthropic.com/news/ipo-close",
       "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
-      "https://www.anthropic.com/news/joint-statement-cryptography"
+      "https://www.anthropic.com/news/joint-statement-cryptography",
+      "https://www.anthropic.com/news/updating-claudes-constitution",
+      "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
     ],
     "steipete": [
       "https://steipete.me/posts/2026/openclaw/",
@@ -2155,27 +2210,29 @@
       "https://openclaw.ai/blog/shellbench/",
       "https://openclaw.ai/blog/openclaw-runs-on-postgres/",
       "https://openclaw.ai/blog/shellbench-december-update/",
-      "https://openclaw.ai/blog/tencent-openclaw-foundation-partnership/"
+      "https://openclaw.ai/blog/tencent-openclaw-foundation-partnership/",
+      "https://openclaw.ai/blog/oc-google-ai-ultra/",
+      "https://openclaw.ai/blog/openclaw-focus-weeks-progress/"
     ]
   },
   "blogsLastPolled": {
-    "simonwillison": "2026-12-08",
-    "lilianweng": "2026-12-04",
-    "latentspace": "2026-12-08",
-    "interconnects": "2026-12-08",
-    "karpathy": "2026-12-08",
-    "raschka": "2026-12-08",
-    "eugeneyan": "2026-12-08",
-    "chiphuyen": "2026-12-04",
-    "oneusefulthing": "2026-12-08",
-    "importai": "2026-11-25",
-    "thezvi": "2026-11-25",
-    "openai-news": "2026-12-08",
-    "deepmind": "2026-12-08",
-    "hf-blog": "2026-12-08",
-    "anthropic-news": "2026-12-08",
-    "steipete": "2026-12-08",
-    "openclaw-blog": "2026-12-08"
+    "simonwillison": "2026-12-24",
+    "lilianweng": "2026-12-24",
+    "latentspace": "2026-12-24",
+    "interconnects": "2026-12-24",
+    "karpathy": "2026-12-24",
+    "raschka": "2026-12-24",
+    "eugeneyan": "2026-12-24",
+    "chiphuyen": "2026-12-24",
+    "oneusefulthing": "2026-12-24",
+    "importai": "2026-12-24",
+    "thezvi": "2026-12-24",
+    "openai-news": "2026-12-24",
+    "deepmind": "2026-12-24",
+    "hf-blog": "2026-12-24",
+    "anthropic-news": "2026-12-24",
+    "steipete": "2026-12-24",
+    "openclaw-blog": "2026-12-24"
   },
   "_note": "Tracked by scripts/radar/fetch-releases.sh + fetch-practices.ts + fetch-blogs.ts; updated atomically with each new changelog MDX commit."
 }

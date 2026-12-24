@@ -1,0 +1,23 @@
+---
+slug: 2026-12-18-openclaw-2026-12-15
+title: "openclaw v2026.12.15 — 这版说明几乎只有发布元数据，值得看的是它如何为 agent 提供机器可读变更。"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.15
+publishedAt: 2026-12-18
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "这版说明几乎只有发布元数据，值得看的是它如何为 agent 提供机器可读变更。"
+broadcast: "这次发布本身没什么新功能，值得看的是它怎么给智能体提供机器可读的变更说明：同一份变更记录，既有人看的发布说明，也有专门给工具读的纯文本版本，智能体可以直接拿来用，不用再去解析网页。另外它把包、校验信息和构建报告都列出来当可审计证据，但提醒别去推断没提到的功能。"
+insight: "这版 openclaw 2026.12.15 的发布说明几乎只有元数据，实质变化在于它同时提供面向人的 Release notes 和面向 agent 的纯 Markdown Changelog，harness 可直接消费，省去解析网页噪声。现有用户不必为功能升级，但若你的 prompt 或 hook 还在抓取网页版 changelog，建议改为读取这份 Markdown，并把 npm 包、tarball、integrity、release SHA 与 CI 报告链接作为可审计证据；国内走 newapi.lurus.cn 代理不受影响。"
+tags: [release-notes, agent-harness, changelog, release-verification]
+---
+
+- 发布说明与 changelog 同源，但提供面向人的 Release notes 和面向 AI 工具的纯 Markdown Changelog；agent harness 可直接消费 changelog，减少解析网页噪声。
+- 本次汇总 3,788 commits、2,925 PR、226 contributors；harness 设计应把大规模变更压缩成可检索摘要，而不是逐条倾倒。
+- 发布验证列出 npm 包、tarball、integrity、release SHA 与 CI 报告链接；harness 可把这些作为可审计证据，但不应推断未提及的功能。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.15](https://github.com/openclaw/openclaw/releases/tag/v2026.12.15)

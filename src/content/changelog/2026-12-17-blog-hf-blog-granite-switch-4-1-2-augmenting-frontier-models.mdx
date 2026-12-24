@@ -1,0 +1,23 @@
+---
+slug: 2026-12-17-blog-hf-blog-granite-switch-4-1-2-augmenting-frontier-models
+title: "Granite Switch 4.1.2: Augmenting Frontier Models with — IBM 的 Granite Switch 4.1.2 用小型 Granite 模"
+source: "Hugging Face"
+sourceUrl: https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2
+publishedAt: 2026-12-17
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Hugging Face"
+hook: "IBM 的 Granite Switch 4.1.2 用小型 Granite 模型为前沿大模型做路由与增强，值得关注其成本与可控性思路。"
+broadcast: "IBM 最近推出了一套叫 Granite Switch 的方案，用小模型当开关，在前沿大模型和本地模型之间做调度，而不是让一个模型包打天下。对咱们做 agent 的开发者来说，这意味着路由层可以独立部署和替换，不用绑死某家闭源模型，还能用小模型做决策、大模型干重活，把推理开销降下来，同时把数据流向和模型组合的控制权留在自己手里。"
+tags: [granite, model-routing, ibm, llm-agents]
+---
+
+- 文章介绍 Granite Switch 4.1.2：以 Granite 系列小模型作为“开关/路由器”，在前沿大模型之间或与本地模型之间做调度，而非单一模型包打天下。
+- 该设计把模型选择、任务分流交给轻量组件处理，对 agent 工具链的含义是：路由层可以独立部署与替换，不必绑定某个闭源前沿模型。
+- 对开发者的含义是，混合“小模型做决策、大模型做重活”的架构可降低推理开销，同时保留对数据流向与模型组合的控制权。
+
+---
+
+> 原文：[Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2) · 作者 Hugging Face

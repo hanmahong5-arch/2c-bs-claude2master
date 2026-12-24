@@ -1,0 +1,23 @@
+---
+slug: 2026-12-17-gemini-cli-0-74-1
+title: "gemini-cli v0.74.1 — v0.74.1 是补丁版，只 cherry"
+source: google-gemini/gemini-cli
+sourceUrl: https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1
+publishedAt: 2026-12-17
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "v0.74.1 是补丁版，只 cherry-pick 了一个修复提交"
+broadcast: "谷歌的命令行工具刚发了一个小补丁版本，只从主分支挑了一个修复提交过来，由机器人自动完成。但发布说明里没写这个提交到底修了什么，只给了提交编号和链接。对做 agent 集成的开发者来说，流程是可复现的，但想判断这次更新会不会影响自己，还得自己点进那个链接去查。"
+insight: "这次 v0.74.1 只是把提交 34a994f cherry-pick 到补丁分支，release notes 没写修了什么，所以现有用户没必要急着升级，先翻 PR #30908 确认是否命中自己的集成再决定。prompt 和 hook 配置不用动，摘要里没有任何相关变更。国内走 newapi.lurus.cn 代理的用户也不受影响，代理层与这个补丁无关。"
+tags: [gemini-cli, patch-release, cherry-pick, release-process]
+---
+
+- 版本号从 v0.74.0 升到 v0.74.1，由机器人 cherry-pick 提交 34a994f 到 release/v0.74.0-pr-30864 分支生成（PR #30908）。
+- release notes 未说明该提交修复的具体问题，只给出提交哈希与 PR 链接。
+- 对 agent harness 的含义：补丁分支与 cherry-pick 流程可复现，但发布说明缺少变更内容，需要额外查 PR 才能判断是否影响自身集成。
+
+---
+
+> 原文 release：[google-gemini/gemini-cli v0.74.1](https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1)

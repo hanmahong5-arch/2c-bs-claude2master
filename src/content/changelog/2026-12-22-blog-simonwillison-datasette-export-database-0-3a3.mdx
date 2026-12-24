@@ -1,0 +1,23 @@
+---
+slug: 2026-12-22-blog-simonwillison-datasette-export-database-0-3a3
+title: "datasette-export-database 0.3a3 — Datasette 导出插件修掉一个可致代码执行的恶意文件名漏洞，由 Claud"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/22/datasette-export-database/
+publishedAt: 2026-12-22
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette 导出插件修掉一个可致代码执行的恶意文件名漏洞，由 Claude 发现。"
+broadcast: "Datasette 的导出插件刚发布了一个修复版本，堵上了导出数据库时恶意文件名可能触发代码执行的漏洞。这个漏洞是作者把插件集成进另一个项目时，由 Claude 发现的。文件名这种看似无害的输入，在导出和下载路径上同样是攻击面；依赖这类第三方插件的项目建议尽快升级，同时留意这还是 alpha 版本。"
+tags: [datasette, security, vulnerability, ai-code-review]
+---
+
+- 发布 datasette-export-database 0.3a3，修复导出数据库时恶意文件名可触发代码执行的漏洞（issue #8）。含义：文件名这类看似无害的输入，在导出/下载路径上同样是攻击面。
+- 漏洞由 Claude Opus 5.6 在作者把该插件集成进另一个项目时发现。含义：把 AI 代码审查放进集成环节，能捕捉到作者自己没注意到的安全缺陷。
+- 这是插件的 alpha 版本发布，说明修复已进入可安装版本。含义：依赖第三方 Datasette 插件的项目应尽快升级，并留意 alpha 版本的稳定性。
+
+---
+
+> 原文：[datasette-export-database 0.3a3](https://simonwillison.net/2026/Dec/22/datasette-export-database/) · 作者 Simon Willison

@@ -1,0 +1,23 @@
+---
+slug: 2026-12-16-cline-desktop-v0-0-52
+title: "cline desktop-v0.0.52 — 本地模型、信任目录与压缩摘要修复，直接影响 agent harness 可靠性"
+source: cline/cline
+sourceUrl: https://github.com/cline/cline/releases/tag/desktop-v0.0.52
+publishedAt: 2026-12-16
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "本地模型、信任目录与压缩摘要修复，直接影响 agent harness 可靠性"
+broadcast: "这期桌面版更新主要修了三件事：本地模型可以置顶运行、带上下文长度滑块，切换前会先卸载旧模型，内存不够也会提示；启动前会先问你要不要信任当前文件夹，因为规则、技能和插件会自动加载；压缩摘要现在会保留命令和读文件的输出。对做 agent 的国内开发者来说，模型生命周期、信任边界和长工具链的上下文控制，正是 harness 可靠性的关键。"
+insight: "这次 v0.0.52 值得升级，重点在压缩摘要保留 run_commands 与 read_files 输出，长工具链的上下文丢失问题被直接修复，现有 prompt 和 hook 配置无需改动。信任目录改为启动前询问，若你依赖自动加载规则、skills、hooks、plugins，升级后需先确认信任文件夹，否则默认工作区行为会变。摘要未涉及 newapi.lurus.cn 代理，国内用户走代理不受影响。"
+tags: [local-models, agent-harness, prompt-caching, security]
+---
+
+- **本地模型**：下载的模型置顶运行，带上下文长度滑块，可按名称或 Hugging Face 链接下载；切换前先卸载旧模型，Ollama 内存不足会提示。含义：harness 需显式管理模型生命周期与资源约束。
+- **信任目录**：启动前询问未信任文件夹，因规则、skills、hooks、plugins 会自动加载；启动文件夹仅在已信任时成为默认工作区。含义：自动加载机制必须配信任边界。
+- **压缩与缓存**：压缩摘要保留 `run_commands` 和 `read_files` 输出；Anthropic/Bedrock 提示缓存贯穿工具循环。含义：长工具链的上下文与成本控制是 harness 核心。
+
+---
+
+> 原文 release：[cline/cline desktop-v0.0.52](https://github.com/cline/cline/releases/tag/desktop-v0.0.52)

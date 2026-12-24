@@ -1,0 +1,23 @@
+---
+slug: 2026-12-10-goose-1-63-0
+title: "goose v1.63.0 — 提示缓存与推理回放修复，直接影响 agent 多轮成本"
+source: block/goose
+sourceUrl: https://github.com/aaif-goose/goose/releases/tag/v1.63.0
+publishedAt: 2026-12-10
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "提示缓存与推理回放修复，直接影响 agent 多轮成本"
+broadcast: "这次更新主要修了三处和多轮调用有关的细节：子目录提示改由工具结果下发，避免重复加载祖先提示；推理块保留标识并原样回放，防止多轮里推理状态丢失或错配；工具没有描述时直接省略字段，不再填占位值。对做 agent 的国内开发者来说，这些改动直接影响提示缓存命中率和多轮成本。"
+insight: "建议现有用户升级到 v1.63.0：子目录提示改由工具结果下发并避免重复加载祖先提示，直接影响缓存命中；ThinkingContentBlock 保留 reasoning item id 并回放，避免多轮调用丢失或错配推理状态，这两项都关系到 agent 多轮成本。若你的 harness 把环境提示放在系统前缀，或依赖推理块原样重放，升级后需同步调整配置。摘要未涉及代理链路，走 newapi.lurus.cn 是否受影响无法判断。"
+tags: [prompt-cache, reasoning-replay, mcp-tools, agent-harness]
+---
+
+- **子目录提示改由工具结果下发**（#14144），并避免重复加载祖先提示（#13223）：上下文注入位置决定缓存命中，harness 应把环境提示放进工具结果而非系统前缀。
+- **ThinkingContentBlock 保留 reasoning item id 并回放**（#13683）：推理块需可原样重放，否则多轮调用会丢失或错配推理状态。
+- **MCP 工具无描述时省略 description 字段**（#14079）：空字段会污染工具 schema，harness 应做字段级裁剪而非填占位值。
+
+---
+
+> 原文 release：[block/goose v1.63.0](https://github.com/aaif-goose/goose/releases/tag/v1.63.0)

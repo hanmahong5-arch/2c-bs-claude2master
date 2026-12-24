@@ -1,0 +1,23 @@
+---
+slug: 2026-12-17-goose-1-64-0
+title: "goose v1.64.0 — 工具结果与错误进钩子，模型目录统一，MCP 工具定义做安全清洗"
+source: block/goose
+sourceUrl: https://github.com/aaif-goose/goose/releases/tag/v1.64.0
+publishedAt: 2026-12-17
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "工具结果与错误进钩子，模型目录统一，MCP 工具定义做安全清洗"
+broadcast: "这期更新里，工具执行后的钩子现在能同时拿到结果和错误，失败路径上就能统一审计、决定要不要重试。另外模型目录改成单一来源，能力判断更一致；外部工具定义在发现阶段会清洗掉隐藏字符，注入面收窄。对做 agent 的开发者来说，这几处都直接关系到稳定性和安全。"
+insight: "如果你在用 goose 的 PostToolUse 钩子做审计或重试，这次值得升级：钩子现在能同时拿到工具结果和错误，失败路径可以统一处理，原有钩子配置不用改。模型目录统一到 models.dev 单一来源后，路由与能力判断更一致，但依赖旧提供商列表的配置建议核对一遍。MCP 工具定义清洗 Unicode 标签字符、保留 CallToolResult._meta，对走 newapi.lurus.cn 代理的国内用户没有额外影响，正常升级即可。"
+tags: [goose, agent-harness, mcp, hooks]
+---
+
+- PostToolUse 钩子现在同时收到工具结果和错误，harness 可在失败路径上做统一审计与重试决策。
+- 提供商列表改为由 models.dev 目录支撑的单一来源，模型能力元数据不再分散维护，路由与能力判断更一致。
+- MCP 工具定义在发现阶段清洗 Unicode 标签字符，并保留 CallToolResult._meta，工具描述注入面收窄且 App 元数据不丢。
+
+---
+
+> 原文 release：[block/goose v1.64.0](https://github.com/aaif-goose/goose/releases/tag/v1.64.0)

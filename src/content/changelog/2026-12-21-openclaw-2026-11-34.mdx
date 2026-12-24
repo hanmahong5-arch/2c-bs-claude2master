@@ -1,0 +1,23 @@
+---
+slug: 2026-12-21-openclaw-2026-11-34
+title: "openclaw v2026.11.34 — 网关版 LTS 更新：重置更安全、模型路由更准、重试不浪费"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.11.34
+publishedAt: 2026-12-21
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "网关版 LTS 更新：重置更安全、模型路由更准、重试不浪费"
+broadcast: "这次网关的长期支持版更新，重点在安全性和稳定性。重置配置或清凭据时，即使路径重叠，也不会再误删工作区文件和 agent 数据库；模型路由更准，本地预派发失败不再浪费主模型的重试机会；排队回复和原生会话也做了隔离，失败不再互相牵连。对国内做 agent 的开发者来说，这些改动直接减少了误删和无效重试的风险。"
+insight: "这次 2026.11.34 是网关版 LTS 更新，重置保护、模型路由与重试、队列与原生会话三处都动了核心行为。现有用户值得升级：重置时不再误删工作区文件和 agent 数据库，GPT-6.3 Astra 本地预派发失败也不再消耗主模型重试机会，属于低风险高收益。现有 prompt 和 hook 配置无需改动，但 harness 侧若依赖旧的重试或会话共享行为，建议按资源类型和会话做隔离后再升。国内走 newapi.lurus.cn 代理的用户，摘要未提及代理相关变更，按现有方式升级即可。"
+tags: [gateway, model-routing, retry-policy, session-isolation]
+---
+
+- **重置保护**：仅重置配置或清凭据/会话时，即使路径重叠也不再删除工作区文件与 agent 数据库；harness 的破坏性操作需按资源类型做边界隔离。
+- **模型路由与重试**：GPT-6.3 Astra 走现有 OpenAI/Codex 路由，本地预派发失败不再消耗主模型重试机会；harness 应区分可重试失败与需冷却的供应商失败。
+- **队列与原生会话**：排队回复保留入站目标，必需启动检查失败时保持 pending；同会话兄弟原生会话不再共享失败命运，harness 需按会话隔离宿主并保留投递状态。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.11.34](https://github.com/openclaw/openclaw/releases/tag/v2026.11.34)
