@@ -1,0 +1,26 @@
+---
+slug: 2026-12-24-openclaw-2026-12-20
+title: "openclaw v2026.12.20 — 同一份发布说明同时提供人类版和纯 Markdown 版，供 AI agent 读"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.20
+publishedAt: 2026-12-24
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "同一份发布说明同时提供人类版和纯 Markdown 版，供 AI agent 读取"
+broadcast: "这次发布有个细节值得留意：同一份发布说明，除了给人看的版本，还专门提供了一份纯文本的机器可读版本，让智能体直接读取，不用再去解析网页。这一版包含一百七十多个提交、六十多位贡献者，还附了完整的校验信息和贡献记录，方便智能体做版本差异分析和自动核验。"
+insight: "这版对现有用户的核心价值不在功能，而在发布说明同时提供纯 Markdown changelog，agent harness 可直接读取、无需解析 HTML。若你的 prompt 或 hook 里还在抓取渲染页面做版本差异分析，建议改为读取这份机器友好格式，改动成本低、收益明确。本版含 171 个 commit、156 个 PR，规模不小，升级前可先看 changelog 做差异比对。摘要未提及代理或网关变更，走 newapi.lurus.cn 的用户暂无受影响依据。"
+tags: [release-notes, agent-harness, changelog, release-verification]
+---
+
+- 发布说明与 changelog 内容相同，但提供两种格式：面向人的 release notes 和面向 AI agent 与工具的纯 Markdown changelog。
+- 含义：agent harness 可直接读取机器友好的 changelog，无需解析 HTML 或渲染页面。
+- 本版包含 171 个 commit、156 个 PR、67 位贡献者，并附完整贡献记录链接。
+- 含义：变更规模与来源可追溯，便于 harness 做版本差异分析和贡献归因。
+- 发布验证列出 npm 包、tarball、integrity、release SHA 及多项 CI 运行链接；Android APK 被跳过，因为 Android 发布独立于 Gateway。
+- 含义：产物校验信息结构化，可被 harness 自动核验；跨平台发布边界需在设计中显式区分。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.20](https://github.com/openclaw/openclaw/releases/tag/v2026.12.20)

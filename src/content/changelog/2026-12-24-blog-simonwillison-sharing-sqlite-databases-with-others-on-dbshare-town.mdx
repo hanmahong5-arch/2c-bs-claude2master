@@ -1,0 +1,23 @@
+---
+slug: 2026-12-24-blog-simonwillison-sharing-sqlite-databases-with-others-on-dbshare-town
+title: "Sharing SQLite databases with others on dbshare.town — 用 AT Protocol 发布 SQLite 数据库，服务方无需托管文件。"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/24/dbshare-town/
+publishedAt: 2026-12-24
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "用 AT Protocol 发布 SQLite 数据库，服务方无需托管文件。"
+broadcast: "今天说个有意思的项目，叫 dbshare.town，它用支撑 Bluesky 的那套去中心化协议来发布 SQLite 数据库。值得关注的是，服务方不用自己托管任何共享文件，托管责任交给了协议层，它只维护索引和入口；而且配合浏览器端的查询工具，发布和读取数据库的门槛都降低了，这对做数据工具和 agent 的开发者挺有参考价值。"
+tags: [sqlite, datasette, at-protocol, bluesky]
+---
+
+- dbshare.town 是 Alex Garcia 的项目，基于支撑 Bluesky 的 AT Protocol 发布 SQLite 数据库；对工具链的含义是，数据共享可以复用现有去中心化身份与存储层，而不必自建上传后端。
+- 视频演示了 dbshare.town 的工作方式及其与 Datasette Lite 的集成；对开发者的含义是，浏览器端即可查询共享数据库，降低了发布与消费 SQLite 数据的门槛。
+- 由于使用 AT Protocol，Alex 运营该服务却无需自己托管任何共享文件；对 agent 与数据工具的含义是，托管责任被转移到协议层，服务方只需维护索引与入口。
+
+---
+
+> 原文：[Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)](https://simonwillison.net/2026/Dec/24/dbshare-town/) · 作者 Simon Willison

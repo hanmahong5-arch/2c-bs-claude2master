@@ -1,0 +1,23 @@
+---
+slug: 2026-12-24-hermes-agent-1-1-1
+title: "hermes-agent v1.1.1 — v1.1.1 修复移动端登录，并汇总 45 个 PR"
+source: NousResearch/hermes-agent
+sourceUrl: https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1
+publishedAt: 2026-12-24
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "v1.1.1 修复移动端登录，并汇总 45 个 PR"
+broadcast: "这次更新主要修好了移动端登录的问题，之前登录响应里新加的字段老版本应用读不了，现在改成走响应头返回，升级网关就能恢复，不用重新发版。另外还汇总了四十五个改动，比如子任务并发改成滚动窗口排队并设了花费上限，缓存未命中的原因也能看清楚了。对做 agent 的团队来说，这提醒我们协议字段要留兼容余地，并发和成本得显式控制。"
+insight: "这次 v1.1.1 值得升级，但重点不在 App：移动端登录修复只需升级网关即可恢复，已发布的移动端应用无需更新，因此现有用户直接升网关最省事。若你走 newapi.lurus.cn 代理，需留意摘要提到的边界：经会改写 User-Agent 的代理登录的网关间连接，下次刷新可能丢失已存 login id，但自身访问不受影响。现有 prompt 和 hook 配置无需改动，摘要未涉及相关变更。"
+tags: [hermes-agent, release-notes, mobile-auth, agent-harness]
+---
+
+- **移动端登录修复**：v1.1.0 在登录和刷新响应中新增了 login id，已发布的移动端应用无法读取；现在改为通过响应头返回，升级网关即可恢复，无需更新 App。含义：协议字段的兼容性应优先通过响应头等可扩展通道处理，避免破坏旧客户端。
+- **网关间连接的已知边界**：经会替换 User-Agent 的代理登录的网关间连接，下次刷新时可能丢失已存 login id，但自身访问不受影响。含义：身份信息不应依赖可被中间层改写的请求特征。
+- **窗口内其他变更**：大规模 subagent fan-out 改为滚动窗口排队并设花费上限；真实 profile 浏览可选浏览器与 profile；视频和音频文件在后续轮次仍可用；Desktop 可解释 prompt-cache miss。含义：harness 需要显式控制并发与成本，并让缓存行为可观测。
+
+---
+
+> 原文 release：[NousResearch/hermes-agent v1.1.1](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1)

@@ -1,0 +1,23 @@
+---
+slug: 2026-12-21-blog-simonwillison-datasette-files-datasette-advent-day-21
+title: "Datasette Files (Datasette Advent Day 21) — Datasette 新增文件存储插件，支持 BLOB、文件系统与对象存储三种后端"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/21/datasette-files/
+publishedAt: 2026-12-21
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette 新增文件存储插件，支持 BLOB、文件系统与对象存储三种后端。"
+broadcast: "Datasette 新出了一个文件存储插件，文件可以存进数据库表、本地文件系统，或者通过插件写进对象存储，同一套接口按部署环境切换就行。文件还能直接挂在已有数据行上，元数据和业务数据放在一张表里查，省得再维护索引表。对做工具链和 agent 的开发者来说，这类插件值得留意，因为连浏览器里都能直接预览验证，不用先搭完整服务端。"
+tags: [datasette, file-storage, sqlite, plugins]
+---
+
+- **三种存储后端**：文件内容可存入 BLOB 表、文件系统，或通过 `datasette-files-s3` 等插件写入对象存储。对工具链的含义是，同一套文件管理接口可以按部署环境切换存储层，不必改动上层逻辑。
+- **两种挂载方式**：文件既能附加到已有数据行上，也能在上传一批文件时自动为每个文件生成一行。对开发者的含义是，文件元数据与业务数据可以放在同一张表里查询，省去额外维护索引表。
+- **浏览器内预览**：作者提到可以在 Datasette Lite 中预览该插件。对 agent 与工具链的含义是，这类纯前端可运行的演示降低了验证插件行为的门槛，无需先搭好完整服务端。
+
+---
+
+> 原文：[Datasette Files (Datasette Advent Day 21)](https://simonwillison.net/2026/Dec/21/datasette-files/) · 作者 Simon Willison

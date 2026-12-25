@@ -1,0 +1,23 @@
+---
+slug: 2026-12-22-blog-simonwillison-asgi-gzip-0-4
+title: "asgi-gzip 0.4 — ASGI 压缩中间件 0.4 版：用抓取 Starlette 的方式跟进上游实现"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/22/asgi-gzip/
+publishedAt: 2026-12-22
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "ASGI 压缩中间件 0.4 版：用抓取 Starlette 的方式跟进上游实现"
+broadcast: "有个叫 asgi-gzip 的压缩中间件刚更新到 0.4 版，作者用抓取 Starlette 源码的方式盯着上游实现的变化，再据此推动自己的更新。这次对齐了上游最新的压缩实现，把大响应的压缩任务放到线程里执行，但 Pyodide 平台不支持额外线程，这条路径就被跳过了。对自建中间件的开发者来说，这提醒我们得持续追踪上游优化，否则性能改进就会落后。"
+tags: [asgi, gzip, starlette, pyodide]
+---
+
+- 作者用「抓取」Starlette 源码的方式监控其 gzip 压缩实现的变化，以此驱动 asgi-gzip 的更新；对工具链维护者来说，这是把上游依赖变更变成可自动检测信号的低成本做法。
+- 本次发布对齐了 Starlette 最新的压缩实现，包括把大响应的压缩任务放到线程中执行；意味着自建中间件需要持续追踪上游优化，否则会落后于性能改进。
+- 例外是 Pyodide 平台不支持额外线程，因此该路径被跳过；提示跨平台库在设计并发优化时必须显式处理运行环境差异。
+
+---
+
+> 原文：[asgi-gzip 0.4](https://simonwillison.net/2026/Dec/22/asgi-gzip/) · 作者 Simon Willison

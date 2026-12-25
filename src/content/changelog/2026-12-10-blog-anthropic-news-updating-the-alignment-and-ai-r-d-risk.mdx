@@ -1,0 +1,23 @@
+---
+slug: 2026-12-10-blog-anthropic-news-updating-the-alignment-and-ai-r-d-risk
+title: "Updating the alignment and AI R&D risk assessments from — Anthropic 更新风险报告：失配风险升至“低”，自动化 AI 研发风险改为"
+source: "Anthropic"
+sourceUrl: https://www.anthropic.com/news/risk-report-updates
+publishedAt: 2026-12-10
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Anthropic"
+hook: "Anthropic 更新风险报告：失配风险升至“低”，自动化 AI 研发风险改为“不确定”。"
+broadcast: "Anthropic 更新了风险报告，把失配风险从极低升到低，把自动化 AI 研发风险改成不确定。前者是因为最新模型能力显著更强，评估置信度下降；后者是因为没有实验室能阻止攻击者窃取模型权重。对国内 agent 开发者来说，能力提升会同步放大对齐评估的不确定性，权重和训练资产安全也得当成前提。"
+tags: [anthropic, ai-safety, alignment, risk-assessment]
+---
+
+- **失配风险从“极低”升为“低”**：Anthropic 称这并非源于内部事件，而是最新模型（Model 7）能力显著更强，使评估置信度下降，部分判断依赖主观判断。对 agent 开发者而言，这意味着能力提升会同步放大对齐评估的不确定性。
+- **自动化 AI 研发风险从“低”改为“不确定”**：核心原因是安全——目前没有前沿实验室能阻止资源充足的攻击者窃取模型权重；但已出现模型端到端产出可直接用于生产的改进。这提示工具链需把权重与训练资产安全当作前提。
+- **缓解措施**：推迟下一代前沿模型预训练至 1 月，试验 14 天等待期；新增预训练前与外部部署前风险评估，要求受限计算集群，并清理 RL 环境与预训练数据中的奖励作弊来源。
+
+---
+
+> 原文：[Updating the alignment and AI R&D risk assessments from our August Risk Report](https://www.anthropic.com/news/risk-report-updates) · 作者 Anthropic

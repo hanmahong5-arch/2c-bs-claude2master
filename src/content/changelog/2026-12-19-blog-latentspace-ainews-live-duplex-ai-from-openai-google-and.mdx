@@ -1,0 +1,23 @@
+---
+slug: 2026-12-19-blog-latentspace-ainews-live-duplex-ai-from-openai-google-and
+title: "[AINews] Live Duplex AI from OpenAI, Google, and — 全双工语音模型三连发，实时对话成本与延迟首次被摊开算账"
+source: "Latent Space"
+sourceUrl: https://latent.space/p/ainews-gpt-live-1-2/
+publishedAt: 2026-12-19
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Latent Space"
+hook: "全双工语音模型三连发，实时对话成本与延迟首次被摊开算账"
+broadcast: "这周三家厂商同时放出全双工语音模型，能边听边说，还能看视频。值得关注的是，感知层和执行层开始分开，工具调用得按异步委派来设计，长会话还要自己管好记忆压缩。成本也第一次摊开算：每小时音频从一块多到八块多不等，会话费和推理费要分开算。"
+tags: [full-duplex-voice, realtime-agents, openai, gemini-live]
+---
+
+- **全双工成为新基线**：OpenAI GPT-Live-1.2 把 GPT-Live-1 的连续音频架构扩展到视频，前端能看、听、说并把请求交给后端推理模型，前端本身无工具权限；Google Gemini Live Duplex 1 在语音到语音指数上以 90.9 登顶。含义：agent 的“感知层”与“执行层”开始解耦，工具调用要按异步委派来设计。
+- **委派与上下文是工程重点**：Responses 模式下单次请求可带最多 8 帧采样视频和 15 秒近期音频；上下文到 128K 的 90% 时会启动替换语音引擎，只保留最多 8192 token 历史，旧视频帧丢失。含义：长会话 agent 需要显式管理记忆压缩与任务取消策略。
+- **成本已可量化**：按每小时输入音频估算，Gemini Live Duplex 1 约 $8.12、GPT-Live-1.2 约 $7.50、Gemini 4 Live 约 $4.15、Meta Muse Realtime Voice 约 $1.41；OpenAI 基础会话音频 $3/小时、含视频 $4.20/小时、待机 $1.20/小时，后端推理另计。含义：实时语音 agent 的预算模型要拆成会话费与推理费两笔。
+
+---
+
+> 原文：[[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod](https://latent.space/p/ainews-gpt-live-1-2/) · 作者 Latent Space
