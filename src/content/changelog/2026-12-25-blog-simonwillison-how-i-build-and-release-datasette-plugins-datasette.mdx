@@ -1,0 +1,23 @@
+---
+slug: 2026-12-25-blog-simonwillison-how-i-build-and-release-datasette-plugins-datasette
+title: "How I build and release Datasette plugins (Datasette — Simon Willison 演示从脚手架到 PyPI 发布 Datasette"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/25/building-datasette-plugins/
+publishedAt: 2026-12-25
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Simon Willison 演示从脚手架到 PyPI 发布 Datasette 插件的完整流程，并借助 Claude Code 辅助。"
+broadcast: "西蒙·威利森演示了怎么从脚手架一路做到把插件发布上包仓库，全程用现成模板加自动化构建，还顺手做了个把数字数组画成小图表的插件。值得关注的是，他把编码助手放在已有流程的既定环节里当辅助，而不是让它替代人，这对我们做 agent 工具链很有参考。"
+tags: [datasette, plugin-development, claude-code, python-packaging]
+---
+
+- 用 datasette-plugin cookiecutter 模板起步，配合 GitHub Actions 完成构建与发布，把插件从零到上架 PyPI 的步骤固定成可复用流程。
+- 视频里实际做出 datasette-sparklines：把 JSON 数字数组渲染成内联小图表，并可在 Datasette Lite 中直接试用，说明插件生态的验证成本很低。
+- 全程有 Claude Code 参与，作者把它当作流程中的辅助工具而非替代品；对 agent 工具链的启示是，编码助手最适合嵌入已有脚手架与 CI 的既定环节。
+
+---
+
+> 原文：[How I build and release Datasette plugins (Datasette Advent Day 25)](https://simonwillison.net/2026/Dec/25/building-datasette-plugins/) · 作者 Simon Willison

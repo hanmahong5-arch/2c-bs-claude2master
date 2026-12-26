@@ -294,7 +294,10 @@
     "jonathanmuller/NoModem",
     "sai2fast/zword",
     "lymvista/DeskDive",
-    "stencil-hq/tern"
+    "stencil-hq/tern",
+    "anomalyco/blood",
+    "fursonek/smooth",
+    "Aditya1404Sal/wasmdroid"
   ],
   "practicesSeen": {
     "anthropic-engineering": [
@@ -421,7 +424,7 @@
     "hermes-guides": []
   },
   "practicesLastPolled": {
-    "anthropic-engineering": "2026-12-25",
+    "anthropic-engineering": "2026-12-26",
     "claude-code-docs": "2026-12-24",
     "openai-codex-blog": "2026-12-24",
     "openclaw-concepts": "2026-12-24",
@@ -948,7 +951,12 @@
       "https://simonwillison.net/2026/Dec/22/asgi-gzip/",
       "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
       "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-      "https://simonwillison.net/2026/Dec/21/datasette-files/"
+      "https://simonwillison.net/2026/Dec/21/datasette-files/",
+      "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+      "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+      "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
+      "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/"
     ],
     "lilianweng": [
       "https://lilianweng.github.io/posts/2025-05-01-thinking/",
@@ -1216,7 +1224,12 @@
       "https://latent.space/p/ainews-agent-oversight/",
       "https://latent.space/p/ainews-gpt-live-1-2/",
       "https://latent.space/p/databricks-unity-ontology/",
-      "https://latent.space/p/atlassian/"
+      "https://latent.space/p/atlassian/",
+      "https://latent.space/p/ainews-claude-conjectures/",
+      "https://latent.space/p/top-5-ai-dev-trends-2026/",
+      "https://latent.space/p/langchain-agents/",
+      "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
+      "https://latent.space/p/dyno/"
     ],
     "interconnects": [
       "https://www.interconnects.ai/p/farewell-ai2",
@@ -1805,7 +1818,12 @@
       "https://openai.com/index/gpt-ada-physics",
       "https://openai.com/index/next-generation-game-development",
       "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-      "https://openai.com/index/introducing-gpt-6-2-cyber"
+      "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "https://openai.com/index/human-oversight-of-ai-research",
+      "https://openai.com/index/how-we-built-intelligent-ui",
+      "https://openai.com/index/introducing-gpt-live-1-2",
+      "https://openai.com/business/customer-stories/qodo",
+      "https://openai.com/index/market-beyond-your-means"
     ],
     "deepmind": [
       "https://deepmind.google/blog/were-launching-the-google-deepmind-accelerator-program-in-asia-pacific-to-tackle-environmental-risks/",
@@ -1887,7 +1905,12 @@
       "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
       "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
       "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-      "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
+      "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+      "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+      "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
     ],
     "hf-blog": [
       "https://huggingface.co/blog/Dharma-AI/direct-preference-optimization-beyond-chatbots",
@@ -2090,7 +2113,12 @@
       "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
       "https://huggingface.co/blog/qwen4-harness-adapters",
       "https://huggingface.co/blog/allenai/molmo3-vllm",
-      "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+      "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+      "https://huggingface.co/blog/smolswarm",
+      "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+      "https://huggingface.co/blog/tokenizers-v1-release",
+      "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
     "anthropic-news": [
       "https://www.anthropic.com/news/claude-opus-4-8",
@@ -2237,23 +2265,23 @@
     ]
   },
   "blogsLastPolled": {
-    "simonwillison": "2026-12-25",
+    "simonwillison": "2026-12-26",
     "lilianweng": "2026-12-24",
-    "latentspace": "2026-12-25",
-    "interconnects": "2026-12-25",
+    "latentspace": "2026-12-26",
+    "interconnects": "2026-12-26",
     "karpathy": "2026-12-24",
     "raschka": "2026-12-24",
     "eugeneyan": "2026-12-24",
     "chiphuyen": "2026-12-24",
-    "oneusefulthing": "2026-12-24",
+    "oneusefulthing": "2026-12-26",
     "importai": "2026-12-24",
     "thezvi": "2026-12-24",
-    "openai-news": "2026-12-25",
-    "deepmind": "2026-12-24",
-    "hf-blog": "2026-12-24",
-    "anthropic-news": "2026-12-25",
-    "steipete": "2026-12-24",
-    "openclaw-blog": "2026-12-24"
+    "openai-news": "2026-12-26",
+    "deepmind": "2026-12-26",
+    "hf-blog": "2026-12-26",
+    "anthropic-news": "2026-12-26",
+    "steipete": "2026-12-26",
+    "openclaw-blog": "2026-12-26"
   },
   "_note": "Tracked by scripts/radar/fetch-releases.sh + fetch-practices.ts + fetch-blogs.ts; updated atomically with each new changelog MDX commit."
 }

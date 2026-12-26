@@ -1,0 +1,22 @@
+---
+slug: 2026-12-26-trending-aditya1404sal-wasmdroid
+title: "wasmdroid — 浏览器标签里跑真 Android，Linux 内核编译成 WASM"
+source: Aditya1404Sal/wasmdroid
+sourceUrl: https://github.com/Aditya1404Sal/wasmdroid
+publishedAt: 2026-12-26
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: trending
+hook: "浏览器标签里跑真 Android，Linux 内核编译成 WASM"
+broadcast: "有个项目把整个安卓系统搬进了浏览器标签页，底层是编译成网页汇编的真实 Linux 内核，不用安装、也不依赖云手机，选好安卓版本丢进安装包就能跑。它用 Go 写的，已经有两千五百颗星，说明浏览器即设备这条路确实有人要。对做 agent 和工具链的朋友来说，它是个浏览器里可复现执行环境的好样本，内核级虚拟化压进沙箱的隔离思路也值得借鉴。"
+tags: [go, wasm, android, virtualization]
+---
+
+- 它是什么：把 Android 15/16/17（LineageOS 22.2/23.2/24）整个搬进浏览器标签页，底层是编译成 WebAssembly 的真实 Linux 内核，无需安装、不依赖云手机，选好 Android 版本丢进 APK 即可运行。
+- 为什么值得关注：用 Go 实现，2.5k star 说明「浏览器即设备」这条路线有真实需求；把内核级虚拟化压进 WASM 沙箱，是少见的工程组合，适合观察 WASM 系统级能力边界。
+- 参考价值：对 agent 与工具链开发者，可作为「浏览器内可复现执行环境」的样本；后端侧可借鉴其 WASM 内核与 APK 加载的隔离思路。
+
+---
+
+> 项目：[Aditya1404Sal/wasmdroid](https://github.com/Aditya1404Sal/wasmdroid) · ⭐ 2525 · Go

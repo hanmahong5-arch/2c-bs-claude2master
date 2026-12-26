@@ -1,0 +1,23 @@
+---
+slug: 2026-12-17-blog-hf-blog-smolswarm-learning-to-collaborate-through-self-distillation
+title: "SmolSwarm: learning to collaborate through — Hugging Face 介绍 SmolSwarm：小模型靠自蒸馏学会协作，值得"
+source: "Hugging Face"
+sourceUrl: https://huggingface.co/blog/smolswarm
+publishedAt: 2026-12-17
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Hugging Face"
+hook: "Hugging Face 介绍 SmolSwarm：小模型靠自蒸馏学会协作，值得关注多智能体训练新思路。"
+broadcast: "Hugging Face 最近介绍了一个叫 SmolSwarm 的思路：让多个小模型通过自蒸馏互相学习协作，而不是依赖更大的教师模型。它的关键在于协作能力是学出来的，训练信号来自模型之间的交互，能形成自我改进的循环。对国内开发者来说，这意味着多智能体系统的训练数据不必全靠外部标注，资源有限的团队也有机会用更小的模型搭起协作的智能体。"
+tags: [smolswarm, self-distillation, multi-agent, small-models]
+---
+
+- 文章提出 SmolSwarm，核心是让多个小模型通过自蒸馏（self-distillation）学习彼此协作，而非依赖更大的教师模型；对 agent 工具链而言，这意味着协作能力可以在小模型规模上被训练出来。
+- 方法强调协作是“学出来”的：模型在交互中产生信号并蒸馏回自身，形成自我改进循环；对开发者来说，这提示多智能体系统的训练数据可以来自系统内部，而非外部标注。
+- 主题聚焦小模型（smol）与协作的结合，延续 Hugging Face 在小模型方向的工作；对资源受限的团队，这提供了用更小模型构建多 agent 协作的可行路径。
+
+---
+
+> 原文：[SmolSwarm: learning to collaborate through self-distillation](https://huggingface.co/blog/smolswarm) · 作者 Hugging Face

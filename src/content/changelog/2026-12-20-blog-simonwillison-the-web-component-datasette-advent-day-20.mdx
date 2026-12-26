@@ -1,0 +1,25 @@
+---
+slug: 2026-12-20-blog-simonwillison-the-web-component-datasette-advent-day-20
+title: "The Web Component (Datasette Advent Day 20) — Datasette Lite 变成可复用的 Web Component，任何页面"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/
+publishedAt: 2026-12-20
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Datasette Lite 变成可复用的 Web Component，任何页面都能嵌入浏览器内 SQLite 数据探索。"
+broadcast: "有个新东西值得留意：作者把原本在浏览器里跑的数据探索工具，封装成了一个可复用的网页组件，装一下或者从网上直接加载就能用。以前自己托管这套流程又麻烦又没文档，现在变成标准件了。对国内开发者来说，以后在文档、博客或内部工具里做零后端的数据查询，直接嵌进去就行。"
+tags: [datasette, web-components, wasm, sqlite]
+---
+
+- 作者发布 `datasette-lite` npm 包，把原本靠 Pyodide + WebAssembly 在浏览器里跑 Datasette 的方案封装成 Web Component，可通过 npm 安装或直接从 CDN 加载。
+- 此前在自有站点自托管 Datasette Lite 是「未文档化且繁琐」的流程，新组件把这一步变成可复用的标准件。
+- 配套的配置工具提供 UI 生成配置，并输出可直接粘贴的 HTML，从 UNPKG 加载并展示自己的数据。
+
+含义：对开发者而言，浏览器端数据探索从一次性 demo 变成可嵌入的组件，适合文档、博客和内部工具里做零后端的数据查询。
+
+---
+
+> 原文：[The Web Component (Datasette Advent Day 20)](https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/) · 作者 Simon Willison

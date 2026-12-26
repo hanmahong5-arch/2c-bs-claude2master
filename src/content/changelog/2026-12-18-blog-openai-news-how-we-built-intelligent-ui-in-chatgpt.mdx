@@ -1,0 +1,23 @@
+---
+slug: 2026-12-18-blog-openai-news-how-we-built-intelligent-ui-in-chatgpt
+title: "How we built Intelligent UI in ChatGPT — ChatGPT 的智能 UI 如何落地：新响应格式、服务端编译器与原生渲染器"
+source: "OpenAI"
+sourceUrl: https://openai.com/index/how-we-built-intelligent-ui
+publishedAt: 2026-12-18
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "OpenAI"
+hook: "ChatGPT 的智能 UI 如何落地：新响应格式、服务端编译器与原生渲染器"
+broadcast: "OpenAI 讲了 ChatGPT 的智能界面是怎么做出来的，它把界面生成拆成四层：新的响应格式、服务端编译器、客户端运行时和平台原生渲染器。值得关注的是，生成内容和渲染界面被解耦了，方便跨端复用；但渲染交给平台原生组件，意味着想让 agent 输出可交互结果，得为每个平台单独准备渲染层，而不是只返回文本或网页。"
+tags: [chatgpt, agent-ui, rendering, openai]
+---
+
+- 文章介绍 ChatGPT 的 Intelligent UI 由四层构成：新的响应格式、服务端编译器、客户端运行时和平台原生渲染器，说明界面生成被拆成可分别演进的环节。
+- 服务端编译器负责把模型输出转成可渲染结构，客户端运行时再按平台执行，这意味着 agent 的工具链可以把“生成内容”和“渲染界面”解耦，便于跨端复用。
+- 渲染交给平台原生组件而非通用 Web 视图，对开发者的含义是：若要让 agent 输出可交互结果，需要为每个目标平台准备渲染层，而不是只返回文本或 HTML。
+
+---
+
+> 原文：[How we built Intelligent UI in ChatGPT](https://openai.com/index/how-we-built-intelligent-ui) · 作者 OpenAI
