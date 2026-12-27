@@ -1,0 +1,22 @@
+---
+slug: 2026-12-27-trending-chenhg5-linker
+title: "linker — 基于 sing"
+source: chenhg5/linker
+sourceUrl: https://github.com/chenhg5/linker
+publishedAt: 2026-12-27
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: trending
+hook: "基于 sing-box 的代理客户端，内置 JSON CLI 与 MCP，方便 agent 调用"
+broadcast: "今天聊一个叫 linker 的代理客户端，它跑在苹果和 Windows 电脑上，底层用 sing-box，能按应用、按站点分流。它值得关注的地方在于，除了图形界面，还提供了命令行、本地接口和 MCP，让代理配置可以脚本化、被 agent 直接调用。对做 agent 工具链的开发者来说，这种把传统桌面工具包装成双入口的思路很有参考价值。"
+tags: [go, proxy, mcp, agent-tools]
+---
+
+- 它是什么：macOS/Windows 上的代理客户端，底层用 sing-box，支持按应用、按站点分流，并提供 JSON CLI、本地 API、MCP 和浏览器 profile 启动器。
+- 为什么值得关注：把代理配置从 GUI 操作变成可脚本化、可被 agent 调用的接口（CLI + 本地 API + MCP），862 star 说明这类“agent 友好型”网络工具需求真实存在。
+- 参考价值：对做 agent 工具链或本地服务的后端开发者，它展示了如何把传统桌面工具包装成 MCP/CLI 双入口，路由与 profile 抽象也值得借鉴。
+
+---
+
+> 项目：[chenhg5/linker](https://github.com/chenhg5/linker) · ⭐ 862 · Go

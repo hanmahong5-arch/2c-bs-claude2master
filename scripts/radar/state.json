@@ -8,7 +8,7 @@
     "sst/opencode": "v2.6.7",
     "RooCodeInc/Roo-Code": "v3.54.0",
     "google-gemini/gemini-cli": "v0.74.1",
-    "openclaw/openclaw": "v2026.12.20",
+    "openclaw/openclaw": "v2026.12.21",
     "zeroclaw-labs/zeroclaw": "v0.9.1",
     "NousResearch/hermes-agent": "v1.1.1"
   },
@@ -297,7 +297,12 @@
     "stencil-hq/tern",
     "anomalyco/blood",
     "fursonek/smooth",
-    "Aditya1404Sal/wasmdroid"
+    "Aditya1404Sal/wasmdroid",
+    "yetone/alma",
+    "DEEIX-AI/cpui",
+    "web-casa/divemakeup",
+    "AFK-in-RL/tsubasa",
+    "chenhg5/linker"
   ],
   "practicesSeen": {
     "anthropic-engineering": [
@@ -424,7 +429,7 @@
     "hermes-guides": []
   },
   "practicesLastPolled": {
-    "anthropic-engineering": "2026-12-26",
+    "anthropic-engineering": "2026-12-27",
     "claude-code-docs": "2026-12-24",
     "openai-codex-blog": "2026-12-24",
     "openclaw-concepts": "2026-12-24",
@@ -956,7 +961,8 @@
       "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
       "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
       "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
-      "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/"
+      "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
+      "https://simonwillison.net/2026/Dec/25/datasette-sparklines/"
     ],
     "lilianweng": [
       "https://lilianweng.github.io/posts/2025-05-01-thinking/",
@@ -1229,7 +1235,8 @@
       "https://latent.space/p/top-5-ai-dev-trends-2026/",
       "https://latent.space/p/langchain-agents/",
       "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
-      "https://latent.space/p/dyno/"
+      "https://latent.space/p/dyno/",
+      "https://latent.space/p/goodfire-2/"
     ],
     "interconnects": [
       "https://www.interconnects.ai/p/farewell-ai2",
@@ -1363,7 +1370,8 @@
       "https://eugeneyan.com/writing/writing-faq",
       "https://eugeneyan.com/speaking/nvidia-gtc-2025",
       "https://eugeneyan.com/writing/public-evals",
-      "https://eugeneyan.com/speaking/neurips-2026"
+      "https://eugeneyan.com/speaking/neurips-2026",
+      "https://eugeneyan.com/writing/2026-review"
     ],
     "chiphuyen": [
       "https://huyenchip.com//2025/01/16/ai-engineering-pitfalls.html",
@@ -2265,21 +2273,21 @@
     ]
   },
   "blogsLastPolled": {
-    "simonwillison": "2026-12-26",
+    "simonwillison": "2026-12-27",
     "lilianweng": "2026-12-24",
-    "latentspace": "2026-12-26",
-    "interconnects": "2026-12-26",
-    "karpathy": "2026-12-24",
-    "raschka": "2026-12-24",
-    "eugeneyan": "2026-12-24",
+    "latentspace": "2026-12-27",
+    "interconnects": "2026-12-27",
+    "karpathy": "2026-12-27",
+    "raschka": "2026-12-27",
+    "eugeneyan": "2026-12-27",
     "chiphuyen": "2026-12-24",
     "oneusefulthing": "2026-12-26",
     "importai": "2026-12-24",
     "thezvi": "2026-12-24",
-    "openai-news": "2026-12-26",
+    "openai-news": "2026-12-27",
     "deepmind": "2026-12-26",
     "hf-blog": "2026-12-26",
-    "anthropic-news": "2026-12-26",
+    "anthropic-news": "2026-12-27",
     "steipete": "2026-12-26",
     "openclaw-blog": "2026-12-26"
   },

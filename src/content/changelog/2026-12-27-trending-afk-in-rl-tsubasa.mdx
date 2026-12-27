@@ -1,0 +1,22 @@
+---
+slug: 2026-12-27-trending-afk-in-rl-tsubasa
+title: "tsubasa — Go 写的 UDP 隧道 VPN，丢包不等重传，多路径并发"
+source: AFK-in-RL/tsubasa
+sourceUrl: https://github.com/AFK-in-RL/tsubasa
+publishedAt: 2026-12-27
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: trending
+hook: "Go 写的 UDP 隧道 VPN，丢包不等重传，多路径并发"
+broadcast: "今天聊一个用 Go 写的 UDP 隧道工具，专门对付高丢包、路径抖动这类烂网络。它的思路很直接：丢包了不等重传，直接重建，同时并行走多条路由，还把包大小控制在路径不会丢的范围内。对做传输优化、边缘代理和自建 VPN 的开发者来说，这套做法值得看一看。"
+tags: [go, udp-tunnel, vpn, networking]
+---
+
+- **是什么**：Go 实现的 UDP 隧道 / VPN，面向劣质网络路径。核心思路是丢包后直接重建而不是等重传，同时并行使用多条路由，并把包尺寸控制在路径不会丢弃的范围内。
+- **为什么值得关注**：直击高丢包、MTU 黑洞、单路径抖动这类真实痛点，1031 star 说明需求普遍；技术点集中在丢包重建、多路径调度与包大小规避三处。
+- **参考价值**：对做传输层优化、多路径网络、边缘代理和自建 VPN 的后端 / 工具链开发者有直接借鉴意义，Go 实现也便于阅读和二次改造。
+
+---
+
+> 项目：[AFK-in-RL/tsubasa](https://github.com/AFK-in-RL/tsubasa) · ⭐ 1031 · Go
