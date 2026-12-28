@@ -1,0 +1,23 @@
+---
+slug: 2026-12-28-hermes-agent-1-1-2
+title: "hermes-agent v1.1.2 — 343 个 PR 打包成稳定版，含一个可重复任务的试用卡片"
+source: NousResearch/hermes-agent
+sourceUrl: https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2
+publishedAt: 2026-12-28
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "343 个 PR 打包成稳定版，含一个可重复任务的试用卡片"
+broadcast: "这次发布把三百多个合并请求打包成了稳定版，最值得留意的是任务完成后会弹出一张卡片，问你要不要按计划重复执行，默认不保存，每个会话最多一次，发下一条消息就关掉。这个提议目前只对新安装且共享使用指标的用户灰度开放，一半人能看到。对做 agent 的开发者来说，这等于把一次性任务升级成定时任务，但得靠显式同意和低打扰来控制。"
+insight: "这次 v1.1.2 把 343 个 PR 打包成稳定版，但可重复任务卡片只是灰度试用：仅新安装且共享使用指标的用户参与，其中一半可见，现有安装与消息应用不参与。因此现有用户不必急着升级，prompt 和 hook 配置也无需改动；想尝鲜可新装一份，但别指望立刻看到卡片。国内走 newapi.lurus.cn 代理的用户不受影响，摘要未提及代理侧变化。"
+tags: [release-notes, scheduled-tasks, feature-flag, agent-harness]
+---
+
+- 任务完成后可弹出一张卡片，提议按计划重复执行；默认不保存，每个会话最多一次，输入下一条消息即关闭。含义：harness 可把「一次性任务」升级为「定时任务」，但需显式同意与低打扰。
+- 该提议是试用：仅新安装且共享使用指标的用户参与，其中一半可见；现有安装与消息应用不参与。含义：新能力宜用灰度开关与指标门槛控制暴露面。
+- 本窗口含 343 个合并 PR、169 个关闭 issue，另有桌面文件版本历史、跨机器群聊、待定记忆变更的审阅对话框等。含义：harness 的变更审阅与可回滚状态正成为标配。
+
+---
+
+> 原文 release：[NousResearch/hermes-agent v1.1.2](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2)

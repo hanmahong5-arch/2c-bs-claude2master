@@ -1,0 +1,23 @@
+---
+slug: 2026-12-28-openclaw-2026-12-22
+title: "openclaw v2026.12.22 — 长会话、子代理与重启恢复的稳定性大修"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.22
+publishedAt: 2026-12-28
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "长会话、子代理与重启恢复的稳定性大修"
+broadcast: "这次更新主要修稳定性：长会话摘要会保留第一条消息，重启后运行中的子代理能恢复并投递结果，还不阻塞其他会话。另外，大量同步读写接口年底弃用，明年一月稳定版就移除。做 agent 和插件的朋友，建议尽早迁到异步接口。"
+insight: "这次是稳定性大修，长会话摘要保留首条消息、fork 保留重写历史，Gateway 重启后子代理可恢复并投递结果，值得升级。但同步 SDK 读写接口已标记 2026-12-31 弃用，harness 与插件应尽早迁移到 Async 版本，否则 2027 年 1 月稳定版移除后会失效。现有 prompt 无需改动，hook 配置需按异步契约调整；摘要未涉及代理，国内走 newapi.lurus.cn 是否受影响无法判断。"
+tags: [session-recovery, subagent-orchestration, sdk-deprecation, gateway-stability]
+---
+
+- 长会话摘要保留首条消息，fork 保留重写历史；harness 需把摘要视为可追溯的派生视图而非覆盖原文。
+- Gateway 重启后运行中的子代理可恢复并投递结果，且不阻塞其他会话；harness 需为子代理任务设计可持久化的租约与结果队列。
+- 大量同步 SDK 读取/写入接口标记 2026-12-31 弃用，改为 Async 版本；harness 与插件应尽早迁移到异步契约，避免 2027 年 1 月稳定版移除后失效。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.22](https://github.com/openclaw/openclaw/releases/tag/v2026.12.22)

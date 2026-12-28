@@ -8,9 +8,9 @@
     "sst/opencode": "v2.6.7",
     "RooCodeInc/Roo-Code": "v3.54.0",
     "google-gemini/gemini-cli": "v0.74.1",
-    "openclaw/openclaw": "v2026.12.21",
+    "openclaw/openclaw": "v2026.12.22",
     "zeroclaw-labs/zeroclaw": "v0.9.1",
-    "NousResearch/hermes-agent": "v1.1.1"
+    "NousResearch/hermes-agent": "v1.1.2"
   },
   "trendingSeen": [
     "pewdiepie-archdaemon/odysseus",
@@ -302,7 +302,9 @@
     "DEEIX-AI/cpui",
     "web-casa/divemakeup",
     "AFK-in-RL/tsubasa",
-    "chenhg5/linker"
+    "chenhg5/linker",
+    "QwinkleTee/fastsh",
+    "imetn/homelab-os"
   ],
   "practicesSeen": {
     "anthropic-engineering": [
@@ -429,7 +431,7 @@
     "hermes-guides": []
   },
   "practicesLastPolled": {
-    "anthropic-engineering": "2026-12-27",
+    "anthropic-engineering": "2026-12-28",
     "claude-code-docs": "2026-12-24",
     "openai-codex-blog": "2026-12-24",
     "openclaw-concepts": "2026-12-24",
@@ -962,7 +964,10 @@
       "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
       "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
       "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
-      "https://simonwillison.net/2026/Dec/25/datasette-sparklines/"
+      "https://simonwillison.net/2026/Dec/25/datasette-sparklines/",
+      "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "https://simonwillison.net/2026/Dec/27/hn-51072289/"
     ],
     "lilianweng": [
       "https://lilianweng.github.io/posts/2025-05-01-thinking/",
@@ -1918,7 +1923,9 @@
       "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
       "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
       "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
-      "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+      "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "https://deepmind.google/blog/introducing-gemini-helium/"
     ],
     "hf-blog": [
       "https://huggingface.co/blog/Dharma-AI/direct-preference-optimization-beyond-chatbots",
@@ -2126,7 +2133,12 @@
       "https://huggingface.co/blog/smolswarm",
       "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
       "https://huggingface.co/blog/tokenizers-v1-release",
-      "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
+      "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "https://huggingface.co/blog/ibm-research/rad-tfm",
+      "https://huggingface.co/blog/diffusersjs",
+      "https://huggingface.co/blog/phonon-small",
+      "https://huggingface.co/blog/training-swarms-part-2",
+      "https://huggingface.co/blog/hf-s3ream"
     ],
     "anthropic-news": [
       "https://www.anthropic.com/news/claude-opus-4-8",
@@ -2273,23 +2285,23 @@
     ]
   },
   "blogsLastPolled": {
-    "simonwillison": "2026-12-27",
+    "simonwillison": "2026-12-28",
     "lilianweng": "2026-12-24",
-    "latentspace": "2026-12-27",
-    "interconnects": "2026-12-27",
+    "latentspace": "2026-12-28",
+    "interconnects": "2026-12-28",
     "karpathy": "2026-12-27",
     "raschka": "2026-12-27",
     "eugeneyan": "2026-12-27",
     "chiphuyen": "2026-12-24",
-    "oneusefulthing": "2026-12-26",
+    "oneusefulthing": "2026-12-28",
     "importai": "2026-12-24",
     "thezvi": "2026-12-24",
-    "openai-news": "2026-12-27",
-    "deepmind": "2026-12-26",
-    "hf-blog": "2026-12-26",
-    "anthropic-news": "2026-12-27",
-    "steipete": "2026-12-26",
-    "openclaw-blog": "2026-12-26"
+    "openai-news": "2026-12-28",
+    "deepmind": "2026-12-28",
+    "hf-blog": "2026-12-28",
+    "anthropic-news": "2026-12-28",
+    "steipete": "2026-12-28",
+    "openclaw-blog": "2026-12-28"
   },
   "_note": "Tracked by scripts/radar/fetch-releases.sh + fetch-practices.ts + fetch-blogs.ts; updated atomically with each new changelog MDX commit."
 }

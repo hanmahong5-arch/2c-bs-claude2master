@@ -1,0 +1,23 @@
+---
+slug: 2026-12-11-blog-hf-blog-petabyte-scale-streaming-copy-from-amazon-s3-to
+title: "Petabyte-scale streaming copy from Amazon S3 to Hugging — HF 用 S3 流式拷贝把 PB 级数据搬进 Buckets，值得看它怎么绕开落"
+source: "Hugging Face"
+sourceUrl: https://huggingface.co/blog/hf-s3ream
+publishedAt: 2026-12-11
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Hugging Face"
+hook: "HF 用 S3 流式拷贝把 PB 级数据搬进 Buckets，值得看它怎么绕开落盘瓶颈"
+broadcast: "Hugging Face 最近介绍了它和亚马逊云存储之间的流式拷贝能力，面向的是 PB 级的大规模数据。它的做法是把拷贝做成一条流式管道，数据在传输过程中直接流转，不用先下载到本地再上传，省掉了中间落盘的容量和时间开销。对做 agent 和工具链的开发者来说，大规模数据迁移可以直接当成一条可编排的流水线来调用，不用自己拼临时存储和断点续传的逻辑。"
+tags: [huggingface, s3, data-pipeline, streaming]
+---
+
+- 文章介绍 Hugging Face Buckets 与 Amazon S3 之间的流式拷贝能力，面向 PB 级数据规模，而不是先下载到本地再上传。
+- 核心做法是把拷贝做成流式管道，数据在传输过程中直接流转，避免中间落盘带来的容量与时间开销。
+- 对 agent 与工具链的含义：大规模数据集迁移可以当作一条可编排的流水线来调用，开发者不必自己拼临时存储和断点续传逻辑。
+
+---
+
+> 原文：[Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets](https://huggingface.co/blog/hf-s3ream) · 作者 Hugging Face

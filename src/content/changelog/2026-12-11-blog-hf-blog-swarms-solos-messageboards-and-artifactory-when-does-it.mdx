@@ -1,0 +1,23 @@
+---
+slug: 2026-12-11-blog-hf-blog-swarms-solos-messageboards-and-artifactory-when-does-it
+title: "Swarms, Solos, Messageboards, and Artifactory: When — HF 实验：让 swarm 里的 agent 互相说话，到底有没有用？"
+source: "Hugging Face"
+sourceUrl: https://huggingface.co/blog/training-swarms-part-2
+publishedAt: 2026-12-11
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Hugging Face"
+hook: "HF 实验：让 swarm 里的 agent 互相说话，到底有没有用？"
+broadcast: "Hugging Face 做了一组对照实验，专门看多智能体之间互相说话到底有没有用。结论是，让它们互聊并不是默认最优解，得按具体任务去验证。对国内做智能体框架的开发者来说，这提醒我们别凭直觉堆智能体数量，而是要把通信开销和收益一起纳入评测，通信协议和共享状态的设计比单纯增加对话轮次更关键。"
+tags: [multi-agent, agent-communication, hugging-face, swarm]
+---
+
+- 文章对比 swarm、单 agent、留言板与 artifactory 四种协作形态，核心问题是 agent 之间通信何时真正带来收益。对工具链设计者而言，这意味着“多 agent 互聊”不是默认最优解，需要按任务验证。
+- 作者把“让 swarm 说话”当作可实验的变量，而非架构信仰，用对照方式观察通信对结果的影响。这提示开发者应把通信开销与收益纳入评测，而不是凭直觉堆叠 agent 数量。
+- 讨论覆盖留言板式异步通信与共享产物（artifactory）等不同信息共享机制，说明协作收益取决于信息如何被传递与复用。对 agent 框架而言，通信协议与共享状态的设计比单纯增加对话轮次更关键。
+
+---
+
+> 原文：[Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?](https://huggingface.co/blog/training-swarms-part-2) · 作者 Hugging Face

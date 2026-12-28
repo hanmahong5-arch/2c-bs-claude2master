@@ -1,0 +1,23 @@
+---
+slug: 2026-12-27-blog-simonwillison-publishing-git-repos-with-a-static-site-generator
+title: "Publishing Git repos with a static site generator — Alex Chan 用 Git 的 dumb protocol 把公开仓库迁出 "
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/27/git-repos-static/
+publishedAt: 2026-12-27
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "Alex Chan 用 Git 的 dumb protocol 把公开仓库迁出 GitHub，改由静态托管。"
+broadcast: "有人把公开仓库从 GitHub 迁到了自己的静态托管上，靠的是 Git 自带的只读协议，只要用 HTTP 提供静态文件就能对外分发仓库。这意味着托管不必绑定平台，发布流程只要把文件同步到静态站点，不用维护 Git 服务进程，对想自托管、做归档和公开分发的开发者来说，是条轻量又可审计的路子。"
+tags: [git, static-hosting, self-hosting, open-source]
+---
+
+- 文章介绍 Alex Chan 把公开项目从 GitHub 迁到自有静态托管，做法是利用 Git 的“dumb protocol”：通过 HTTP 提供静态文件，就能对外提供只读仓库副本。对开发者的含义是，仓库托管不必绑定平台，静态文件服务器即可满足只读分发。
+- 该方案依赖 Git 自带的 dumb protocol，而不是需要服务端逻辑的 smart protocol。对工具链的含义是，CI 或发布流程只需把仓库文件同步到静态站点，无需维护 Git 服务进程。
+- 这是 Simon Willison 转述的 Alex Chan 的迁移实践，并附有 Lobste.rs 来源。对 agent 与开发者的含义是，自托管仓库可作为一种轻量、可审计的替代路径，用于归档和公开项目分发。
+
+---
+
+> 原文：[Publishing Git repos with a static site generator](https://simonwillison.net/2026/Dec/27/git-repos-static/) · 作者 Simon Willison
