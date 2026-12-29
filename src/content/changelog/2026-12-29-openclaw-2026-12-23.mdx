@@ -1,0 +1,23 @@
+---
+slug: 2026-12-29-openclaw-2026-12-23
+title: "openclaw v2026.12.23 — 发布说明同时提供面向人和面向 agent 的两种格式"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.23
+publishedAt: 2026-12-29
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "发布说明同时提供面向人和面向 agent 的两种格式"
+broadcast: "这次发布说明同时给了人看的版本和给智能体读的纯文本版本，内容一样，但智能体可以直接读机器可读的变更记录，不用再去解析渲染后的网页。另外这次改动规模不小，涉及两百多个提交、一百八十多个合并请求，还附上了发布验证信息，并注明安卓安装包跳过、部分端到端测试没有提供。对做智能体的人来说，这意味着它能按合并请求粒度追踪变更，也能自己判断哪些验证项缺失、这个版本值不值得信任。"
+insight: "这版变更规模不小（209 个 commit、183 个 PR），现有用户值得升级，但建议按 PR 粒度看 changelog 再决定，别只看 tag。发布说明新增了面向 agent 的纯 Markdown 格式，如果你的 harness 或 hook 之前靠解析渲染页面读 changelog，现在可以直接读机器可读版本，配置可以相应简化。注意 Android APK 被跳过、Telegram beta E2E 未提供，依赖这两项的用户建议先观望。摘要未提及代理相关变化，走 newapi.lurus.cn 的用户暂无影响。"
+tags: [release-notes, changelog, agent-harness, release-verification]
+---
+
+- 发布说明与 changelog 内容相同，但分别提供面向人的格式和面向 AI agent 的纯 Markdown 格式；这意味着 harness 可以直接读取机器可读的 changelog，无需解析渲染后的页面。
+- 本版本包含 209 个 commit、183 个 PR、69 位贡献者；这意味着变更规模较大，harness 需要按 PR 粒度追踪变更，而不是只看 tag。
+- 发布验证信息包含 npm 包、tarball、integrity、release SHA 与 CI 运行链接，并注明 Android APK 跳过、Telegram beta E2E 未提供；这意味着 harness 可以据此判断哪些验证项缺失，并决定是否信任该版本。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.23](https://github.com/openclaw/openclaw/releases/tag/v2026.12.23)
