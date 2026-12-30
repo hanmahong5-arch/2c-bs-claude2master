@@ -1,0 +1,23 @@
+---
+slug: 2026-12-30-blog-simonwillison-jarvis
+title: "Jarvis — 用语音让 AI 建模并直接送 3D 打印机，作者称这是最像钢铁侠 Jarvis "
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/30/jarvis/
+publishedAt: 2026-12-30
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "用语音让 AI 建模并直接送 3D 打印机，作者称这是最像钢铁侠 Jarvis 的体验。"
+broadcast: "有位开发者做了个挺有意思的尝试：对着电脑口述一个简单的三维物体，AI 就完成建模并直接送进打印机，他说这是最像钢铁侠里那个语音助手的一刻。对咱们做 agent 的人来说，值得关注的是语音输入、建模工具和打印设备能串成一条端到端链路，说明多模态加工具调用之后，交互可以从敲命令变成自然语言指挥。不过他也只跑通了简单物体，没给精度和耗时，价值在于验证链路可行。"
+tags: [voice-agents, tool-use, 3d-printing, llms]
+---
+
+- 作者用 OpenAI 的 Skydive 语音控制 Mac 上的 Bambu Studio：口述一个简单 3D 物体，由 AI 完成建模并发送到打印机。对 agent 的含义是，语音输入、建模工具与打印设备可以串成一条端到端链路。
+- 他把这次体验形容为“最 Tony Stark 的 Jarvis 时刻”，说明多模态与工具调用结合后，交互从敲命令变成自然语言指挥。对开发者的含义是，工具链的可用性取决于能否稳定衔接多个外部系统。
+- 文中只描述了一个简单物体的流程，未给出精度、耗时或失败案例。对工具链设计的含义是，这类演示的价值在于验证链路可行，而非证明生产级可靠性。
+
+---
+
+> 原文：[Jarvis](https://simonwillison.net/2026/Dec/30/jarvis/) · 作者 Simon Willison
