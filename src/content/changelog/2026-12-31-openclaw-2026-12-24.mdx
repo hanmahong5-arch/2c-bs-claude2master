@@ -1,0 +1,23 @@
+---
+slug: 2026-12-31-openclaw-2026-12-24
+title: "openclaw v2026.12.24 — 升级失败可回滚且保留聊天，插件安装前先审卡片"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.24
+publishedAt: 2026-12-31
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "升级失败可回滚且保留聊天，插件安装前先审卡片"
+broadcast: "这次更新有个很实用的变化：升级失败回滚时，聊天记录会保留，心跳文件也能恢复，状态和版本是绑在一起的，回滚不只是退回代码。另外，安装插件前会先弹出卡片，让你看清网站、隐私政策和条款再决定，工具获取变成了需要审批的动作。会话创建也改用项目标识，不再依赖隐式路径，对做 agent 的开发者来说，这些改动让状态管理和权限控制更可控。"
+insight: "这次升级值得做，尤其看重升级失败可回滚且保留聊天、恢复 HEARTBEAT.md 这一点，能明显降低升级风险。但要注意 sessions_create 的 cwd 已被 projectId 取代，仍传 cwd 会被拒绝，现有调用方和 prompt/hook 配置里涉及会话创建的部分需要同步改掉，否则升级后直接报错。插件安装前先审卡片属于行为变化，若你有自动装插件的流程也要留意。摘要未提及代理侧改动，走 newapi.lurus.cn 的国内用户按现有方式即可。"
+tags: [rollback, plugin-install, session-management, agent-harness]
+---
+
+- **升级回滚保留数据**：升级失败时回滚会保留聊天并恢复 `HEARTBEAT.md`。含义：harness 需把状态与版本绑定，回滚不能只回代码。
+- **插件安装前审阅**：请求插件或技能时先显示安装卡片，可查看网站、隐私政策与条款后再安装。含义：工具获取应作为需审批的副作用，而非静默执行。
+- **会话创建改用 projectId**：`sessions_create` 中 `cwd` 被 `projectId` 取代，仍传 `cwd` 会被拒绝。含义：worker 启动参数应显式化，避免隐式路径依赖。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.24](https://github.com/openclaw/openclaw/releases/tag/v2026.12.24)

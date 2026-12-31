@@ -8,7 +8,7 @@
     "sst/opencode": "v2.6.7",
     "RooCodeInc/Roo-Code": "v3.54.0",
     "google-gemini/gemini-cli": "v0.74.1",
-    "openclaw/openclaw": "v2026.12.23",
+    "openclaw/openclaw": "v2026.12.24",
     "zeroclaw-labs/zeroclaw": "v0.9.1",
     "NousResearch/hermes-agent": "v1.1.2"
   },
@@ -307,7 +307,9 @@
     "imetn/homelab-os",
     "erkamyaman/sleepytoken",
     "Rover1218/PixelPerch",
-    "Reukix/Reloc2"
+    "Reukix/Reloc2",
+    "zhinea/tinydroid",
+    "icodehq/icode-dive"
   ],
   "practicesSeen": {
     "anthropic-engineering": [
@@ -434,11 +436,11 @@
     "hermes-guides": []
   },
   "practicesLastPolled": {
-    "anthropic-engineering": "2026-12-30",
-    "claude-code-docs": "2026-12-24",
-    "openai-codex-blog": "2026-12-24",
-    "openclaw-concepts": "2026-12-24",
-    "hermes-guides": "2026-12-24"
+    "anthropic-engineering": "2026-12-31",
+    "claude-code-docs": "2026-12-31",
+    "openai-codex-blog": "2026-12-31",
+    "openclaw-concepts": "2026-12-31",
+    "hermes-guides": "2026-12-31"
   },
   "blogsSeen": {
     "simonwillison": [
@@ -973,7 +975,8 @@
       "https://simonwillison.net/2026/Dec/27/hn-51072289/",
       "https://simonwillison.net/2026/Dec/30/jarvis/",
       "https://simonwillison.net/2026/Dec/30/amos-wenger/",
-      "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/"
+      "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+      "https://simonwillison.net/2026/Dec/30/helen-toner/"
     ],
     "lilianweng": [
       "https://lilianweng.github.io/posts/2025-05-01-thinking/",
@@ -1250,7 +1253,10 @@
       "https://latent.space/p/goodfire-2/",
       "https://latent.space/p/ainews-declaude/",
       "https://latent.space/p/ai-media-2026/",
-      "https://latent.space/p/dailygram/"
+      "https://latent.space/p/dailygram/",
+      "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+      "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/",
+      "https://latent.space/p/ainews-gemini-4-breach/"
     ],
     "interconnects": [
       "https://www.interconnects.ai/p/farewell-ai2",
@@ -2295,21 +2301,21 @@
     ]
   },
   "blogsLastPolled": {
-    "simonwillison": "2026-12-30",
-    "lilianweng": "2026-12-24",
-    "latentspace": "2026-12-30",
-    "interconnects": "2026-12-30",
+    "simonwillison": "2026-12-31",
+    "lilianweng": "2026-12-31",
+    "latentspace": "2026-12-31",
+    "interconnects": "2026-12-31",
     "karpathy": "2026-12-30",
     "raschka": "2026-12-30",
     "eugeneyan": "2026-12-30",
-    "chiphuyen": "2026-12-24",
+    "chiphuyen": "2026-12-31",
     "oneusefulthing": "2026-12-30",
     "importai": "2026-12-24",
     "thezvi": "2026-12-24",
-    "openai-news": "2026-12-30",
+    "openai-news": "2026-12-31",
     "deepmind": "2026-12-30",
     "hf-blog": "2026-12-30",
-    "anthropic-news": "2026-12-30",
+    "anthropic-news": "2026-12-31",
     "steipete": "2026-12-30",
     "openclaw-blog": "2026-12-30"
   },
