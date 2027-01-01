@@ -1,0 +1,23 @@
+---
+slug: 2026-12-31-blog-simonwillison-unkernel
+title: "unkernel — 把 Linux 内核编译成 WebAssembly，用更小的沙箱跑服务端代码"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/31/unkernel/
+publishedAt: 2026-12-31
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "把 Linux 内核编译成 WebAssembly，用更小的沙箱跑服务端代码"
+broadcast: "有个叫 unkernel 的新项目，把真实的 Linux 内核直接编译成 WebAssembly，让内核以原生方式运行并处理系统调用，比模拟整台电脑更小更快。对做 agent 的团队来说，沙箱可以更轻量地嵌进运行时，本地验证只要一条命令，值得跟踪。"
+tags: [webassembly, linux, sandboxing, wasmtime]
+---
+
+- unkernel 自称是「编译到 WebAssembly 的真实 Linux 内核」，由 Nitro、H3、UnJS 作者 Pooya Parsa 发起；与 v86 模拟整台电脑不同，它让内核以原生 WASM 运行并直接处理系统调用，因此更小更快。对 agent 工具链而言，这意味着沙箱可以更轻量地嵌入运行时。
+- 配套的 unkernel-rs 提供 Rust 与 Python 包，基于 Wasmtime 运行 Linux 7.x 微虚拟机；作者给出 `uv run --with unkernel-rs` 一行命令即可启动 VM 并执行 `uname -a`。对开发者来说，本地验证沙箱方案的成本已降到一条命令。
+- 该项目 11 月发布后活动频繁，作者是在研究 Steve Faulkner 的 computerplease 时发现它的——后者用 unkernel 在 Cloudflare Durable Objects 里运行极低成本的完整 Linux 机器。对需要隔离执行不可信代码的团队，这是值得跟踪的部署路径。
+
+---
+
+> 原文：[unkernel](https://simonwillison.net/2026/Dec/31/unkernel/) · 作者 Simon Willison

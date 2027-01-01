@@ -1,0 +1,23 @@
+---
+slug: 2026-12-31-openclaw-2026-11-36
+title: "openclaw v2026.11.36 — LTS 级网关版：并发消息不再丢，插件 SDK 同步接口年底到期"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.11.36
+publishedAt: 2026-12-31
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "LTS 级网关版：并发消息不再丢，插件 SDK 同步接口年底到期"
+broadcast: "这次网关更新有三件事值得留意：聊天开始或回复结束时到达的多条消息会逐轮保留，不再丢弃或超时；图像、视频、音乐模型可以单独配置主选和回退，不再和对话模型绑在一起；插件开发用的同步接口年底到期，得换成异步版本。做 agent 的开发者要提前把消息排队和回合边界拆开，模型路由也把媒体和对话分开建模。"
+insight: "这是 LTS 级网关版本，值得升级：并发消息逐轮保留、不再丢弃或超时，媒体模型可独立配置主选与回退。但插件 SDK 同步接口 2026-12-31 到期，需改用 Async 后缀接口，harness 应默认异步持久化与显式租约。若你走 newapi.lurus.cn 代理，摘要未提及代理侧变化，按现有配置升级即可，无需额外改动。"
+tags: [gateway, lts-release, plugin-sdk, concurrency]
+---
+
+- **并发消息保留**：聊天开始或回复结束时到达的多条消息会逐轮保留，不再丢弃或超时。harness 需把入站消息排队与回合边界解耦，避免以超时兜底。
+- **媒体模型独立配置**：`mediaModels` 可保存图像、视频、音乐模型为主选或回退，即使它们不支持聊天。harness 的模型路由应把媒体能力与对话能力分开建模。
+- **插件 SDK 同步接口迁移**：2026-12-31 前需改用 Async 后缀接口（会话、审批、绑定、状态存储等）。harness 设计应默认异步持久化与显式租约，避免同步副作用阻塞回合释放。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.11.36](https://github.com/openclaw/openclaw/releases/tag/v2026.11.36)

@@ -1,0 +1,23 @@
+---
+slug: 2026-12-31-openclaw-2026-12-25
+title: "openclaw v2026.12.25 — 50 项同步 API 进入弃用倒计时，插件迁移窗口只剩 6 天"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.25
+publishedAt: 2026-12-31
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "50 项同步 API 进入弃用倒计时，插件迁移窗口只剩 6 天"
+broadcast: "openclaw 这次把五十项同步接口标上了弃用，明年一月首个稳定版就会移除，而且不升大版本，插件迁移窗口只剩六天。涉及会话存储、转录读写、鉴权配置和插件状态等，同步调用会阻塞主线程，得逐个换成异步接口。另外文档提醒，预检结果不能替代执行前的实时授权，权威校验要留在真正读写前那一刻。"
+insight: "这次升级不是可选项：50 项同步接口已标注 removeAfter 2026-12-31，且不靠 SDK 大版本兜底，2027 年 1 月首个稳定版就会移除，迁移窗口只剩 6 天。现有插件和 harness 必须按 Async 后缀接口逐一改，同步调用会阻塞主线程，迁移后记得在 finally 中释放租约并捕获异常；同时把权威授权校验留在 I/O 前一刻，不要复用预检快照。走 newapi.lurus.cn 代理的用户同样受影响，建议尽快排期。"
+tags: [sdk-migration, async-api, deprecation, agent-harness]
+---
+
+- **弃用清单**：50 项同步 SDK 接口标注 `removeAfter: 2026-12-31`，2027 年 1 月首个稳定版移除，且不升 SDK 大版本。含义：harness 需按 `Async` 后缀接口逐一迁移，不能指望版本号兜底。
+- **异步化范围**：覆盖会话存储、转录读写、审批发布、鉴权配置、插件状态、SQLite 原生访问等。含义：同步调用会阻塞主线程，迁移后需在 `finally` 中释放租约与捕获。
+- **权限边界**：文档强调准备阶段结果不能替代执行或副作用边界的实时授权。含义：harness 设计应把权威校验留在 I/O 前一刻，而非复用预检快照。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.25](https://github.com/openclaw/openclaw/releases/tag/v2026.12.25)

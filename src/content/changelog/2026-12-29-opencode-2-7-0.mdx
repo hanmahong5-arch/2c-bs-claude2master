@@ -1,0 +1,23 @@
+---
+slug: 2026-12-29-opencode-2-7-0
+title: "opencode v2.7.0 — Code Mode 接管网络与 API 调用，权限模型随之重写"
+source: sst/opencode
+sourceUrl: https://github.com/anomalyco/opencode/releases/tag/v2.7.0
+publishedAt: 2026-12-29
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "Code Mode 接管网络与 API 调用，权限模型随之重写"
+broadcast: "OpenCode 这次更新把网络请求和接口调用都收进了代码模式，网页抓取工具被移除，改由脚本里的抓取来完成，权限模型也跟着重写。对做 agent 的开发者来说，这意味着内部接口要单独划一层权限，自定义代理得显式放行；另外子代理和后台任务现在会同步上报，上下文压缩时也要记得保存任务状态。"
+insight: "这次 v2.7.0 的改动对现有配置是破坏性的：webfetch 工具被移除，网页抓取统一走 Code Mode 的 fetch()，自定义 agent 和 hook 里如果还依赖 webfetch 工具名或旧权限写法，需要显式放行 execute 并补上 opencode_api 权限层，否则会直接失效。子代理与后台任务的同步和压缩检查点也要求 harness 保存任务状态。建议先在小范围验证再升级，走 newapi.lurus.cn 代理本身不受影响，但权限模型重写后要确认代理侧调用路径仍被白名单覆盖。"
+tags: [code-mode, permissions, subagents, webfetch]
+---
+
+- **Code Mode 可调用 OpenCode API**：脚本用 `fetch("opencode:///api/...")` 访问白名单路由，由新 `opencode_api` 权限控制；harness 需把内部 API 纳入与 shell 分离的权限层。
+- **`webfetch` 工具被移除**：网页抓取改为 Code Mode 内 `fetch()`，仍受 `webfetch` 权限约束，`explore` 默认允许 `execute`；工具面收敛为单一执行入口，自定义 agent 需显式放行。
+- **子代理与后台任务同步**：子代理上报前等待后台工作，`persistent: true` 保持服务存活，压缩检查点保留子代理与运行中任务；harness 需在上下文压缩时保存任务状态。
+
+---
+
+> 原文 release：[sst/opencode v2.7.0](https://github.com/anomalyco/opencode/releases/tag/v2.7.0)

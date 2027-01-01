@@ -1,0 +1,23 @@
+---
+slug: 2026-12-31-blog-simonwillison-grok-5-and-river-1-base
+title: "Grok 5 and River-1-Base — 2026 年最后一天，两家实验室同日发布新模型，罕见公开了训练算力与功耗细节。"
+source: "Simon Willison"
+sourceUrl: https://simonwillison.net/2026/Dec/31/grok-5-river-1/
+publishedAt: 2026-12-31
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Simon Willison"
+hook: "2026 年最后一天，两家实验室同日发布新模型，罕见公开了训练算力与功耗细节。"
+broadcast: "两家实验室同一天发布了新模型，还罕见地公开了训练算力和功耗细节。其中一家用二十二万块显卡训练了十一天，另一家只有四个人、约六十天就做出了开放权重的模型，成本约七百五十万美元。对国内开发者来说，前沿模型的训练成本、能耗和开放权重门槛，已经进入可以公开比较的阶段。"
+tags: [llm-release, open-weights, training-compute, grok]
+---
+
+- **Grok 5 的规模与算力**：SpaceXSI 称其为 1.8 万亿参数的 looped transformer，用 100 万亿 token 训练，在 22 万块 NVIDIA GPU 上跑了 11 天。对开发者的含义：前沿模型的训练成本与硬件规模已进入可被公开讨论的区间。
+- **训练功耗被量化**：每个 GB300 NVL72 机架额定 136 千瓦，Grok 5 训练期间机架中位功耗达额定值的 86%，下一代模型已达 91%。对工具链的含义：能耗与利用率正成为模型训练可比较的工程指标。
+- **River-1-Base 开源权重**：前 xAI 联合创始人 Igor Babuschkin 的新公司 River 用 4 人团队约 60 天完成 2.66T 参数（52.8B 激活、1M 上下文）模型，消耗约 138 万 GB300 GPU 小时、约 750 万美元，权重在 Hugging Face 上为 5.32TB，许可要求下游模型名称带“River”。对开发者的含义：开放权重模型的门槛与命名约束值得留意。
+
+---
+
+> 原文：[Grok 5 and River-1-Base](https://simonwillison.net/2026/Dec/31/grok-5-river-1/) · 作者 Simon Willison
