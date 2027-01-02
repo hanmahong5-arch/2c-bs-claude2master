@@ -1,0 +1,23 @@
+---
+slug: 2027-01-01-openclaw-2026-12-27
+title: "openclaw v2026.12.27 — 插件作者需在 2027"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.27
+publishedAt: 2027-01-01
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "插件作者需在 2027-01-02 前迁移 agent 配置读取方式"
+broadcast: "插件作者注意了，官方把 agent 配置读取方式的弃用复核日期定在明年一月二号，建议改用新的配置入口或者 SDK 里的接口，把名单读取集中起来。官方也说明这只是复核日期，不是马上移除，迁移指南已经发布。另外发布说明和更新日志分别提供了面向人和面向 AI agent 的两种格式，agent 可以直接读纯文本日志，省掉解析成本。"
+insight: "这次 2027-01-02 只是复核日期，不是移除时间，现有用户不必急着升级，但插件作者应尽早把读取 agent 配置的方式从 cfg.agents.list 迁到 cfg.agents.entries，或改用 SDK 的 listAgentIds、resolveAgentConfig，迁移指南已发布。harness 设计建议把 agent 名单读取集中到 SDK 接口，避免直接依赖配置结构；摘要未涉及 newapi.lurus.cn 代理，国内用户走代理是否受影响暂无信息。"
+tags: [openclaw, plugin-sdk, deprecation, agent-config]
+---
+
+- 弃用项 `agent-list-runtime-projection` 的复核日期为 2027-01-02，使用 `cfg.agents.list` 的插件作者应改用 `cfg.agents.entries`，或改用 SDK 中的 `listAgentIds`、`resolveAgentConfig`；harness 设计应把 agent 名单读取集中到 SDK 接口，避免直接依赖配置结构。
+- 官方明确这是复核日期而非计划移除时间，迁移指南已发布；harness 应把弃用项当作可追踪的兼容性信号，而不是立即破坏性变更。
+- 发布说明与 changelog 内容相同，但分别提供面向人和面向 AI agent 的两种格式；harness 可直接消费纯 Markdown changelog，减少解析成本。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.27](https://github.com/openclaw/openclaw/releases/tag/v2026.12.27)

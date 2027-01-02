@@ -1,0 +1,23 @@
+---
+slug: 2027-01-01-openclaw-2026-12-26
+title: "openclaw v2026.12.26 — 插件 SDK 全面转向异步，2026"
+source: openclaw/openclaw
+sourceUrl: https://github.com/openclaw/openclaw/releases/tag/v2026.12.26
+publishedAt: 2027-01-01
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: changelog
+hook: "插件 SDK 全面转向异步，2026-12-31 前必须迁移"
+broadcast: "openclaw 这次更新把插件开发接口整体改成了异步，会话存储、记忆、语音合成等五十多个同步接口都被标记为年底前必须迁移。同时状态写入要显式拿租约、按快照条件提交，工具构建和回合收尾也得等异步完成。对做 agent 插件的国内开发者来说，现在就得按异步契约来设计，否则年底前会踩坑。"
+insight: "这次是硬性迁移，不是可选升级：50+ 同步 API 在 2026-12-31 后不再兼容，现有插件和 hook 配置必须改。建议尽快把会话存储、转录、审批、记忆、TTS、SQLite 等同步调用换成 Async 后缀版本，状态写入改用 openKeyedStoreV2 的 observe/compareAndApply 并显式获取、释放租约，工具构造与回合收尾也要 await 后再释放租约。摘要未涉及 newapi.lurus.cn 代理，国内用户走代理是否受影响暂无依据。"
+tags: [plugin-sdk, async-migration, agent-harness, deprecation]
+---
+
+- **弃用清单覆盖 50+ 同步 API**：会话存储、转录、审批、记忆、TTS、SQLite 等同步接口均标记为 2026-12-31 兼容截止，需改用 Async 后缀版本。含义：harness 的插件边界正从同步调用改为可等待的异步契约，设计时应默认所有宿主能力返回 Promise。
+- **状态写入改为显式租约与条件提交**：`plugin-state-sync-keyed-store` 要求用 `openKeyedStoreV2` 并以 `observe/compareAndApply` 替换 update/deleteIf 闭包；`session-store-opaque-mutations` 要求 `prepareSessionEntryPatch` 加精确快照条件提交。含义：并发写入需显式获取租约并在 finally 释放，避免隐式共享状态。
+- **工具构造与回合结束副作用异步化**：`agent-harness-sync-tool-construction` 需 await `createToolSurfaceAsync` 等，`agent-end-sync-side-effects` 需 await `runAgentEndSideEffectsAsync` 后再释放回合租约。含义：工具面构建与回合收尾成为可等待阶段，harness 需在释放租约前完成副作用。
+
+---
+
+> 原文 release：[openclaw/openclaw v2026.12.26](https://github.com/openclaw/openclaw/releases/tag/v2026.12.26)

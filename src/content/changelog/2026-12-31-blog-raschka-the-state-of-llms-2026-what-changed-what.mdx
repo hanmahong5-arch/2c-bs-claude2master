@@ -1,0 +1,23 @@
+---
+slug: 2026-12-31-blog-raschka-the-state-of-llms-2026-what-changed-what
+title: "The State of LLMs 2026: What Changed, What Worked, and — Raschka 年度盘点：2026 年 98 个开源权重模型发布，开源与闭源的差"
+source: "Sebastian Raschka"
+sourceUrl: https://magazine.sebastianraschka.com/p/the-state-of-llms-2026
+publishedAt: 2026-12-31
+authored: llm
+model: deepseek-chat
+verified: pending
+kind: blogger
+author: "Sebastian Raschka"
+hook: "Raschka 年度盘点：2026 年 98 个开源权重模型发布，开源与闭源的差距、架构变化与训练趋势"
+broadcast: "今年值得关注的开源权重模型一共发布了九十八个，十二月最密集。作者提醒，有些版本架构没变、只靠后训练提升，也算一次新版本，选型时别只看架构图。他还建议按任务分层：本地跑、低成本调用、难题上对标最强闭源。开源与闭源的差距约六十四天，开源权重可以当作闭源下线或涨价时的备份。"
+tags: [llm-landscape, open-weight-models, agent-workflows, model-architecture]
+---
+
+- 作者用自建的 LLM Architecture Gallery 统计出 2026 年共 98 个值得关注的开源权重模型发布，12 月最密集；同一版本的多尺寸合并计数，但像 DeepSeek-V4.1-Flash 这样架构未变、仅靠后训练提升的两次发布分开计。对开发者的含义：后训练本身已足以构成一次“新版本”，选型时不能只看架构图。
+- 他把开源模型分成三类用途：本地硬件运行（离线、数据不出本机、更新时机自控）、API 低成本调用（便于并行跑多个 agent，如 3 个 coding agent 同时审 3 个 PR）、以及在难题上对标最强闭源模型（贵但可用于代码审计、安全审计、科研）。含义：agent 工作流应按任务在本地与云端之间分层，而非一律追最强模型。
+- 开源与闭源的差距用 Artificial Analysis Progress Index 量化：Kimi K3.1 Pro 以 336.8 成为其追踪中最高分开源模型，而闭源侧早在 9 月 1 日的 Claude Fable 5.1 就达到同等分数，即约 64 天差距。含义：开源权重可作为闭源模型下线或涨价时的可迁移备份。
+
+---
+
+> 原文：[The State of LLMs 2026: What Changed, What Worked, and What’s Next](https://magazine.sebastianraschka.com/p/the-state-of-llms-2026) · 作者 Sebastian Raschka

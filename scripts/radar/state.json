@@ -8,9 +8,9 @@
     "sst/opencode": "v2.7.0",
     "RooCodeInc/Roo-Code": "v3.54.0",
     "google-gemini/gemini-cli": "v0.74.1",
-    "openclaw/openclaw": "v2026.11.36",
+    "openclaw/openclaw": "v2026.12.27",
     "zeroclaw-labs/zeroclaw": "v0.9.1",
-    "NousResearch/hermes-agent": "v1.1.2"
+    "NousResearch/hermes-agent": "v1.1.3"
   },
   "trendingSeen": [
     "pewdiepie-archdaemon/odysseus",
@@ -310,7 +310,8 @@
     "Reukix/Reloc2",
     "zhinea/tinydroid",
     "icodehq/icode-dive",
-    "HKUDS/Game-Anything"
+    "HKUDS/Game-Anything",
+    "saadkamal/opensky"
   ],
   "practicesSeen": {
     "anthropic-engineering": [
@@ -437,7 +438,7 @@
     "hermes-guides": []
   },
   "practicesLastPolled": {
-    "anthropic-engineering": "2027-01-01",
+    "anthropic-engineering": "2027-01-02",
     "claude-code-docs": "2026-12-31",
     "openai-codex-blog": "2026-12-31",
     "openclaw-concepts": "2026-12-31",
@@ -980,7 +981,8 @@
       "https://simonwillison.net/2026/Dec/30/helen-toner/",
       "https://simonwillison.net/2027/Jan/1/ben-collins/",
       "https://simonwillison.net/2026/Dec/31/unkernel/",
-      "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+      "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+      "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
     ],
     "lilianweng": [
       "https://lilianweng.github.io/posts/2025-05-01-thinking/",
@@ -1361,7 +1363,9 @@
       "https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42",
       "https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3",
       "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4",
-      "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on"
+      "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
+      "https://magazine.sebastianraschka.com/p/my-ai-predictions-for-2027-283a4756",
+      "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026"
     ],
     "eugeneyan": [
       "https://eugeneyan.com//writing/working-with-ai/",
@@ -2313,21 +2317,21 @@
     ]
   },
   "blogsLastPolled": {
-    "simonwillison": "2027-01-01",
+    "simonwillison": "2027-01-02",
     "lilianweng": "2026-12-31",
-    "latentspace": "2027-01-01",
-    "interconnects": "2027-01-01",
-    "karpathy": "2026-12-30",
-    "raschka": "2026-12-30",
-    "eugeneyan": "2026-12-30",
+    "latentspace": "2027-01-02",
+    "interconnects": "2027-01-02",
+    "karpathy": "2027-01-02",
+    "raschka": "2027-01-02",
+    "eugeneyan": "2027-01-02",
     "chiphuyen": "2026-12-31",
     "oneusefulthing": "2027-01-01",
     "importai": "2027-01-01",
     "thezvi": "2027-01-01",
-    "openai-news": "2027-01-01",
+    "openai-news": "2027-01-02",
     "deepmind": "2027-01-01",
     "hf-blog": "2027-01-01",
-    "anthropic-news": "2027-01-01",
+    "anthropic-news": "2027-01-02",
     "steipete": "2027-01-01",
     "openclaw-blog": "2027-01-01"
   },
